@@ -57,7 +57,7 @@ The optional Playwright apply agent (`run_apply.py`) is experimental and for per
 ## Features
 
 - **11 ATS / career sources** — Greenhouse, Ashby, Lever, Workday, Oracle, Amazon, SmartRecruiters, career portals, LinkedIn, Indeed, Glassdoor  
-- **60+ companies** via YAML config and importable company packs  
+- **500+ companies** via YAML config and importable company packs  
 - **NLP JD parsing** — skills ontology, seniority, years of experience, clearance, sponsorship flags  
 - **RAG matching** — `sentence-transformers` embeddings, cosine similarity, optional OpenAI explanations (score, strengths, gaps)  
 - **Background jobs** — Celery + Redis for hourly scan, embed, and alert schedules  
