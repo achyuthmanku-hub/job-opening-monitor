@@ -1,14 +1,19 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Optional
+from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, EmailStr, Field
 
 
 class RegisterRequest(BaseModel):
-    email: str
-    name: str
+    email: EmailStr
+    name: str = Field(min_length=1, max_length=200)
+    bootstrap_secret: Optional[str] = Field(
+        default=None,
+        max_length=200,
+        description="Required once the first user exists; must match BOOTSTRAP_SECRET.",
+    )
 
 
 class UserOut(BaseModel):
@@ -42,21 +47,24 @@ class AlertChannels(BaseModel):
     telegram: bool = False
 
 
+WorkAuthorization = Literal["any", "h1b_ok", "no_sponsorship_needed"]
+
+
 class UserPreferences(BaseModel):
-    countries: list[str] = Field(default_factory=lambda: ["US"])
-    work_authorization: str = "any"  # any | h1b_ok | no_sponsorship_needed
+    countries: list[str] = Field(default_factory=lambda: ["US"], max_length=50)
+    work_authorization: WorkAuthorization = "any"
     skip_clearance: bool = True
-    min_match_score: float = 70.0
-    keywords: list[str] = Field(default_factory=list)
+    min_match_score: float = Field(default=70.0, ge=0.0, le=100.0)
+    keywords: list[str] = Field(default_factory=list, max_length=100)
     alert_channels: AlertChannels = Field(default_factory=AlertChannels)
 
 
 class PreferencesUpdate(BaseModel):
-    countries: Optional[list[str]] = None
-    work_authorization: Optional[str] = None
+    countries: Optional[list[str]] = Field(default=None, max_length=50)
+    work_authorization: Optional[WorkAuthorization] = None
     skip_clearance: Optional[bool] = None
-    min_match_score: Optional[float] = None
-    keywords: Optional[list[str]] = None
+    min_match_score: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    keywords: Optional[list[str]] = Field(default=None, max_length=100)
     alert_channels: Optional[AlertChannels] = None
 
 

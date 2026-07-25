@@ -2,6 +2,7 @@ import re
 from typing import Optional
 
 from bs4 import BeautifulSoup
+from bs4.element import Tag
 
 from ..models import JobPosting
 from .rate_limit import http_get
@@ -10,6 +11,20 @@ JOB_LINK_PATTERNS = re.compile(
     r"(job|career|position|opening|role|apply|posting|vacanc)",
     re.IGNORECASE,
 )
+
+
+def _attr_text(tag: Tag, name: str) -> str:
+    """Read an HTML attribute as text.
+
+    BeautifulSoup returns a list for multi-valued attributes such as ``class``,
+    so collapse that case instead of assuming a string.
+    """
+    value = tag.get(name)
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        value = " ".join(value)
+    return value.strip()
 
 
 def fetch_html(url: str, settings: dict) -> str:
@@ -31,7 +46,7 @@ def extract_links_from_html(
     jobs: list[JobPosting] = []
 
     for anchor in soup.select(link_selector):
-        href = (anchor.get("href") or "").strip()
+        href = _attr_text(anchor, "href")
         if not href or href.startswith("#") or href.startswith("mailto:"):
             continue
 
@@ -43,10 +58,8 @@ def extract_links_from_html(
         if href in seen_urls:
             continue
 
-        title = ""
-        if title_attr and anchor.get(title_attr):
-            title = anchor[title_attr].strip()
-        else:
+        title = _attr_text(anchor, title_attr) if title_attr else ""
+        if not title:
             title = anchor.get_text(" ", strip=True)
 
         if not title or len(title) < 4:

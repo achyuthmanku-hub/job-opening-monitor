@@ -1,0 +1,19 @@
+# FastAPI platform: REST API, database, background workers, web UI.
+-r requirements.txt
+
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pydantic[email]>=2.6,<3.0
+pydantic-settings>=2.0,<3.0
+python-multipart>=0.0.9,<1.0
+jinja2>=3.1,<4.0
+
+sqlalchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+psycopg2-binary>=2.9,<3.0
+
+celery>=5.3,<6.0
+redis>=5.0,<8.0
+
+pypdf>=4.0,<8.0
+python-docx>=1.1,<2.0

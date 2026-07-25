@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: alert-service
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/job_monitor}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+alert:
+  from: ${ALERT_FROM:${SMTP_USER:alerts@example.com}}
+  retention-days: ${ALERT_RETENTION_DAYS:90}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      # Never expose connection details on a public probe.
+      show-details: never
+
+server:
+  port: ${PORT:8081}
+
+logging:
+  level:
+    com.jobmonitor.alert: INFO

@@ -6,7 +6,9 @@ from pydantic import BaseModel, Field
 
 class HealthResponse(BaseModel):
     status: str = "ok"
-    database_url: str
+    database: str = Field(
+        description="Connection state only — never the DSN, which contains credentials."
+    )
 
 
 class ScanRequest(BaseModel):

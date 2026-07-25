@@ -29,9 +29,7 @@ def fetch_ashby(company: str, source: dict, settings: dict) -> list[JobPosting]:
         headers={"Content-Type": "application/json"},
     )
     data = response.json()
-    postings = (
-        data.get("data", {}).get("jobBoard", {}).get("jobPostings", []) or []
-    )
+    postings = data.get("data", {}).get("jobBoard", {}).get("jobPostings", []) or []
 
     jobs: list[JobPosting] = []
     for item in postings:

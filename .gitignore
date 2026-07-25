@@ -1,20 +1,39 @@
+# Secrets and local configuration
 .env
 .env.save
+config.yaml
+companies.yaml
+
+# Local data (never commit resumes or generated application packages)
 data/*.db
 data/*.json
 data/*.log
-data/applications/
-data/browser_profile/
 data/resumes/
 data/resume/
+data/applications/
+data/browser_profile/
 data/apply_agent_last_run.txt
-application_profile.yaml
-apply_profile.yaml
-config.yaml
-companies.yaml
 celerybeat-schedule.db
-.DS_Store
+
+# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Java
+target/
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.iml

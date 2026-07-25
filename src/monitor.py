@@ -5,6 +5,7 @@ from .config import DATA_DIR, load_settings
 from .filters import job_matches_filters
 from .models import JobPosting
 from .notifier import send_email
+from .notifier.alert_service import AlertServiceError, alert_service_url, dispatch_alerts
 from .scrapers import SCRAPERS
 from .store import JobStore
 
@@ -89,12 +90,10 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
         if seed:
             for job in matching:
                 store.mark_seen(job)
-            logger.info(
-                "Seeded database with %d job(s); no email sent.", len(matching)
-            )
+            logger.info("Seeded database with %d job(s); no email sent.", len(matching))
             return 0
 
-        send_email(new_jobs, settings["smtp"])
+        _deliver(new_jobs, settings)
         for job in new_jobs:
             store.mark_seen(job)
 
@@ -102,6 +101,23 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
         return 0
     finally:
         store.close()
+
+
+def _deliver(jobs: list[JobPosting], settings: dict) -> None:
+    """Send via the alert service when configured, otherwise SMTP directly.
+
+    The alert service deduplicates across runs; falling back to SMTP keeps the
+    monitor usable as a standalone script with no extra infrastructure.
+    """
+    smtp = settings["smtp"]
+    if alert_service_url():
+        try:
+            dispatch_alerts(jobs, smtp["notify_email"])
+            return
+        except AlertServiceError as exc:
+            logger.warning("Alert service unavailable, falling back to SMTP: %s", exc)
+
+    send_email(jobs, smtp)
 
 
 def main() -> None:

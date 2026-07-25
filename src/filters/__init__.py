@@ -5,10 +5,57 @@ from typing import Optional
 from ..models import JobPosting
 
 US_STATE_CODES = {
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL",
-    "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-    "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
-    "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
+    "AL",
+    "AK",
+    "AZ",
+    "AR",
+    "CA",
+    "CO",
+    "CT",
+    "DE",
+    "FL",
+    "GA",
+    "HI",
+    "ID",
+    "IL",
+    "IN",
+    "IA",
+    "KS",
+    "KY",
+    "LA",
+    "ME",
+    "MD",
+    "MA",
+    "MI",
+    "MN",
+    "MS",
+    "MO",
+    "MT",
+    "NE",
+    "NV",
+    "NH",
+    "NJ",
+    "NM",
+    "NY",
+    "NC",
+    "ND",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VT",
+    "VA",
+    "WA",
+    "WV",
+    "WI",
+    "WY",
+    "DC",
 }
 
 NON_US_MARKERS = (
@@ -53,22 +100,27 @@ def _normalize_title(text: str) -> str:
 def matches_role(job: JobPosting, keywords: list[str]) -> bool:
     """Case-insensitive title match with light normalization.
 
-    Also treats ``software engineer`` as matching ``software engineering``,
-    and hyphenated forms like ``full-stack`` / ``back-end``.
+    Handles the spelling variants ATS boards use for the same role:
+    ``full-stack`` / ``full stack``, ``back-end`` / ``backend``, and
+    ``software engineer`` / ``software engineering``.
     """
     if not keywords:
         return True
+
     title = _normalize_title(job.title)
+    title_joined = title.replace(" ", "")
+
     for keyword in keywords:
         needle = _normalize_title(keyword)
         if not needle:
             continue
         if needle in title:
             return True
+        # "backend engineer" ↔ "back-end engineer"
+        if needle.replace(" ", "") in title_joined:
+            return True
         # "software engineer" ↔ "software engineering"
         if needle.endswith(" engineer") and f"{needle}ing" in title:
-            return True
-        if needle.endswith(" developer") and f"{needle[:-9]}development" in title:
             return True
     return False
 
@@ -83,10 +135,7 @@ def is_us_location(job: JobPosting) -> bool:
     if any(marker in lower for marker in NON_US_MARKERS):
         return False
 
-    if any(
-        token in lower
-        for token in ("united states", "usa", "u.s.a", "u.s.", "america")
-    ):
+    if any(token in lower for token in ("united states", "usa", "u.s.a", "u.s.", "america")):
         return True
 
     if re.search(r"\bremote\b.*\bus\b", lower) or re.search(r"\bus\b.*\bremote\b", lower):
@@ -102,10 +151,7 @@ def is_us_location(job: JobPosting) -> bool:
     if state_match and state_match.group(1) in US_STATE_CODES:
         return True
 
-    if re.search(r"\bUS\b", location):
-        return True
-
-    return False
+    return bool(re.search(r"\bUS\b", location))
 
 
 def _hours_since_posted(posted_at: str, now: datetime) -> Optional[float]:
@@ -115,7 +161,8 @@ def _hours_since_posted(posted_at: str, now: datetime) -> Optional[float]:
     text = str(posted_at).strip()
 
     if text.isdigit():
-        timestamp = int(text)
+        timestamp = float(text)
+        # Some boards report epoch milliseconds rather than seconds.
         if timestamp > 1_000_000_000_000:
             timestamp /= 1000
         posted = datetime.fromtimestamp(timestamp, tz=timezone.utc)

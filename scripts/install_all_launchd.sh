@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install daily job monitor scheduler (no auto-apply).
+# Install the daily job monitor scheduler.
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,9 +20,6 @@ done
 
 echo ""
 echo "Scheduler setup complete:"
-echo "  • Daily at 9:00 AM → job monitor (email new postings only)"
+echo "  • Daily at 9:00 AM → job monitor (emails new postings)"
 echo ""
 echo "Logs: ${PROJECT_DIR}/data/monitor.log"
-echo ""
-echo "Auto-apply is separate. Run manually when needed:"
-echo "  python run_apply.py --force"

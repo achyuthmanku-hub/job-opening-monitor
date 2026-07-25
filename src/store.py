@@ -1,4 +1,3 @@
-import json
 import sqlite3
 from pathlib import Path
 
@@ -24,9 +23,7 @@ class JobStore:
         self.conn.commit()
 
     def is_new(self, job: JobPosting) -> bool:
-        row = self.conn.execute(
-            "SELECT 1 FROM seen_jobs WHERE job_id = ?", (job.id,)
-        ).fetchone()
+        row = self.conn.execute("SELECT 1 FROM seen_jobs WHERE job_id = ?", (job.id,)).fetchone()
         return row is None
 
     def mark_seen(self, job: JobPosting) -> None:

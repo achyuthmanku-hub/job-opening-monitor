@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from ..models import JobPosting
-from .base import fetch_html
+from .base import _attr_text, fetch_html
 
 JOB_VIEW_PATTERN = re.compile(r"linkedin\.com/jobs/view/", re.IGNORECASE)
 NOISE_TITLES = {
@@ -40,7 +40,7 @@ def fetch_linkedin(company: str, source: dict, settings: dict) -> list[JobPostin
     jobs: list[JobPosting] = []
 
     for anchor in soup.select("a[href]"):
-        href = (anchor.get("href") or "").strip()
+        href = _attr_text(anchor, "href")
         if not href or not JOB_VIEW_PATTERN.search(href):
             continue
 

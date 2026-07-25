@@ -3,13 +3,12 @@
 import json
 import logging
 from dataclasses import dataclass
-from typing import Optional
 
 import numpy as np
 from sqlalchemy.orm import Session
 
-from src.apply.match_score import score_resume_match
 from src.db.models import Job, JobChunk, JobMatch, Profile, ResumeChunk
+from src.rag.scoring import score_resume_match
 
 from .embedder import embedding_from_json
 
@@ -44,7 +43,9 @@ def vector_match_score(resume_vectors: list[np.ndarray], job_vectors: list[np.nd
 
     best_scores: list[float] = []
     for job_vector in job_vectors:
-        similarities = [_cosine_similarity(job_vector, resume_vector) for resume_vector in resume_vectors]
+        similarities = [
+            _cosine_similarity(job_vector, resume_vector) for resume_vector in resume_vectors
+        ]
         best_scores.append(max(similarities))
 
     # Weight top job-chunk matches (RAG retrieval style).
@@ -66,7 +67,7 @@ def _evidence_chunks(
         return []
 
     pairs: list[tuple[float, str]] = []
-    for job_index, job_vector in enumerate(job_vectors):
+    for job_vector in job_vectors:
         for resume_index, resume_vector in enumerate(resume_vectors):
             score = _cosine_similarity(job_vector, resume_vector)
             text = resume_chunks[resume_index].chunk_text[:220]
@@ -174,9 +175,6 @@ def upsert_job_match(db: Session, profile_id: int, job_id: int, result: MatchRes
         row = JobMatch(profile_id=profile_id, job_id=job_id, **payload)
         db.add(row)
     else:
-        row.score = payload["score"]
-        row.summary = payload["summary"]
-        row.strengths_json = payload["strengths_json"]
-        row.gaps_json = payload["gaps_json"]
-        row.evidence_json = payload["evidence_json"]
+        for field, value in payload.items():
+            setattr(row, field, value)
     return row

@@ -1,0 +1,8 @@
+# Optional RAG / NLP extras. Heavy (pulls in torch) — only needed for
+# resume-to-job match scoring and job description parsing.
+-r requirements-api.txt
+
+sentence-transformers>=2.5,<4.0
+pgvector>=0.2,<1.0
+spacy>=3.7,<4.0
+openai>=1.40,<3.0

@@ -4,10 +4,10 @@ import logging
 
 from sqlalchemy.orm import Session, joinedload
 
-from src.apply.job_description import fetch_job_description
 from src.config import load_settings
 from src.db.models import Job
 from src.models import JobPosting
+from src.scrapers.job_description import fetch_job_description
 
 logger = logging.getLogger(__name__)
 
@@ -16,9 +16,7 @@ def enrich_descriptions(db: Session, *, limit: int = 100) -> int:
     settings = load_settings()
     jobs = db.query(Job).options(joinedload(Job.company)).limit(limit * 3).all()
     candidates = [
-        job
-        for job in jobs
-        if not job.description or len((job.description or "").strip()) < 150
+        job for job in jobs if not job.description or len((job.description or "").strip()) < 150
     ][:limit]
 
     updated = 0

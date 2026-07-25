@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, HttpUrl
 
 
 class DiscoverRequest(BaseModel):
-    url: str
-    company_name: Optional[str] = None
+    url: HttpUrl = Field(description="Public careers page URL (http/https only)")
+    company_name: Optional[str] = Field(default=None, max_length=200)
     add_to_yaml: bool = True
     probe: bool = True
 
@@ -23,7 +23,12 @@ class DiscoverResponse(BaseModel):
 
 
 class ImportPackRequest(BaseModel):
-    pack: str = Field(description="Pack filename under data/company_packs/, e.g. us_tech.yaml")
+    pack: str = Field(
+        description="Pack filename under data/company_packs/, e.g. us_tech.yaml",
+        # Filename only: no separators, no traversal.
+        pattern=r"^[A-Za-z0-9_-]+\.(yaml|yml)$",
+        max_length=100,
+    )
     merge: bool = True
 
 

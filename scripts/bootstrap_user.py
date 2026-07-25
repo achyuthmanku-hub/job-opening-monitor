@@ -2,7 +2,6 @@
 """Create the first platform user and API key."""
 
 import argparse
-import json
 import sys
 from pathlib import Path
 

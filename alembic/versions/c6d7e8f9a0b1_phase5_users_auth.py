@@ -19,7 +19,7 @@ def upgrade() -> None:
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("now()"),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.UniqueConstraint("email", name="uq_users_email"),
@@ -36,7 +36,7 @@ def upgrade() -> None:
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("now()"),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.Column("last_used_at", sa.DateTime(timezone=True), nullable=True),
@@ -44,21 +44,23 @@ def upgrade() -> None:
     )
     op.create_index("ix_api_keys_user_id", "api_keys", ["user_id"])
 
-    op.add_column("profiles", sa.Column("user_id", sa.Integer(), nullable=True))
-    op.create_foreign_key(
-        "fk_profiles_user_id_users",
-        "profiles",
-        "users",
-        ["user_id"],
-        ["id"],
-    )
+    # Batch mode: SQLite cannot ALTER a table to add a foreign key.
+    with op.batch_alter_table("profiles") as batch:
+        batch.add_column(sa.Column("user_id", sa.Integer(), nullable=True))
+        batch.create_foreign_key(
+            "fk_profiles_user_id_users",
+            "users",
+            ["user_id"],
+            ["id"],
+        )
     op.create_index("ix_profiles_user_id", "profiles", ["user_id"])
 
 
 def downgrade() -> None:
     op.drop_index("ix_profiles_user_id", table_name="profiles")
-    op.drop_constraint("fk_profiles_user_id_users", "profiles", type_="foreignkey")
-    op.drop_column("profiles", "user_id")
+    with op.batch_alter_table("profiles") as batch:
+        batch.drop_constraint("fk_profiles_user_id_users", type_="foreignkey")
+        batch.drop_column("user_id")
     op.drop_index("ix_api_keys_user_id", table_name="api_keys")
     op.drop_table("api_keys")
     op.drop_index("ix_users_email", table_name="users")

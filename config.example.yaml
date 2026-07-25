@@ -47,20 +47,3 @@ alerts:
     slack: false
     discord: false
     telegram: false
-
-apply_agent:
-  enabled: true
-  min_match_score: 85
-  max_applications_per_day: 25
-  timezone: America/Chicago
-  base_resume_path: data/resumes/base_resume.pdf
-  skip_clearance: true
-  auto_submit: true
-  playwright_headless: true
-  ats_priority:
-    - greenhouse
-    - ashby
-    - workday
-    - oracle
-    - amazon
-    - lever

@@ -1,13 +1,11 @@
 from __future__ import annotations
 
-from typing import Optional
-
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session, joinedload
 
 from api.deps.auth import require_user
 from api.schemas.jobs import ProfileCreate, ProfileOut
-from api.schemas.rag import EmbedResponse, MatchDetailResponse, MatchListResponse, MatchItem
+from api.schemas.rag import EmbedResponse, MatchDetailResponse, MatchItem, MatchListResponse
 from api.services.rag_pipeline import (
     embed_jobs,
     embed_profile,
@@ -36,12 +34,13 @@ def create_profile(
     db.add(profile)
     db.commit()
     db.refresh(profile)
-    return profile
+    return ProfileOut.model_validate(profile)
 
 
 @router.get("/profiles", response_model=list[ProfileOut])
 def list_profiles(db: Session = Depends(get_db)) -> list[ProfileOut]:
-    return db.query(Profile).order_by(Profile.created_at.desc()).all()
+    profiles = db.query(Profile).order_by(Profile.created_at.desc()).all()
+    return [ProfileOut.model_validate(profile) for profile in profiles]
 
 
 @router.post("/profiles/{profile_id}/embed", response_model=EmbedResponse)
@@ -49,6 +48,7 @@ def embed_profile_endpoint(
     profile_id: int,
     force: bool = Query(default=False),
     db: Session = Depends(get_db),
+    user: User = Depends(require_user),
 ) -> EmbedResponse:
     try:
         result = embed_profile(db, profile_id, force=force)
@@ -62,6 +62,7 @@ def embed_jobs_endpoint(
     limit: int = Query(default=500, ge=1, le=2000),
     only_unembedded: bool = Query(default=True),
     db: Session = Depends(get_db),
+    user: User = Depends(require_user),
 ) -> EmbedResponse:
     result = embed_jobs(db, limit=limit, only_unembedded=only_unembedded)
     return EmbedResponse(jobs_embedded=result["jobs_embedded"], chunks=result["chunks"])
@@ -117,10 +118,7 @@ def list_profile_matches(
     job_ids = [row.job_id for row in rows]
     jobs = {
         job.id: job
-        for job in db.query(Job)
-        .options(joinedload(Job.company))
-        .filter(Job.id.in_(job_ids))
-        .all()
+        for job in db.query(Job).options(joinedload(Job.company)).filter(Job.id.in_(job_ids)).all()
     }
     matches = []
     for row in rows:

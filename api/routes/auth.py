@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-import os
-
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from api.auth import auth_enabled, create_api_key, create_user
+from api.auth import create_api_key, create_user, verify_bootstrap_secret
 from api.deps.auth import require_user
 from api.schemas.auth import (
     ApiKeyCreateRequest,
@@ -25,14 +23,14 @@ from src.db.models import User
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-@router.post("/register", response_model=RegisterResponse)
+@router.post("/register", response_model=RegisterResponse, status_code=status.HTTP_201_CREATED)
 def register_user(body: RegisterRequest, db: Session = Depends(get_db)) -> RegisterResponse:
-    existing_count = db.query(User).count()
-    bootstrap_secret = os.getenv("BOOTSTRAP_SECRET", "").strip()
-    if existing_count > 0 and not bootstrap_secret:
+    # The first user bootstraps the instance. Everyone after must prove they
+    # hold BOOTSTRAP_SECRET — merely having it set on the server is not enough.
+    if db.query(User).count() > 0 and not verify_bootstrap_secret(body.bootstrap_secret):
         raise HTTPException(
-            status_code=403,
-            detail="Registration closed. Set BOOTSTRAP_SECRET to create additional users.",
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Registration closed. A valid bootstrap_secret is required.",
         )
 
     email = body.email.strip().lower()
@@ -72,7 +70,9 @@ def update_preferences(
     db: Session = Depends(get_db),
 ) -> PreferencesResponse:
     if user.id == 0:
-        raise HTTPException(status_code=400, detail="Auth disabled; preferences are read-only in local mode.")
+        raise HTTPException(
+            status_code=400, detail="Auth disabled; preferences are read-only in local mode."
+        )
     db_user = db.query(User).filter(User.id == user.id).one()
     current = parse_preferences(db_user.preferences_json)
     merged = merge_preferences(current, body)

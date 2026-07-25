@@ -4,8 +4,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from api.deps.auth import require_user
-from api.schemas.jobs import AlertResponse, JobListResponse, JobOut, ParseResponse, ScanRequest, ScanResponse
-from api.services.alerts import get_new_jobs, run_alerts
+from api.schemas.jobs import (
+    JobListResponse,
+    JobOut,
+    ScanRequest,
+    ScanResponse,
+)
+from api.services.alerts import get_new_jobs
 from api.services.descriptions import enrich_descriptions
 from api.services.ingest import ingest_jobs
 from api.services.job_queries import job_to_schema, query_jobs

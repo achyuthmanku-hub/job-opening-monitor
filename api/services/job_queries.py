@@ -71,10 +71,5 @@ def query_jobs(
         query = query.filter(Job.seen == None)  # noqa: E711
 
     total = query.count()
-    rows = (
-        query.order_by(Job.created_at.desc())
-        .offset(offset)
-        .limit(limit)
-        .all()
-    )
+    rows = query.order_by(Job.created_at.desc()).offset(offset).limit(limit).all()
     return total, [job_to_schema(job) for job in rows]

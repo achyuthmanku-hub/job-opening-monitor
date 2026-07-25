@@ -2,6 +2,7 @@
 
 import json
 import logging
+from typing import Any
 
 from sqlalchemy.orm import Session, joinedload
 
@@ -84,9 +85,7 @@ def embed_jobs(db: Session, *, limit: int = 500, only_unembedded: bool = True) -
     total_chunks = 0
     for job in jobs:
         if only_unembedded:
-            has_chunks = (
-                db.query(JobChunk.id).filter(JobChunk.job_id == job.id).limit(1).first()
-            )
+            has_chunks = db.query(JobChunk.id).filter(JobChunk.job_id == job.id).limit(1).first()
             if has_chunks:
                 continue
 
@@ -126,9 +125,7 @@ def match_profile_to_jobs(
     if profile is None:
         raise ValueError(f"Profile {profile_id} not found")
 
-    resume_chunk_count = (
-        db.query(ResumeChunk).filter(ResumeChunk.profile_id == profile_id).count()
-    )
+    resume_chunk_count = db.query(ResumeChunk).filter(ResumeChunk.profile_id == profile_id).count()
     if resume_chunk_count == 0:
         embed_profile(db, profile_id)
 
@@ -137,11 +134,9 @@ def match_profile_to_jobs(
         embed_jobs(db, limit=500, only_unembedded=False)
 
     jobs = db.query(Job).options(joinedload(Job.company)).all()
-    results = []
+    results: list[dict[str, Any]] = []
     for job in jobs:
-        result = match_job_for_profile(
-            db, profile, job, mode=mode, use_llm=use_llm
-        )
+        result = match_job_for_profile(db, profile, job, mode=mode, use_llm=use_llm)
         if result.score < min_score:
             continue
         if store:

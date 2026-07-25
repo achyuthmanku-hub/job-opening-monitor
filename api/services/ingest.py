@@ -26,10 +26,28 @@ def _careers_url(job: JobPosting) -> str:
     return f"{parsed.scheme}://{parsed.netloc}"
 
 
-def _get_or_create_company(db: Session, job: JobPosting) -> Company:
-    company = db.query(Company).filter(Company.name == job.company).one_or_none()
+# SQLite caps a statement at 999 bound parameters.
+_IN_CLAUSE_CHUNK = 500
+
+
+def _load_companies(db: Session) -> dict[str, Company]:
+    return {company.name: company for company in db.query(Company).all()}
+
+
+def _load_existing_jobs(db: Session, job_keys: list[str]) -> dict[str, Job]:
+    existing: dict[str, Job] = {}
+    for start in range(0, len(job_keys), _IN_CLAUSE_CHUNK):
+        chunk = job_keys[start : start + _IN_CLAUSE_CHUNK]
+        for job in db.query(Job).filter(Job.job_key.in_(chunk)):
+            existing[job.job_key] = job
+    return existing
+
+
+def _get_or_create_company(db: Session, job: JobPosting, cache: dict[str, Company]) -> Company:
     ats_type, slug = _parse_source(job.source)
     careers_url = _careers_url(job)
+
+    company = cache.get(job.company)
     if company is None:
         company = Company(
             name=job.company,
@@ -39,7 +57,9 @@ def _get_or_create_company(db: Session, job: JobPosting) -> Company:
         )
         db.add(company)
         db.flush()
+        cache[job.company] = company
         return company
+
     if not company.ats_type and ats_type:
         company.ats_type = ats_type
     if not company.slug and slug:
@@ -49,11 +69,18 @@ def _get_or_create_company(db: Session, job: JobPosting) -> Company:
     return company
 
 
-def upsert_job(db: Session, posting: JobPosting) -> tuple[Job, bool]:
-    company = _get_or_create_company(db, posting)
+def upsert_job(
+    db: Session,
+    posting: JobPosting,
+    *,
+    companies: dict[str, Company],
+    existing_jobs: dict[str, Job],
+) -> tuple[Job, bool]:
+    company = _get_or_create_company(db, posting, companies)
     job_key = posting.id
-    existing = db.query(Job).filter(Job.job_key == job_key).one_or_none()
     description = f"{posting.title}\n{posting.location}".strip()
+
+    existing = existing_jobs.get(job_key)
     if existing:
         existing.title = posting.title
         existing.location = posting.location or existing.location
@@ -75,6 +102,7 @@ def upsert_job(db: Session, posting: JobPosting) -> tuple[Job, bool]:
     )
     db.add(job)
     db.flush()
+    existing_jobs[job_key] = job
     return job, True
 
 
@@ -85,10 +113,15 @@ def ingest_jobs(db: Session, settings: dict, *, store_all: bool = False) -> dict
     else:
         candidates = [job for job in fetched if job_matches_filters(job, settings)]
 
+    # Preload companies and existing jobs so the loop below runs without
+    # issuing two lookups per posting.
+    companies = _load_companies(db)
+    existing_jobs = _load_existing_jobs(db, [posting.id for posting in candidates])
+
     created = 0
     updated = 0
     for posting in candidates:
-        _, is_new = upsert_job(db, posting)
+        _, is_new = upsert_job(db, posting, companies=companies, existing_jobs=existing_jobs)
         if is_new:
             created += 1
         else:

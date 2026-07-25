@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import secrets
 from datetime import datetime, timezone
@@ -12,11 +13,24 @@ from sqlalchemy.orm import Session
 
 from src.db.models import ApiKey, User
 
+logger = logging.getLogger(__name__)
+
 KEY_PREFIX = "jim_"
+FALSEY = {"0", "false", "no", "off"}
 
 
 def auth_enabled() -> bool:
-    return os.getenv("API_AUTH_ENABLED", "false").strip().lower() in ("1", "true", "yes")
+    """Auth is on unless explicitly disabled.
+
+    Defaulting to off meant that forgetting one environment variable silently
+    exposed every write endpoint, so the default is fail-closed.
+    """
+    return os.getenv("API_AUTH_ENABLED", "true").strip().lower() not in FALSEY
+
+
+def local_dev_mode() -> bool:
+    """True when auth is deliberately disabled for local development."""
+    return not auth_enabled()
 
 
 def hash_api_key(raw_key: str) -> str:
@@ -46,10 +60,19 @@ def verify_api_key(db: Session, raw_key: Optional[str]) -> Optional[User]:
     key_hash = hash_api_key(raw_key)
     row = db.query(ApiKey).filter(ApiKey.key_hash == key_hash).one_or_none()
     if row is None:
+        logger.warning("Rejected API request with unrecognized key.")
         return None
     row.last_used_at = datetime.now(timezone.utc)
     db.commit()
     return row.user
+
+
+def verify_bootstrap_secret(provided: Optional[str]) -> bool:
+    """Constant-time check of the caller-supplied bootstrap secret."""
+    expected = os.getenv("BOOTSTRAP_SECRET", "").strip()
+    if not expected or not provided:
+        return False
+    return secrets.compare_digest(expected, provided.strip())
 
 
 def create_user(db: Session, *, email: str, name: str) -> User:

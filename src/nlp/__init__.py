@@ -1,7 +1,7 @@
 from src.nlp.jd_parser import (
     ParsedJobDescription,
-    extract_skills,
     extract_seniority,
+    extract_skills,
     parse_job_description,
 )
 

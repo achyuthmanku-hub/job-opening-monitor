@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Optional
-
 from src.filters import job_matches_filters
 from src.models import JobPosting
-
 
 COUNTRY_MARKERS: dict[str, tuple[str, ...]] = {
     "US": (
@@ -56,9 +53,7 @@ def matches_work_authorization(
         return False
     if preference == "any":
         return True
-    if preference == "no_sponsorship_needed" and sponsorship_mentioned:
-        return False
-    return True
+    return not (preference == "no_sponsorship_needed" and sponsorship_mentioned)
 
 
 def job_matches_preferences(

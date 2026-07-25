@@ -6,7 +6,6 @@ from __future__ import annotations
 import concurrent.futures
 import json
 import re
-import sys
 from pathlib import Path
 
 import requests
@@ -103,9 +102,7 @@ def discover_site(session: requests.Session, tenant: str, wd: str) -> list[str]:
         seg = m.group(1)
         if seg.lower() not in {"wday", "en-us", "en-gb"}:
             sites.append(seg)
-    for hit in re.findall(
-        rf"/wday/cxs/{re.escape(tenant)}/([^/\"'?]+)/", r.text, flags=re.I
-    ):
+    for hit in re.findall(rf"/wday/cxs/{re.escape(tenant)}/([^/\"'?]+)/", r.text, flags=re.I):
         if hit not in sites:
             sites.append(hit)
     return sites
@@ -208,7 +205,7 @@ def main() -> int:
     }
     by_name = {c["name"]: c for c in data["companies"]}
 
-    for name, (src, status, info) in results.items():
+    for name, (src, status, _info) in results.items():
         company = by_name[name]
         if status == "ok":
             counts["ok"] += 1
@@ -241,10 +238,7 @@ def main() -> int:
     counts["dead_removed_company"] = before - len(data["companies"])
     counts["total_companies_now"] = len(data["companies"])
     counts["workday_remaining"] = sum(
-        1
-        for c in data["companies"]
-        for s in c.get("sources", [])
-        if s.get("type") == "workday"
+        1 for c in data["companies"] for s in c.get("sources", []) if s.get("type") == "workday"
     )
 
     COMPANIES.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))

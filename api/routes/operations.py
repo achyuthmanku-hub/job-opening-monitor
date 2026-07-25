@@ -29,6 +29,7 @@ def trigger_alerts(
 def trigger_parse(
     limit: int = Query(default=100, ge=1, le=1000),
     db: Session = Depends(get_db),
+    user: User = Depends(require_user),
 ) -> ParseResponse:
     result = parse_jobs(db, limit=limit)
     return ParseResponse(**result)

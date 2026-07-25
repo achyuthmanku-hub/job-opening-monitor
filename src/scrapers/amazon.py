@@ -30,9 +30,9 @@ def fetch_amazon(company: str, source: dict, settings: dict) -> list[JobPosting]
             break
 
         for item in batch:
-            if item.get("country_code", "").upper() not in ("US", "USA", ""):
-                if item.get("country_code"):
-                    continue
+            country = item.get("country_code", "")
+            if country and country.upper() not in ("US", "USA"):
+                continue
             job_path = item.get("job_path", "")
             location = item.get("normalized_location", item.get("city", ""))
             jobs.append(
