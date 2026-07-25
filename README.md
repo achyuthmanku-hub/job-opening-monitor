@@ -1,312 +1,231 @@
-# Job Intelligence Monitor
+# Job Opening Monitor
 
-**AI-powered job intelligence platform** — ingest roles from major ATS boards, parse them with NLP, rank them against a resume with RAG, and deliver explainable alerts.
+[![CI](https://github.com/achyuthmanku-hub/job-opening-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/achyuthmanku-hub/job-opening-monitor/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![Java 21](https://img.shields.io/badge/java-21-orange)](https://openjdk.org/projects/jdk/21/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Built as a production-style backend system: FastAPI API, PostgreSQL, Celery workers, Redis, Docker, and a small web UI.
+Monitors **537 companies** across 8 applicant tracking systems, filters postings down to a target role and experience band, and emails what is actually new.
 
-[Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#platform-api) · [Tech stack](#tech-stack)
-
----
-
-## For friends (multi-resume matching)
-
-Jobs are scraped **once** into a shared pool. Each person uploads their own resume and gets a personal ranked list.
-
-1. **You (operator):** import Fortune 500 pack → scan → embed jobs  
-2. **Friends:** open the site → **Upload resume** → see matches  
-
-```bash
-python scripts/import_company_pack.py fortune500.yaml
-# start API: python run_api.py
-curl -X POST http://localhost:8000/jobs/scan
-curl -X POST "http://localhost:8000/jobs/embed"
-# Friends visit: http://localhost:8000/ui/upload
-```
-
-The Fortune 500 pack (`data/company_packs/fortune500.yaml`) covers **100+** major US employers with public ATS boards (not every F500 site is scrapeable).
+Two services: a **Python** ingestion pipeline that scrapes and filters, and a **Java/Spring Boot** service that owns deduplicated delivery.
 
 ---
 
-## Why this exists
+## The interesting problem: half the Workday boards were lying
 
-Job search across dozens of company career pages is noisy and manual. This project turns that into a **pipeline**:
+Workday hosts the careers site for most large US employers, and it is where this project spent most of its engineering effort.
 
-1. **Ingest** jobs from Greenhouse, Ashby, Lever, Workday, Oracle, Amazon, and more  
-2. **Filter** by role, location, posting window, and experience level  
-3. **Enrich** with NLP (skills, seniority, years, clearance, sponsorship)  
-4. **Match** resume ↔ job with embeddings + optional LLM scoring  
-5. **Alert** on email, Slack, Discord, or Telegram with fit % and gaps  
+**Symptom.** Alerts arrived for Greenhouse and Ashby companies but never for GEICO, Fidelity, Walmart, Home Depot, or CVS. Every run reported success.
 
-It is designed to look and behave like a small internal platform — not a one-off script.
+**Three separate causes, none obvious:**
 
----
+1. **Dead tenant configuration.** Workday's JSON API lives at `/wday/cxs/{tenant}/{site}/jobs`, where `site` is a per-company path that changes without notice. Roughly 60% of configured boards returned `404`, `422`, or an HTML login wall instead of JSON. Each scrape "succeeded" with zero results, so failures were invisible.
 
-## What this is / is not
+2. **Day-granular timestamps.** Workday reports `"Posted Today"` and `"Posted 3 Days Ago"`, never a timestamp. The posting window was 1–25 hours, so anything that parsed to "1 day old" fell outside it. Almost every Workday role was silently discarded.
 
-| This is | This is not |
-|---------|-------------|
-| A multi-source job **ingestion + intelligence** system | A mass spam auto-apply bot |
-| An API-first backend with workers and storage | A LinkedIn scraper at scale |
-| Explainable **RAG matching** for prioritization | A guarantee of interviews or offers |
-| Optional personal tooling (apply agent is **disabled by default**) | Something to run against employers’ terms carelessly |
+3. **Hidden multi-site locations.** When a role spans offices, Workday returns `"3 Locations"` instead of city names. The US-only filter saw no state code and dropped US roles.
 
-The optional Playwright apply agent (`run_apply.py`) is experimental and for personal use only. Respect each employer’s terms of service.
+**What I built.** [`scripts/repair_workday_sources.py`](scripts/repair_workday_sources.py) probes every configured Workday endpoint in a thread pool, and for each failure walks candidate `wd1`–`wd5` instances and site paths discovered from the careers homepage. If a working configuration exists it rewrites the config; if not, it falls back to the company's career portal or LinkedIn. Rate-limited hosts (`429`) are kept rather than deleted, so throttling is never mistaken for death.
 
----
+The filters were fixed alongside it: the posting window widened to 7 days with `"Posted Today"` normalized to 12 hours, and `"N Locations"` treated as US-eligible unless a non-US marker is present.
 
-## Features
+**Result:** Workday coverage went from ~40% of configured boards to 99 working sources, and those employers now produce alerts.
 
-- **11 ATS / career sources** — Greenhouse, Ashby, Lever, Workday, Oracle, Amazon, SmartRecruiters, career portals, LinkedIn, Indeed, Glassdoor  
-- **500+ companies** via YAML config and importable company packs  
-- **NLP JD parsing** — skills ontology, seniority, years of experience, clearance, sponsorship flags  
-- **RAG matching** — `sentence-transformers` embeddings, cosine similarity, optional OpenAI explanations (score, strengths, gaps)  
-- **Background jobs** — Celery + Redis for hourly scan, embed, and alert schedules  
-- **Company discovery** — detect ATS type from a careers URL and add it to config  
-- **Multi-channel alerts** — email, Slack, Discord, Telegram with optional match scores  
-- **API key auth** — optional multi-user mode with per-user preferences  
-- **Web UI** — dashboard, jobs, matches, discover, settings  
-- **Docker Compose** — API, worker, beat, Postgres, Redis in one command  
+The general lesson is in the failure mode, not the fix: a scraper that returns zero results looks identical to a scraper that has nothing to report. Both are `HTTP 200` with an empty list.
 
 ---
 
 ## Architecture
 
 ```
-┌─────────────┐     ┌──────────────┐     ┌─────────────┐     ┌──────────────┐
-│  ATS APIs   │────▶│  FastAPI     │────▶│ PostgreSQL  │────▶│ RAG matcher  │
-│  Scrapers   │     │  ingest/NLP  │     │ jobs/chunks │     │ + LLM score  │
-└─────────────┘     └──────┬───────┘     └─────────────┘     └──────┬───────┘
-                           │                                        │
-                    ┌──────▼───────┐                         ┌──────▼───────┐
-                    │ Celery/Redis │                         │ Email/Slack/ │
-                    │ scan/embed/  │                         │ Discord/TG   │
-                    │ alerts       │                         └──────────────┘
-                    └──────────────┘
+                    ┌──────────────────────────────────────────┐
+                    │  Python pipeline  (ingest + intelligence) │
+   8 ATS APIs ─────▶│  scrape → filter → NLP parse → RAG match  │
+   564 sources      └────────────────────┬─────────────────────┘
+                                         │  POST /api/v1/alerts
+                                         ▼
+                    ┌──────────────────────────────────────────┐
+                    │  alert-service   (Java / Spring Boot)     │
+                    │  dedupe → render → send → record          │──▶ SMTP
+                    └────────────────────┬─────────────────────┘
+                                         ▼
+                                    PostgreSQL
 ```
 
-| Layer | Responsibility |
-|-------|----------------|
-| Scrapers | Rate-limited fetchers per ATS, plugin registry |
-| API | REST endpoints for scan, jobs, profiles, matches, discovery |
-| NLP | Structured fields from job descriptions |
-| RAG | Chunk → embed → retrieve → score with evidence |
-| Workers | Async pipeline on a schedule |
-| Alerts | Multi-channel notifications with fit context |
+### Why delivery is a separate Java service
+
+The pipeline is stateless between runs: it rescans the same 537 boards daily and re-derives the same postings. A retried or partially failed run will resubmit jobs it has already emailed. Answering *"has this person already seen this posting?"* needs durable state and a uniqueness guarantee, not process memory.
+
+`alert-service` is that boundary. A unique constraint on `(recipient, job_key)` makes delivery idempotent, so submitting a batch twice sends one email. It records delivery **only after** the SMTP transport accepts the message — recording first would mean an outage permanently suppresses postings that were never sent.
+
+The split also follows the dependency weight. The pipeline needs `torch` and `sentence-transformers`; the alert path needs neither and stays a small, fast-starting service.
+
+See [`services/alert-service/README.md`](services/alert-service/README.md) for the API and design notes.
 
 ---
 
-## Tech stack
+## What it covers
 
-| Area | Tools |
-|------|--------|
-| Language | Python 3.9+ |
-| API | FastAPI, Pydantic, Uvicorn |
-| Data | PostgreSQL, SQLAlchemy, Alembic |
-| Workers | Celery, Redis |
-| ML / AI | sentence-transformers (`all-MiniLM-L6-v2`), OpenAI API (optional) |
-| Automation | Playwright (optional apply agent) |
-| Deploy | Docker, Docker Compose |
-| UI | Jinja2 templates |
+| Source | Companies |
+|---|---|
+| Greenhouse | 268 |
+| Workday | 99 |
+| LinkedIn | 73 |
+| Ashby | 60 |
+| Career portals | 45 |
+| Lever | 15 |
+| Oracle / Amazon | 4 |
+
+**Filtering pipeline** — each posting must pass all four stages:
+
+1. **Role** — title match with normalization, so `Full-Stack Developer`, `Back-End Engineer`, `Java/J2EE Engineer`, and `Software Engineering` all match plainly written keywords
+2. **Location** — US-only, handling `"Austin, TX"`, `"Remote (United States)"`, and Workday's `"3 Locations"` placeholder
+3. **Posting age** — 7-day window, absorbing both ISO timestamps and `"Posted 2 Days Ago"`
+4. **Experience** — targets 1–5 years; excludes staff/principal/director and interns, keeps `Senior Software Engineer` when stated years fall in band
+
+**Optional platform layer** — FastAPI REST API, Celery workers, resume upload, and RAG matching (`sentence-transformers` embeddings with optional LLM explanations) for ranking postings against a resume.
 
 ---
 
 ## Quick start
 
-### CLI monitor (SQLite, email only)
+The CLI monitor is the core path and needs 5 dependencies — no database, no Docker.
 
 ```bash
 git clone https://github.com/achyuthmanku-hub/job-opening-monitor.git
 cd job-opening-monitor
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 cp config.example.yaml config.yaml
 cp companies.example.yaml companies.yaml
-cp .env.example .env
-# Edit .env with SMTP settings
+cp .env.example .env          # add SMTP_USER, SMTP_PASSWORD, NOTIFY_EMAIL
 
-python run.py --dry-run   # preview
-python run.py --seed      # mark current jobs as seen
-python run.py             # real run + email
+python run.py --dry-run       # preview matches, send nothing
+python run.py --seed          # mark current postings as seen
+python run.py                 # real run + email
 ```
 
-### Full platform (Postgres + API + RAG)
+Schedule it daily at 9am:
 
 ```bash
-# Postgres + Redis running locally, then:
-createdb job_monitor   # or ./scripts/init_db.sh
-alembic upgrade head
-
-# In .env:
-# DATABASE_URL=postgresql://localhost/job_monitor
-# REDIS_URL=redis://localhost:6379/0
-# OPENAI_API_KEY=...   # optional, improves match explanations
-
-python run_api.py
+./scripts/install_all_launchd.sh    # macOS launchd
 ```
 
-Open:
-- **Dashboard:** http://localhost:8000  
-- **API docs:** http://localhost:8000/docs  
-- **Matches UI:** http://localhost:8000/ui/matches  
-
-### Docker (local)
+### Full stack
 
 ```bash
 docker compose up
 ```
 
-Runs API, Celery worker, beat scheduler, Postgres, and Redis.
+Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `alert-service` (`:8081`).
 
-### Public URL for friends
-
-See **[DEPLOY.md](DEPLOY.md)** — one-click Render/Railway deploy, then seed jobs from your laptop:
-
-```bash
-export DATABASE_URL='postgresql://...your-host...'
-python scripts/seed_job_pool.py
-# Friends: https://YOUR-APP.onrender.com/ui/upload
-```
+| Layer | Install |
+|---|---|
+| CLI monitor | `pip install -r requirements.txt` |
+| REST API + workers | `pip install -r requirements-api.txt` |
+| RAG matching | `pip install -r requirements-ml.txt` |
+| Tests and linting | `pip install -r requirements-dev.txt` |
 
 ---
 
-## Platform API
-
-### Core workflow
+## Development
 
 ```bash
-# Scan jobs into Postgres
-curl -X POST http://localhost:8000/jobs/scan
+pytest                                  # 141 tests
+ruff check . && ruff format --check .
+mypy src api                            # clean across 70 files
 
-# View RAG matches
-curl "http://localhost:8000/profiles/1/matches?min_score=70&refresh=true"
-
-# Send smart alerts
-curl -X POST http://localhost:8000/alerts/run
+cd services/alert-service && ./mvnw verify   # 19 JUnit tests
 ```
 
-### Background workers (optional)
+CI runs the Python suite on 3.9/3.11/3.12, lint, type checks, and the Java build on every push.
 
-```bash
-celery -A api.celery_app worker -l info
-celery -A api.celery_app beat -l info
-```
-
-Beat schedule: scan hourly, embed, then alerts.
-
-### Company discovery
-
-```bash
-curl -X POST http://localhost:8000/companies/discover \
-  -H "Content-Type: application/json" \
-  -d '{"url": "https://jobs.ashbyhq.com/ramp", "company_name": "Ramp"}'
-
-python scripts/import_company_pack.py us_tech.yaml
-```
-
-Or use the UI: http://localhost:8000/ui/discover
-
-### Auth (optional)
-
-```bash
-python scripts/bootstrap_user.py --email you@example.com --name "Your Name"
-# Set API_AUTH_ENABLED=true in .env
-# Pass X-API-Key on write endpoints
-```
+**Tests focus on the logic that has actually broken:** date parsing across ATS formats, title normalization, US location detection, the experience band, SSRF and path-traversal guards, migration round-trips, and alert deduplication.
 
 ---
 
-## Smart alerts
+## Security
 
-In `config.yaml`:
+Notable hardening, since this service handles credentials and fetches user-supplied URLs:
 
-```yaml
-alerts:
-  profile_id: 1
-  min_match_score: 70
-  include_match_scores: true
-  channels:
-    email: true
-    slack: true
-```
-
-Webhooks in `.env`: `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
-
-Example alert:
-
-```
-Stripe — Backend Engineer (91% fit)
-Why: Java/Spring + payments experience aligns
-Gap: Go preferred
-https://...
-```
+- **Authentication fails closed.** `API_AUTH_ENABLED` defaults to on; a missing environment variable can no longer silently expose every write endpoint.
+- **SSRF protection.** Discovery resolves each submitted URL and rejects loopback, private, link-local, and reserved addresses — including the cloud metadata endpoint at `169.254.169.254`.
+- **Path traversal protection.** Pack import accepts a bare filename and verifies the resolved path stays inside the packs directory.
+- **No credential leakage.** `/health` reports connection state, never the DSN. Internal exceptions are logged, not returned to clients.
+- **Registration requires proof.** Callers must present `BOOTSTRAP_SECRET`, compared in constant time.
 
 ---
 
 ## Configuration
 
-Copy examples and customize (personal files are gitignored):
-
-```bash
-cp config.example.yaml config.yaml
-cp companies.example.yaml companies.yaml
-cp .env.example .env
-```
-
-### Supported company sources
-
-| Type | Example |
-|------|---------|
-| `greenhouse` | `slug: stripe` |
-| `ashby` | `slug: notion` |
-| `lever` | `slug: plaid` |
-| `workday` | `tenant`, `wd`, `site` |
-| `oracle` | `host`, `site` |
-| `amazon` | optional `query` |
-| `career_portal` | full careers URL |
-
-### Filters
-
 ```yaml
+# config.yaml
 keywords:
   - "software engineer"
+  - "java developer"
+  - "full stack java developer"
+  - "j2ee"
+  - "backend engineer"
 
 filters:
   us_only: true
-  posted_min_hours: 1
-  posted_max_hours: 25
+  posted_min_hours: 0
+  posted_max_hours: 168            # 7 days, for Workday's day-granular dates
+  allow_missing_posted_time: true  # some portals omit a post date
+  experience_filter_enabled: true
+  experience_min_years: 1
   experience_max_years: 5
+```
+
+Invalid configuration fails at startup with a specific message — inverted ranges, unknown ATS types, negative timeouts, and companies without sources are all rejected rather than surfacing as a confusing error mid-run.
+
+Supported source types: `greenhouse`, `ashby`, `lever`, `workday`, `oracle`, `amazon`, `smartrecruiters`, `career_portal`, `linkedin`, `indeed`, `glassdoor`.
+
+Add a company by URL:
+
+```bash
+curl -X POST http://localhost:8000/companies/discover \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://jobs.ashbyhq.com/ramp", "company_name": "Ramp"}'
 ```
 
 ---
 
-## Project layout
+## Layout
 
 ```
 job-opening-monitor/
-├── api/                    # FastAPI routes, services, Celery tasks, UI
 ├── src/
-│   ├── scrapers/           # ATS fetchers + rate limiting
-│   ├── nlp/                # JD parser
-│   ├── rag/                # Embeddings + matching
-│   ├── discovery/          # ATS auto-detection
-│   └── notifier/           # Email + Slack/Discord/Telegram
-├── data/company_packs/     # Importable company lists
-├── alembic/                # Postgres migrations
-├── run.py                  # CLI monitor
-├── run_api.py              # API server
-└── docker-compose.yml
+│   ├── scrapers/           # per-ATS fetchers, shared rate limiting and retries
+│   ├── filters/            # role / location / recency / experience matching
+│   ├── nlp/                # JD parsing: skills, seniority, years, clearance
+│   ├── rag/                # chunking, embeddings, resume-to-job scoring
+│   ├── discovery/          # ATS auto-detection and SSRF guard
+│   └── notifier/           # SMTP fallback + alert-service client
+├── api/                    # FastAPI routes, services, Celery tasks, web UI
+├── services/alert-service/ # Spring Boot delivery service
+├── tests/                  # 141 pytest tests
+├── alembic/                # database migrations
+└── scripts/repair_workday_sources.py
 ```
 
 ---
 
 ## Limitations
 
-- LinkedIn, Indeed, and Glassdoor may block automated requests — prefer ATS APIs.  
-- First run emails all unseen jobs unless you seed the database.  
-- RAG explanations use OpenAI when `OPENAI_API_KEY` is set; otherwise vector-only scoring.  
-- Some career portals return 406/empty results; use Greenhouse/Ashby/Workday when possible.
+- LinkedIn, Indeed, and Glassdoor block automated requests frequently; ATS APIs are far more reliable and are preferred wherever a company exposes one.
+- Workday site paths change without notice. Re-run the repair script periodically rather than assuming a working config stays working.
+- RAG explanations need `OPENAI_API_KEY`; without it, matching is vector-similarity only.
+- The first run emails every unseen posting unless you `--seed` first.
+
+---
+
+## Stack
+
+**Python** 3.9+ · FastAPI · SQLAlchemy · Alembic · Celery · Redis · sentence-transformers · pytest · ruff · mypy
+**Java** 21 · Spring Boot 3.4 · Spring Data JPA · Bean Validation · Thymeleaf · JUnit 5 · Mockito · Maven
+**Infrastructure** PostgreSQL · Docker Compose · GitHub Actions
 
 ---
 
@@ -314,10 +233,4 @@ job-opening-monitor/
 
 MIT — see [LICENSE](LICENSE).
 
----
-
-## Author
-
-Built by [Achyuth Reddy Manku](https://github.com/achyuthmanku-hub) as a portfolio / personal productivity system demonstrating backend, data, and applied ML skills.
-
-If this is useful, a ⭐ helps others find it.
+Built by [Achyuth Reddy Manku](https://github.com/achyuthmanku-hub).
