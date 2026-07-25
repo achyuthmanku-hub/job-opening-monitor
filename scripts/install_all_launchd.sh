@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Install hourly + daily email schedulers (no auto-apply).
+# Install daily job monitor scheduler (no auto-apply).
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-"$PROJECT_DIR/scripts/install_launchd.sh" 3600
-"$PROJECT_DIR/scripts/install_daily_launchd.sh" 9 0
+"$PROJECT_DIR/scripts/install_launchd.sh" daily 9
 
-# Remove apply scheduler if previously installed.
-APPLY="$HOME/Library/LaunchAgents/com.jobopeningmonitor.apply.plist"
+# Remove morning/apply/daily schedulers if previously installed.
 MORNING="$HOME/Library/LaunchAgents/com.jobopeningmonitor.morning.plist"
-for PLIST in "$APPLY" "$MORNING"; do
+APPLY="$HOME/Library/LaunchAgents/com.jobopeningmonitor.apply.plist"
+DAILY="$HOME/Library/LaunchAgents/com.jobopeningmonitor.daily.plist"
+for PLIST in "$MORNING" "$APPLY" "$DAILY"; do
     if [[ -f "$PLIST" ]]; then
         launchctl unload "$PLIST" 2>/dev/null || true
         rm -f "$PLIST"
@@ -20,11 +20,9 @@ done
 
 echo ""
 echo "Scheduler setup complete:"
-echo "  • Every hour → new postings email (1–25h window)"
-echo "  • Daily 9:00 AM → digest email (last ~48h, 1–5 yrs filter)"
+echo "  • Daily at 9:00 AM → job monitor (email new postings only)"
 echo ""
-echo "Logs:"
-echo "  ${PROJECT_DIR}/data/monitor.log"
-echo "  ${PROJECT_DIR}/data/daily_digest.log"
+echo "Logs: ${PROJECT_DIR}/data/monitor.log"
 echo ""
-echo "Auto-apply is separate and disabled by default."
+echo "Auto-apply is separate. Run manually when needed:"
+echo "  python run_apply.py --force"

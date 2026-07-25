@@ -1,21 +1,28 @@
 # Copy to config.yaml and customize.
 
-# Run every hour when using the posting window filter.
-schedule: "0 * * * *"
+# Run daily at 9:00 AM (the 7-day posting window covers daily cadence).
+schedule: "0 9 * * *"
 
 # Role filter — matches job title only (case-insensitive substring).
 keywords:
   - "software engineer"
   - "software developer"
   - "java developer"
+  - "full stack java developer"
+  - "full stack developer"
+  - "full stack engineer"
+  - "java engineer"
+  - "j2ee"
   - "senior software engineer"
   - "backend engineer"
   - "back end engineer"
+  - "backend developer"
 
 filters:
   us_only: true                      # United States locations only
-  posted_min_hours: 1                # At least 1 hour ago (when post time exists)
-  posted_max_hours: 25               # At most 25 hours ago (when post time exists)
+  # Workday dates are day-granular ("Posted Today" / "Posted N Days Ago").
+  posted_min_hours: 0
+  posted_max_hours: 168              # 7 days — catches Workday day-level stamps
   allow_missing_posted_time: true    # Still alert on career portals without a post date
   experience_filter_enabled: true
   # Keep mid-level / early-career band (about 1–5 years required)

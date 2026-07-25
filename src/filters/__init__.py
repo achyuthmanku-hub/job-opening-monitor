@@ -42,11 +42,35 @@ NON_US_MARKERS = (
 )
 
 
+def _normalize_title(text: str) -> str:
+    """Lowercase and collapse punctuation so hyphen/slash variants still match."""
+    lowered = (text or "").lower()
+    lowered = lowered.replace("/", " ").replace("&", " ")
+    lowered = re.sub(r"[-_.,+]+", " ", lowered)
+    return re.sub(r"\s+", " ", lowered).strip()
+
+
 def matches_role(job: JobPosting, keywords: list[str]) -> bool:
+    """Case-insensitive title match with light normalization.
+
+    Also treats ``software engineer`` as matching ``software engineering``,
+    and hyphenated forms like ``full-stack`` / ``back-end``.
+    """
     if not keywords:
         return True
-    title = job.title.lower()
-    return any(keyword in title for keyword in keywords)
+    title = _normalize_title(job.title)
+    for keyword in keywords:
+        needle = _normalize_title(keyword)
+        if not needle:
+            continue
+        if needle in title:
+            return True
+        # "software engineer" ↔ "software engineering"
+        if needle.endswith(" engineer") and f"{needle}ing" in title:
+            return True
+        if needle.endswith(" developer") and f"{needle[:-9]}development" in title:
+            return True
+    return False
 
 
 def is_us_location(job: JobPosting) -> bool:
@@ -66,6 +90,12 @@ def is_us_location(job: JobPosting) -> bool:
         return True
 
     if re.search(r"\bremote\b.*\bus\b", lower) or re.search(r"\bus\b.*\bremote\b", lower):
+        return True
+
+    # Workday multi-site placeholder ("3 Locations") — no country given.
+    # Allow through when no non-US marker is present; otherwise nearly every
+    # multi-office US Workday role is dropped.
+    if re.search(r"\b\d+\s+locations?\b", lower) or "multiple locations" in lower:
         return True
 
     state_match = re.search(r",\s*([A-Z]{2})(?:\s|,|$)", location)
@@ -120,10 +150,11 @@ def _hours_since_posted(posted_at: str, now: datetime) -> Optional[float]:
         return None
 
     if "today" in lower:
-        return None
+        # Workday day-granularity: treat as ~12 hours old so it stays in-window.
+        return 12.0
 
     if "yesterday" in lower:
-        return 24
+        return 24.0
 
     return None
 

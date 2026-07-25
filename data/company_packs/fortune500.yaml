@@ -353,11 +353,8 @@ companies:
   # --- Retail / consumer F500 ---
   - name: Walmart
     sources:
-      - type: workday
-        tenant: walmart
-        wd: wd5
-        site: WalmartExternal
-        query: software engineer
+      - type: career_portal
+        url: https://careers.walmart.com/us/en/search-results?keywords=software%20engineer
   - name: Target
     sources:
       - type: workday
@@ -367,18 +364,12 @@ companies:
         query: software engineer
   - name: Costco
     sources:
-      - type: workday
-        tenant: costco
-        wd: wd1
-        site: External
-        query: software engineer
+      - type: career_portal
+        url: https://www.costco.com/jobs.html
   - name: Home Depot
     sources:
-      - type: workday
-        tenant: homedepot
-        wd: wd5
-        site: HDCareers
-        query: software engineer
+      - type: career_portal
+        url: https://careers.homedepot.com/job-search-results/?keyword=software%20engineer
   - name: Best Buy
     sources:
       - type: workday

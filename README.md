@@ -12,24 +12,18 @@ Built as a production-style backend system: FastAPI API, PostgreSQL, Celery work
 
 Jobs are scraped **once** into a shared pool. Each person uploads their own resume and gets a personal ranked list.
 
-1. **You (operator):** import company packs → scan → embed jobs  
+1. **You (operator):** import Fortune 500 pack → scan → embed jobs  
 2. **Friends:** open the site → **Upload resume** → see matches  
 
 ```bash
 python scripts/import_company_pack.py fortune500.yaml
-python scripts/import_company_pack.py expanded_ats.yaml
 # start API: python run_api.py
 curl -X POST http://localhost:8000/jobs/scan
 curl -X POST "http://localhost:8000/jobs/embed"
 # Friends visit: http://localhost:8000/ui/upload
 ```
 
-Company packs (`data/company_packs/`):
-- `fortune500.yaml` — major US employers  
-- `expanded_ats.yaml` — 100+ extra Greenhouse / Ashby / Lever boards  
-- `us_tech.yaml` / `fintech.yaml` — smaller starter packs  
-
-**Experience filter (config):** `experience_min_years: 1` and `experience_max_years: 5` — keeps early/mid roles, drops pure internships and senior / 6+ year postings.
+The Fortune 500 pack (`data/company_packs/fortune500.yaml`) covers **100+** major US employers with public ATS boards (not every F500 site is scrapeable).
 
 ---
 
@@ -132,21 +126,10 @@ cp companies.example.yaml companies.yaml
 cp .env.example .env
 # Edit .env with SMTP settings
 
-python run.py --dry-run   # preview matching jobs (no email)
-python run.py --seed      # mark current jobs as seen (avoids email flood)
-python run.py             # run now + email new openings
-python run.py --digest    # daily digest email (last ~48 hours)
+python run.py --dry-run   # preview
+python run.py --seed      # mark current jobs as seen
+python run.py             # real run + email
 ```
-
-### Daily emails on macOS
-
-```bash
-chmod +x scripts/install_*.sh
-./scripts/install_all_launchd.sh
-# Hourly alerts + daily digest at 9:00 AM (US keywords, 1–5 yrs, local companies.yaml)
-```
-
-Filters live in `config.yaml` (`experience_min_years: 1`, `experience_max_years: 5`). Company list is local `companies.yaml` (gitignored).
 
 ### Full platform (Postgres + API + RAG)
 

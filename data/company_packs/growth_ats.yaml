@@ -1,0 +1,559 @@
+pack: growth_ats
+description: 'Second expansion pack: mid-size tech, SaaS, fintech, health-tech, and
+  aerospace/AV companies with public Greenhouse, Ashby, or Lever boards. Merge with
+  fortune500.yaml + expanded_ats.yaml for 500+ company coverage.
+
+  '
+companies:
+- name: 6sense
+  sources:
+  - type: greenhouse
+    slug: 6sense
+- name: Abnormal Security
+  sources:
+  - type: greenhouse
+    slug: abnormalsecurity
+- name: Affinity
+  sources:
+  - type: greenhouse
+    slug: affinity
+- name: Aircall
+  sources:
+  - type: lever
+    slug: aircall
+- name: Alchemy
+  sources:
+  - type: ashby
+    slug: alchemy
+- name: Algolia
+  sources:
+  - type: greenhouse
+    slug: algolia
+- name: Alloy
+  sources:
+  - type: greenhouse
+    slug: alloy
+- name: Anyscale
+  sources:
+  - type: lever
+    slug: anyscale
+- name: AppLovin
+  sources:
+  - type: greenhouse
+    slug: applovin
+- name: AppsFlyer
+  sources:
+  - type: greenhouse
+    slug: appsflyer
+- name: Astranis
+  sources:
+  - type: greenhouse
+    slug: astranis
+- name: Astronomer
+  sources:
+  - type: ashby
+    slug: astronomer
+- name: Attentive
+  sources:
+  - type: greenhouse
+    slug: attentive
+- name: Aurora Innovation
+  sources:
+  - type: greenhouse
+    slug: aurorainnovation
+- name: Axon
+  sources:
+  - type: greenhouse
+    slug: axon
+- name: Betterment
+  sources:
+  - type: greenhouse
+    slug: betterment
+- name: BitGo
+  sources:
+  - type: greenhouse
+    slug: bitgo
+- name: C3 AI
+  sources:
+  - type: greenhouse
+    slug: c3iot
+- name: Calm
+  sources:
+  - type: greenhouse
+    slug: calm
+- name: Carvana
+  sources:
+  - type: greenhouse
+    slug: carvana
+- name: Cedar
+  sources:
+  - type: ashby
+    slug: cedar
+- name: Celonis
+  sources:
+  - type: greenhouse
+    slug: celonis
+- name: Checkr
+  sources:
+  - type: greenhouse
+    slug: checkr
+- name: CircleCI
+  sources:
+  - type: greenhouse
+    slug: circleci
+- name: ClassDojo
+  sources:
+  - type: ashby
+    slug: classdojo
+- name: ClickUp
+  sources:
+  - type: ashby
+    slug: clickup
+- name: Cockroach Labs
+  sources:
+  - type: greenhouse
+    slug: cockroachlabs
+- name: Cognition
+  sources:
+  - type: ashby
+    slug: cognition
+- name: Collibra
+  sources:
+  - type: greenhouse
+    slug: collibra
+- name: Compass
+  sources:
+  - type: greenhouse
+    slug: urbancompass
+- name: Contentful
+  sources:
+  - type: greenhouse
+    slug: contentful
+- name: Culture Amp
+  sources:
+  - type: greenhouse
+    slug: cultureamp
+- name: Current
+  sources:
+  - type: greenhouse
+    slug: current
+- name: DailyPay
+  sources:
+  - type: ashby
+    slug: dailypay
+- name: Dashlane
+  sources:
+  - type: greenhouse
+    slug: dashlane
+- name: Dataiku
+  sources:
+  - type: greenhouse
+    slug: dataiku
+- name: Deel
+  sources:
+  - type: ashby
+    slug: deel
+- name: Degreed
+  sources:
+  - type: greenhouse
+    slug: degreed
+- name: Dialpad
+  sources:
+  - type: greenhouse
+    slug: dialpad
+- name: DigitalOcean
+  sources:
+  - type: greenhouse
+    slug: digitalocean98
+- name: Docker
+  sources:
+  - type: ashby
+    slug: docker
+- name: Drata
+  sources:
+  - type: ashby
+    slug: drata
+- name: Druva
+  sources:
+  - type: greenhouse
+    slug: druva
+- name: ElevenLabs
+  sources:
+  - type: ashby
+    slug: elevenlabs
+- name: Envoy
+  sources:
+  - type: ashby
+    slug: envoy
+- name: Everlaw
+  sources:
+  - type: greenhouse
+    slug: everlaw
+- name: FanDuel
+  sources:
+  - type: greenhouse
+    slug: fanduel
+- name: Fastly
+  sources:
+  - type: greenhouse
+    slug: fastly
+- name: Feedzai
+  sources:
+  - type: greenhouse
+    slug: feedzai
+- name: Forter
+  sources:
+  - type: greenhouse
+    slug: forter
+- name: FullStory
+  sources:
+  - type: ashby
+    slug: fullstory
+- name: Gemini
+  sources:
+  - type: greenhouse
+    slug: gemini
+- name: Glossier
+  sources:
+  - type: greenhouse
+    slug: glossier
+- name: GoFundMe
+  sources:
+  - type: greenhouse
+    slug: gofundme
+- name: Grafana Labs
+  sources:
+  - type: greenhouse
+    slug: grafanalabs
+- name: Greenlight
+  sources:
+  - type: lever
+    slug: greenlight
+- name: Guild
+  sources:
+  - type: greenhouse
+    slug: guild
+- name: Harry's
+  sources:
+  - type: greenhouse
+    slug: harrys
+- name: Harvey
+  sources:
+  - type: ashby
+    slug: harvey
+- name: Highspot
+  sources:
+  - type: lever
+    slug: highspot
+- name: HomeLight
+  sources:
+  - type: greenhouse
+    slug: homelight
+- name: Hopper
+  sources:
+  - type: ashby
+    slug: hopper
+- name: Ironclad
+  sources:
+  - type: ashby
+    slug: ironcladhq
+- name: Iterable
+  sources:
+  - type: greenhouse
+    slug: iterable
+- name: Justworks
+  sources:
+  - type: greenhouse
+    slug: justworks
+- name: Karat
+  sources:
+  - type: greenhouse
+    slug: karat
+- name: Klaviyo
+  sources:
+  - type: greenhouse
+    slug: klaviyo
+- name: Komodo Health
+  sources:
+  - type: greenhouse
+    slug: komodohealth
+- name: Kong
+  sources:
+  - type: ashby
+    slug: kong
+- name: Lattice
+  sources:
+  - type: greenhouse
+    slug: lattice
+- name: Liftoff
+  sources:
+  - type: greenhouse
+    slug: liftoff
+- name: Lucid Software
+  sources:
+  - type: greenhouse
+    slug: lucidsoftware
+- name: mabl
+  sources:
+  - type: greenhouse
+    slug: mabl
+- name: Mapbox
+  sources:
+  - type: ashby
+    slug: mapbox
+- name: Match Group
+  sources:
+  - type: lever
+    slug: matchgroup
+- name: Maven Clinic
+  sources:
+  - type: greenhouse
+    slug: mavenclinic
+- name: Mercari
+  sources:
+  - type: greenhouse
+    slug: mercari
+- name: Middesk
+  sources:
+  - type: ashby
+    slug: middesk
+- name: Mindbody
+  sources:
+  - type: greenhouse
+    slug: mindbody
+- name: Modal
+  sources:
+  - type: ashby
+    slug: modal
+- name: Motional
+  sources:
+  - type: greenhouse
+    slug: motional
+- name: Mural
+  sources:
+  - type: ashby
+    slug: mural
+- name: Mux
+  sources:
+  - type: ashby
+    slug: mux
+- name: Narvar
+  sources:
+  - type: greenhouse
+    slug: narvar
+- name: Navan
+  sources:
+  - type: greenhouse
+    slug: tripactions
+- name: Netlify
+  sources:
+  - type: greenhouse
+    slug: netlify
+- name: Nylas
+  sources:
+  - type: ashby
+    slug: nylas
+- name: Olo
+  sources:
+  - type: lever
+    slug: olo
+- name: OpenGov
+  sources:
+  - type: ashby
+    slug: opengov
+- name: OpenSea
+  sources:
+  - type: ashby
+    slug: opensea
+- name: OpenTable
+  sources:
+  - type: greenhouse
+    slug: opentable
+- name: Outreach
+  sources:
+  - type: lever
+    slug: outreach
+- name: Pantheon
+  sources:
+  - type: greenhouse
+    slug: pantheon
+- name: Paxos
+  sources:
+  - type: ashby
+    slug: paxos
+- name: Pendo
+  sources:
+  - type: greenhouse
+    slug: pendo
+- name: Persona
+  sources:
+  - type: ashby
+    slug: persona
+- name: Quantcast
+  sources:
+  - type: lever
+    slug: quantcast
+- name: Qualia
+  sources:
+  - type: greenhouse
+    slug: qualia
+- name: Quora
+  sources:
+  - type: ashby
+    slug: quora
+- name: Redis
+  sources:
+  - type: ashby
+    slug: redis
+- name: Relativity Space
+  sources:
+  - type: greenhouse
+    slug: relativity
+- name: Replit
+  sources:
+  - type: ashby
+    slug: replit
+- name: Ro
+  sources:
+  - type: lever
+    slug: ro
+- name: Rocket Lab
+  sources:
+  - type: greenhouse
+    slug: rocketlab
+- name: SeatGeek
+  sources:
+  - type: greenhouse
+    slug: seatgeek
+- name: Sendbird
+  sources:
+  - type: greenhouse
+    slug: sendbird
+- name: Sentry
+  sources:
+  - type: ashby
+    slug: sentry
+- name: Shield AI
+  sources:
+  - type: lever
+    slug: shieldai
+- name: Sierra
+  sources:
+  - type: ashby
+    slug: sierra
+- name: SimpliSafe
+  sources:
+  - type: greenhouse
+    slug: simplisafe
+- name: Skydio
+  sources:
+  - type: ashby
+    slug: skydio
+- name: SonarSource
+  sources:
+  - type: lever
+    slug: sonarsource
+- name: SpaceX
+  sources:
+  - type: greenhouse
+    slug: spacex
+- name: SpotHero
+  sources:
+  - type: greenhouse
+    slug: spothero
+- name: Sprout Social
+  sources:
+  - type: greenhouse
+    slug: sproutsocial
+- name: Squarespace
+  sources:
+  - type: greenhouse
+    slug: squarespace
+- name: Starburst
+  sources:
+  - type: greenhouse
+    slug: starburst
+- name: Strava
+  sources:
+  - type: ashby
+    slug: strava
+- name: Supabase
+  sources:
+  - type: ashby
+    slug: supabase
+- name: Tanium
+  sources:
+  - type: greenhouse
+    slug: tanium
+- name: TaskRabbit
+  sources:
+  - type: greenhouse
+    slug: taskrabbit
+- name: Textio
+  sources:
+  - type: greenhouse
+    slug: textio
+- name: Together AI
+  sources:
+  - type: greenhouse
+    slug: togetherai
+- name: Twitch
+  sources:
+  - type: greenhouse
+    slug: twitch
+- name: Upgrade
+  sources:
+  - type: greenhouse
+    slug: upgrade
+- name: Upstart
+  sources:
+  - type: greenhouse
+    slug: upstart
+- name: Upwork
+  sources:
+  - type: greenhouse
+    slug: upwork
+- name: Vanta
+  sources:
+  - type: ashby
+    slug: vanta
+- name: Verkada
+  sources:
+  - type: greenhouse
+    slug: verkada
+- name: Virta Health
+  sources:
+  - type: ashby
+    slug: virtahealth
+- name: Wiz
+  sources:
+  - type: greenhouse
+    slug: wizinc
+- name: Workato
+  sources:
+  - type: greenhouse
+    slug: workato
+- name: xAI
+  sources:
+  - type: greenhouse
+    slug: xai
+- name: Yext
+  sources:
+  - type: greenhouse
+    slug: yext
+- name: Zipline
+  sources:
+  - type: greenhouse
+    slug: flyzipline
+- name: Zocdoc
+  sources:
+  - type: greenhouse
+    slug: zocdoc
+- name: ZoomInfo
+  sources:
+  - type: greenhouse
+    slug: zoominfo
+- name: Zwift
+  sources:
+  - type: greenhouse
+    slug: zwift

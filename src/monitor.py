@@ -66,9 +66,10 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
         matching = [job for job in fetched if job_matches_filters(job, settings)]
         excluded = len(fetched) - len(matching)
         logger.info(
-            "Matched %d job(s) after US / role / posting-time / experience (0-%d yrs) filters "
+            "Matched %d job(s) after US / role / posting-time / experience (%d-%d yrs) filters "
             "(%d excluded).",
             len(matching),
+            int(settings.get("experience_min_years", 1)),
             exp_max,
             excluded,
         )
