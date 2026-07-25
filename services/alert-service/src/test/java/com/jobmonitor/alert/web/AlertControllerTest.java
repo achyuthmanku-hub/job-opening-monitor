@@ -8,6 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jobmonitor.alert.config.AlertProperties;
+import com.jobmonitor.alert.config.ApiKeyAuthFilter;
+import com.jobmonitor.alert.config.SecurityConfiguration;
 import com.jobmonitor.alert.service.AlertDeliveryException;
 import com.jobmonitor.alert.service.AlertDispatchService;
 import com.jobmonitor.alert.web.dto.AlertDispatchRequest;
@@ -16,13 +19,21 @@ import com.jobmonitor.alert.web.dto.JobAlertItem;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(AlertController.class)
+@Import(SecurityConfiguration.class)
+@EnableConfigurationProperties(AlertProperties.class)
+@ActiveProfiles("test")
 class AlertControllerTest {
+
+    private static final String API_KEY = "test-key";
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
@@ -39,6 +50,31 @@ class AlertControllerTest {
     }
 
     @Test
+    void rejectsRequestsWithoutAnApiKey() throws Exception {
+        mockMvc
+                .perform(
+                        post("/api/v1/alerts")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(json(new AlertDispatchRequest("dev@example.com", List.of(validJob()), false))))
+                .andExpect(status().isUnauthorized());
+
+        verifyNoInteractions(dispatchService);
+    }
+
+    @Test
+    void rejectsRequestsWithAWrongApiKey() throws Exception {
+        mockMvc
+                .perform(
+                        post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, "wrong-key")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(json(new AlertDispatchRequest("dev@example.com", List.of(validJob()), false))))
+                .andExpect(status().isUnauthorized());
+
+        verifyNoInteractions(dispatchService);
+    }
+
+    @Test
     void returns201WhenAnAlertIsSent() throws Exception {
         when(dispatchService.dispatch(any()))
                 .thenReturn(new AlertDispatchResponse(1, 1, 0, false, List.of()));
@@ -46,6 +82,7 @@ class AlertControllerTest {
         mockMvc
                 .perform(
                         post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, API_KEY)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(json(new AlertDispatchRequest("dev@example.com", List.of(validJob()), false))))
                 .andExpect(status().isCreated())
@@ -61,6 +98,7 @@ class AlertControllerTest {
         mockMvc
                 .perform(
                         post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, API_KEY)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(json(new AlertDispatchRequest("dev@example.com", List.of(validJob()), false))))
                 .andExpect(status().isOk())
@@ -73,6 +111,7 @@ class AlertControllerTest {
         mockMvc
                 .perform(
                         post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, API_KEY)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(json(new AlertDispatchRequest("not-an-email", List.of(validJob()), false))))
                 .andExpect(status().isBadRequest())
@@ -86,6 +125,7 @@ class AlertControllerTest {
         mockMvc
                 .perform(
                         post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, API_KEY)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(json(new AlertDispatchRequest("dev@example.com", List.of(), false))))
                 .andExpect(status().isBadRequest());
@@ -101,6 +141,7 @@ class AlertControllerTest {
         mockMvc
                 .perform(
                         post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, API_KEY)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(json(new AlertDispatchRequest("dev@example.com", List.of(invalid), false))))
                 .andExpect(status().isBadRequest());
@@ -116,6 +157,7 @@ class AlertControllerTest {
         mockMvc
                 .perform(
                         post("/api/v1/alerts")
+                                .header(ApiKeyAuthFilter.HEADER, API_KEY)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(json(new AlertDispatchRequest("dev@example.com", List.of(validJob()), false))))
                 .andExpect(status().isBadGateway())

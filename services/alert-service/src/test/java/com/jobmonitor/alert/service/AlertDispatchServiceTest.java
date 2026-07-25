@@ -17,6 +17,7 @@ import com.jobmonitor.alert.repository.DeliveredAlertRepository;
 import com.jobmonitor.alert.web.dto.AlertDispatchRequest;
 import com.jobmonitor.alert.web.dto.AlertDispatchResponse;
 import com.jobmonitor.alert.web.dto.JobAlertItem;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -44,15 +45,18 @@ class AlertDispatchServiceTest {
     @Captor private ArgumentCaptor<List<JobAlertItem>> sentJobs;
 
     private AlertDispatchService service;
+    private SimpleMeterRegistry meterRegistry;
 
     @BeforeEach
     void setUp() {
+        meterRegistry = new SimpleMeterRegistry();
         service =
                 new AlertDispatchService(
                         repository,
                         emailSender,
-                        new AlertProperties("alerts@example.com", 90),
-                        Clock.fixed(NOW, ZoneOffset.UTC));
+                        new AlertProperties("alerts@example.com", 90, "test-key"),
+                        Clock.fixed(NOW, ZoneOffset.UTC),
+                        meterRegistry);
     }
 
     private static JobAlertItem job(String key) {
@@ -76,6 +80,16 @@ class AlertDispatchServiceTest {
             assertThat(response.suppressed()).isZero();
             verify(emailSender).sendJobAlert(eq(RECIPIENT), sentJobs.capture());
             assertThat(sentJobs.getValue()).extracting(JobAlertItem::jobKey).containsExactly("a", "b");
+        }
+
+        @Test
+        void recordsSentAndSuppressedMetrics() {
+            when(repository.findDeliveredJobKeys(anyString(), any())).thenReturn(Set.of("a"));
+
+            service.dispatch(new AlertDispatchRequest(RECIPIENT, List.of(job("a"), job("b")), false));
+
+            assertThat(meterRegistry.counter("alerts.postings.sent").count()).isEqualTo(1.0);
+            assertThat(meterRegistry.counter("alerts.postings.suppressed").count()).isEqualTo(1.0);
         }
 
         @Test

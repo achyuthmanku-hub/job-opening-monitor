@@ -7,6 +7,9 @@ spring:
     username: ${DATABASE_USER:postgres}
     password: ${DATABASE_PASSWORD:}
 
+  # Schema is owned by Flyway (db/migration); Hibernate only validates it.
+  flyway:
+    enabled: true
   jpa:
     hibernate:
       ddl-auto: validate
@@ -32,12 +35,14 @@ spring:
 alert:
   from: ${ALERT_FROM:${SMTP_USER:alerts@example.com}}
   retention-days: ${ALERT_RETENTION_DAYS:90}
+  # Callers must send this in X-API-Key. Blank means every request is rejected.
+  api-key: ${ALERT_API_KEY:}
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health,info,metrics,prometheus
   endpoint:
     health:
       # Never expose connection details on a public probe.

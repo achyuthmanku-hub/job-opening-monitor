@@ -45,6 +45,11 @@ def alert_service_url() -> Optional[str]:
     return url.rstrip("/") or None
 
 
+def alert_service_api_key() -> str:
+    """Shared secret the Java service expects in the X-API-Key header."""
+    return os.getenv("ALERT_SERVICE_API_KEY", "").strip()
+
+
 def _to_payload(job: JobPosting) -> dict:
     return {
         "jobKey": job.id,
@@ -76,9 +81,19 @@ def dispatch_alerts(
         "jobs": [_to_payload(job) for job in jobs],
         "dryRun": dry_run,
     }
+    headers = {}
+    api_key = alert_service_api_key()
+    if api_key:
+        headers["X-API-Key"] = api_key
+    else:
+        logger.warning(
+            "ALERT_SERVICE_API_KEY is not set; the alert service will reject the request."
+        )
 
     try:
-        response = requests.post(f"{base_url}/api/v1/alerts", json=payload, timeout=timeout)
+        response = requests.post(
+            f"{base_url}/api/v1/alerts", json=payload, headers=headers, timeout=timeout
+        )
         response.raise_for_status()
     except requests.RequestException as exc:
         raise AlertServiceError(f"Alert service request failed: {exc}") from exc

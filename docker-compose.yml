@@ -25,6 +25,7 @@ services:
       DATABASE_URL: postgresql://jobmonitor:jobmonitor@postgres:5432/job_monitor
       REDIS_URL: redis://redis:6379/0
       ALERT_SERVICE_URL: http://alert-service:8081
+      ALERT_SERVICE_API_KEY: ${ALERT_API_KEY:-change-me-shared-key}
     depends_on:
       - postgres
       - redis
@@ -44,7 +45,8 @@ services:
       DATABASE_URL: jdbc:postgresql://postgres:5432/job_monitor
       DATABASE_USER: jobmonitor
       DATABASE_PASSWORD: jobmonitor
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      # Schema is managed by Flyway migrations baked into the image.
+      ALERT_API_KEY: ${ALERT_API_KEY:-change-me-shared-key}
     depends_on:
       - postgres
 

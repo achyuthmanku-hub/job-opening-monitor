@@ -5,6 +5,10 @@ spring:
     username: sa
     password: ""
 
+  # Fast H2 tests let Hibernate create the schema; the Testcontainers
+  # integration test runs the real Flyway migrations against Postgres.
+  flyway:
+    enabled: false
   jpa:
     hibernate:
       ddl-auto: create-drop
@@ -17,3 +21,4 @@ spring:
 alert:
   from: alerts@example.com
   retention-days: 30
+  api-key: test-key

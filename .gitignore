@@ -37,3 +37,6 @@ target/
 .idea/
 .vscode/
 *.iml
+
+# Personal drafts (blog posts, resume material)
+drafts/

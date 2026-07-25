@@ -28,9 +28,10 @@ class FakeResponse:
 def captured(monkeypatch):
     calls = {}
 
-    def fake_post(url, json=None, timeout=None):
+    def fake_post(url, json=None, headers=None, timeout=None):
         calls["url"] = url
         calls["json"] = json
+        calls["headers"] = headers
         calls["timeout"] = timeout
         return FakeResponse({"received": 2, "sent": 1, "suppressed": 1, "dryRun": False})
 
@@ -57,6 +58,22 @@ def test_posts_jobs_in_the_service_schema(make_job, captured):
     assert body["dryRun"] is False
     assert set(body["jobs"][0]) == {"jobKey", "company", "title", "url", "location", "source"}
     assert result == DispatchResult(received=2, sent=1, suppressed=1, dry_run=False)
+
+
+def test_sends_api_key_header_when_configured(make_job, captured, monkeypatch):
+    monkeypatch.setenv("ALERT_SERVICE_API_KEY", "s3cret")
+
+    dispatch_alerts([make_job()], "dev@example.com", base_url="http://alerts:8081")
+
+    assert captured["headers"] == {"X-API-Key": "s3cret"}
+
+
+def test_omits_api_key_header_when_unset(make_job, captured, monkeypatch):
+    monkeypatch.delenv("ALERT_SERVICE_API_KEY", raising=False)
+
+    dispatch_alerts([make_job()], "dev@example.com", base_url="http://alerts:8081")
+
+    assert captured["headers"] == {}
 
 
 def test_empty_batch_short_circuits_without_a_request(monkeypatch):

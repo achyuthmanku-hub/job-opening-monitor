@@ -6,6 +6,8 @@ import com.jobmonitor.alert.repository.DeliveredAlertRepository;
 import com.jobmonitor.alert.web.dto.AlertDispatchRequest;
 import com.jobmonitor.alert.web.dto.AlertDispatchResponse;
 import com.jobmonitor.alert.web.dto.JobAlertItem;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -35,16 +37,27 @@ public class AlertDispatchService {
     private final EmailSender emailSender;
     private final AlertProperties properties;
     private final Clock clock;
+    private final Counter sentCounter;
+    private final Counter suppressedCounter;
 
     public AlertDispatchService(
             DeliveredAlertRepository repository,
             EmailSender emailSender,
             AlertProperties properties,
-            Clock clock) {
+            Clock clock,
+            MeterRegistry meterRegistry) {
         this.repository = repository;
         this.emailSender = emailSender;
         this.properties = properties;
         this.clock = clock;
+        this.sentCounter =
+                Counter.builder("alerts.postings.sent")
+                        .description("Job postings emailed to recipients")
+                        .register(meterRegistry);
+        this.suppressedCounter =
+                Counter.builder("alerts.postings.suppressed")
+                        .description("Job postings suppressed as duplicates")
+                        .register(meterRegistry);
     }
 
     @Transactional
@@ -68,6 +81,7 @@ public class AlertDispatchService {
         int duplicatesInBatch = request.jobs().size() - unique.size();
         if (toSend.isEmpty()) {
             log.info("Nothing new for {}; suppressed {} posting(s)", recipient, suppressed.size());
+            suppressedCounter.increment(suppressed.size() + duplicatesInBatch);
             return new AlertDispatchResponse(
                     request.jobs().size(), 0, suppressed.size() + duplicatesInBatch, request.dryRun(), suppressed);
         }
@@ -86,6 +100,8 @@ public class AlertDispatchService {
         // failure does not permanently suppress these postings.
         emailSender.sendJobAlert(recipient, toSend);
         recordDelivery(recipient, toSend);
+        sentCounter.increment(toSend.size());
+        suppressedCounter.increment(suppressed.size() + duplicatesInBatch);
 
         return new AlertDispatchResponse(
                 request.jobs().size(),

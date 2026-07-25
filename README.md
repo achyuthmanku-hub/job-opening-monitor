@@ -37,19 +37,33 @@ The general lesson is in the failure mode, not the fix: a scraper that returns z
 
 ## Architecture
 
-```
-                    ┌──────────────────────────────────────────┐
-                    │  Python pipeline  (ingest + intelligence) │
-   8 ATS APIs ─────▶│  scrape → filter → NLP parse → RAG match  │
-   564 sources      └────────────────────┬─────────────────────┘
-                                         │  POST /api/v1/alerts
-                                         ▼
-                    ┌──────────────────────────────────────────┐
-                    │  alert-service   (Java / Spring Boot)     │
-                    │  dedupe → render → send → record          │──▶ SMTP
-                    └────────────────────┬─────────────────────┘
-                                         ▼
-                                    PostgreSQL
+```mermaid
+flowchart LR
+    subgraph sources["537 companies / 8 ATS types"]
+        GH[Greenhouse]
+        WD[Workday]
+        ASH[Ashby]
+        OTHER[Lever · LinkedIn · portals]
+    end
+
+    subgraph python["Python pipeline"]
+        SCRAPE[Scrape<br/>rate-limited + retried] --> FILTER[Filter<br/>role · US · age · experience]
+        FILTER --> NLP[NLP parse<br/>skills · seniority · years]
+        NLP --> RAG[RAG match<br/>resume embeddings]
+    end
+
+    subgraph java["alert-service (Java / Spring Boot)"]
+        AUTH[X-API-Key auth] --> DEDUPE[Dedupe<br/>unique recipient+job]
+        DEDUPE --> SEND[Render + send]
+        SEND --> RECORD[Record delivery]
+    end
+
+    sources --> SCRAPE
+    FILTER -- "POST /api/v1/alerts" --> AUTH
+    SEND --> SMTP[(SMTP)]
+    RECORD --> PG[(PostgreSQL<br/>Flyway-managed)]
+    RAG --> PG2[(PostgreSQL<br/>Alembic-managed)]
+    java -- "/actuator/prometheus" --> PROM[Prometheus metrics]
 ```
 
 ### Why delivery is a separate Java service
@@ -57,6 +71,13 @@ The general lesson is in the failure mode, not the fix: a scraper that returns z
 The pipeline is stateless between runs: it rescans the same 537 boards daily and re-derives the same postings. A retried or partially failed run will resubmit jobs it has already emailed. Answering *"has this person already seen this posting?"* needs durable state and a uniqueness guarantee, not process memory.
 
 `alert-service` is that boundary. A unique constraint on `(recipient, job_key)` makes delivery idempotent, so submitting a batch twice sends one email. It records delivery **only after** the SMTP transport accepts the message — recording first would mean an outage permanently suppresses postings that were never sent.
+
+The service is built the way a production Java service should be:
+
+- **Flyway migrations** own the schema (`db/migration`); Hibernate runs in `validate` mode and never mutates tables.
+- **Spring Security** protects the API with a constant-time `X-API-Key` check that fails closed when no key is configured.
+- **Testcontainers** integration tests run the real migrations against Postgres 16 in Docker; fast unit tests stay on H2.
+- **Micrometer** counters (`alerts.postings.sent`, `alerts.postings.suppressed`) plus JVM and HTTP metrics are exposed at `/actuator/prometheus`.
 
 The split also follows the dependency weight. The pipeline needs `torch` and `sentence-transformers`; the alert path needs neither and stays a small, fast-starting service.
 
@@ -132,16 +153,18 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 141 tests
+pytest                                  # 147 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
-cd services/alert-service && ./mvnw verify   # 19 JUnit tests
+cd services/alert-service && ./mvnw verify   # 30 JUnit tests (Testcontainers ones need Docker)
 ```
 
 CI runs the Python suite on 3.9/3.11/3.12, lint, type checks, and the Java build on every push.
 
-**Tests focus on the logic that has actually broken:** date parsing across ATS formats, title normalization, US location detection, the experience band, SSRF and path-traversal guards, migration round-trips, and alert deduplication.
+**Tests focus on the logic that has actually broken:** date parsing across ATS formats, title normalization, US location detection, the experience band, SSRF and path-traversal guards, migration round-trips, and alert deduplication — including four integration tests that run the Flyway migrations against a real Postgres container.
+
+Every run writes operational stats (sources succeeded/failed, jobs fetched/matched/new, duration) to the log and `data/last_run_summary.json`.
 
 ---
 
@@ -154,6 +177,7 @@ Notable hardening, since this service handles credentials and fetches user-suppl
 - **Path traversal protection.** Pack import accepts a bare filename and verifies the resolved path stays inside the packs directory.
 - **No credential leakage.** `/health` reports connection state, never the DSN. Internal exceptions are logged, not returned to clients.
 - **Registration requires proof.** Callers must present `BOOTSTRAP_SECRET`, compared in constant time.
+- **The Java service fails closed too.** Without `ALERT_API_KEY` set, every dispatch request is rejected; the pipeline authenticates with a constant-time `X-API-Key` comparison.
 
 ---
 
@@ -204,8 +228,8 @@ job-opening-monitor/
 │   ├── discovery/          # ATS auto-detection and SSRF guard
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
-├── services/alert-service/ # Spring Boot delivery service
-├── tests/                  # 141 pytest tests
+├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
+├── tests/                  # 147 pytest tests
 ├── alembic/                # database migrations
 └── scripts/repair_workday_sources.py
 ```
@@ -224,8 +248,10 @@ job-opening-monitor/
 ## Stack
 
 **Python** 3.9+ · FastAPI · SQLAlchemy · Alembic · Celery · Redis · sentence-transformers · pytest · ruff · mypy
-**Java** 21 · Spring Boot 3.4 · Spring Data JPA · Bean Validation · Thymeleaf · JUnit 5 · Mockito · Maven
+**Java** 21 · Spring Boot 3.4 · Spring Data JPA · Spring Security · Flyway · Micrometer · Thymeleaf · JUnit 5 · Mockito · Testcontainers · Maven
 **Infrastructure** PostgreSQL · Docker Compose · GitHub Actions
+
+Deploying? See [DEPLOY.md](DEPLOY.md) for Render, Railway, and Docker Compose setups.
 
 ---
 

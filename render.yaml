@@ -27,6 +27,13 @@ services:
         value: "1"
       - key: API_AUTH_ENABLED
         value: "false"
+      - key: ALERT_SERVICE_URL
+        fromService:
+          type: web
+          name: job-alert-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ALERT_SERVICE_API_KEY
+        sync: false
       - key: OPENAI_API_KEY
         sync: false
       - key: SMTP_HOST
@@ -36,6 +43,37 @@ services:
       - key: SMTP_PASSWORD
         sync: false
       - key: NOTIFY_EMAIL
+        sync: false
+
+  # Spring Boot alert-service: deduplicated email delivery behind X-API-Key auth.
+  - type: web
+    name: job-alert-service
+    runtime: docker
+    plan: starter
+    dockerfilePath: services/alert-service/Dockerfile
+    dockerContext: services/alert-service
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: job-intelligence-db
+          property: connectionString
+      - key: DATABASE_USER
+        fromDatabase:
+          name: job-intelligence-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: job-intelligence-db
+          property: password
+      # Must match ALERT_SERVICE_API_KEY on the api service.
+      - key: ALERT_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
         sync: false
 
 databases:
