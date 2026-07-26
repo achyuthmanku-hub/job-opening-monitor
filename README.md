@@ -89,20 +89,20 @@ See [`services/alert-service/README.md`](services/alert-service/README.md) for t
 
 | Source | Companies |
 |---|---|
-| Greenhouse | 268 |
+| Greenhouse | 179 |
+| LinkedIn | 168 |
 | Workday | 99 |
-| LinkedIn | 73 |
-| Ashby | 60 |
+| Ashby | 52 |
 | Career portals | 45 |
 | Lever | 15 |
 | Oracle / Amazon | 4 |
 
-**Filtering pipeline** — each posting must pass all four stages:
+**Filtering pipeline** — each posting must pass all stages:
 
-1. **Role** — title match with normalization, so `Full-Stack Developer`, `Back-End Engineer`, `Java/J2EE Engineer`, and `Software Engineering` all match plainly written keywords
-2. **Location** — US-only, handling `"Austin, TX"`, `"Remote (United States)"`, and Workday's `"3 Locations"` placeholder
-3. **Posting age** — 7-day window, absorbing both ISO timestamps and `"Posted 2 Days Ago"`
-4. **Experience** — targets 1–5 years; excludes staff/principal/director and interns, keeps `Senior Software Engineer` when stated years fall in band
+1. **Role** — title match with normalization, plus `exclude_keywords` so "Software Engineer, Machine Learning" does not alert when you want backend/Java
+2. **Location** — US-only, handling `"Austin, TX"`, `"Remote (United States)"`, Workday's `"3 Locations"`, and rejecting UK/Canada/India markers
+3. **Posting age** — 7-day window; undated postings only pass for ATS types that omit dates (Ashby, career portals), not Greenhouse/Workday
+4. **Experience** — targets 1–5 years from the title **and** the job description (JD text is fetched for cheap-filter survivors so "8+ years required" in the body is caught)
 
 **Optional platform layer** — FastAPI REST API, Celery workers, resume upload, and RAG matching (`sentence-transformers` embeddings with optional LLM explanations) for ranking postings against a resume.
 
@@ -153,7 +153,7 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 147 tests
+pytest                                  # 181 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
@@ -162,9 +162,16 @@ cd services/alert-service && ./mvnw verify   # 30 JUnit tests (Testcontainers on
 
 CI runs the Python suite on 3.9/3.11/3.12, lint, type checks, and the Java build on every push.
 
-**Tests focus on the logic that has actually broken:** date parsing across ATS formats, title normalization, US location detection, the experience band, SSRF and path-traversal guards, migration round-trips, and alert deduplication — including four integration tests that run the Flyway migrations against a real Postgres container.
+**Tests focus on the logic that has actually broken:** date parsing across ATS formats, title normalization, exclude keywords, US location detection, JD-based experience band, content-key dedup, SSRF and path-traversal guards, migration round-trips, and alert deduplication — including four integration tests that run the Flyway migrations against a real Postgres container.
 
-Every run writes operational stats (sources succeeded/failed, jobs fetched/matched/new, duration) to the log and `data/last_run_summary.json`.
+Every run writes operational stats (sources succeeded/failed, jobs fetched/matched/new, JD rejects, duration) to the log and `data/last_run_summary.json`.
+
+Repair dead boards periodically:
+
+```bash
+python scripts/repair_workday_sources.py   # Workday tenant/site drift
+python scripts/repair_ats_boards.py        # Greenhouse + Ashby slug drift
+```
 
 ---
 
@@ -229,9 +236,10 @@ job-opening-monitor/
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
 ├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
-├── tests/                  # 147 pytest tests
+├── tests/                  # 181 pytest tests
 ├── alembic/                # database migrations
-└── scripts/repair_workday_sources.py
+├── scripts/repair_workday_sources.py
+└── scripts/repair_ats_boards.py   # Greenhouse + Ashby board repair
 ```
 
 ---
@@ -239,9 +247,10 @@ job-opening-monitor/
 ## Limitations
 
 - LinkedIn, Indeed, and Glassdoor block automated requests frequently; ATS APIs are far more reliable and are preferred wherever a company exposes one.
-- Workday site paths change without notice. Re-run the repair script periodically rather than assuming a working config stays working.
+- Workday site paths and Greenhouse/Ashby board slugs change without notice. Re-run `repair_workday_sources.py` and `repair_ats_boards.py` periodically rather than assuming a working config stays working.
 - RAG explanations need `OPENAI_API_KEY`; without it, matching is vector-similarity only.
 - The first run emails every unseen posting unless you `--seed` first.
+- JD-based experience filtering adds fetch latency proportional to cheap-filter survivors (typically hundreds, not tens of thousands).
 
 ---
 

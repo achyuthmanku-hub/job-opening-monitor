@@ -2,16 +2,18 @@ import json
 import logging
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
 from .config import DATA_DIR, load_settings
-from .filters import job_matches_filters
+from .filters import job_matches_filters, matches_experience
 from .models import JobPosting
 from .notifier import send_email
 from .notifier.alert_service import AlertServiceError, alert_service_url, dispatch_alerts
 from .scrapers import SCRAPERS
+from .scrapers.job_description import fetch_job_description
 from .store import JobStore
 
 logging.basicConfig(
@@ -20,6 +22,9 @@ logging.basicConfig(
     stream=sys.stdout,
 )
 logger = logging.getLogger(__name__)
+
+# JD fetches are I/O-bound; keep concurrency modest so ATS boards aren't hammered.
+_JD_FETCH_WORKERS = 8
 
 
 @dataclass
@@ -34,6 +39,7 @@ class RunSummary:
     failed_sources: list[str] = field(default_factory=list)
     jobs_fetched: int = 0
     jobs_matched: int = 0
+    jobs_rejected_by_jd: int = 0
     jobs_new: int = 0
 
     @property
@@ -88,6 +94,63 @@ def fetch_all_jobs(settings: dict, summary: Optional[RunSummary] = None) -> list
     return all_jobs
 
 
+def _apply_jd_experience_filter(
+    candidates: list[JobPosting],
+    settings: dict,
+    summary: Optional[RunSummary] = None,
+) -> list[JobPosting]:
+    """Re-check the experience band using the full job description.
+
+    Title-only filtering lets through "Software Engineer" roles that require
+    8+ years in the body. Fetching JDs for the whole board would be too slow,
+    so this runs only on the cheap-filter survivors.
+    """
+    if not settings.get("experience_filter_enabled", True) or not candidates:
+        return candidates
+
+    min_years = int(settings.get("experience_min_years", 0))
+    max_years = int(settings.get("experience_max_years", 5))
+    kept: list[JobPosting] = []
+    rejected = 0
+
+    def _check(job: JobPosting) -> tuple[JobPosting, bool]:
+        description = fetch_job_description(job, settings)
+        ok = matches_experience(
+            job,
+            min_years=min_years,
+            max_years=max_years,
+            extra_text=description,
+        )
+        return job, ok
+
+    logger.info(
+        "Fetching job descriptions for %d candidate(s) to refine experience filter…",
+        len(candidates),
+    )
+    with ThreadPoolExecutor(max_workers=_JD_FETCH_WORKERS) as pool:
+        futures = [pool.submit(_check, job) for job in candidates]
+        for future in as_completed(futures):
+            job, ok = future.result()
+            if ok:
+                kept.append(job)
+            else:
+                rejected += 1
+
+    # Preserve a stable order matching the original candidate list.
+    kept_ids = {job.id for job in kept}
+    ordered = [job for job in candidates if job.id in kept_ids]
+    if summary is not None:
+        summary.jobs_rejected_by_jd = rejected
+    if rejected:
+        logger.info(
+            "JD experience filter rejected %d posting(s) outside the %d–%d year band.",
+            rejected,
+            min_years,
+            max_years,
+        )
+    return ordered
+
+
 def run(dry_run: bool = False, seed: bool = False) -> int:
     settings = load_settings()
     store = JobStore(DATA_DIR / "seen_jobs.db")
@@ -97,7 +160,7 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
     exp_max = int(settings.get("experience_max_years", 5))
     if settings.get("experience_filter_enabled", True):
         logger.info(
-            "Experience filter active: %d–%d years (skips staff+/interns; Senior SWE OK if in band).",
+            "Experience filter active: %d–%d years (title + JD text; skips staff+/interns).",
             int(settings.get("experience_min_years", 1)),
             exp_max,
         )
@@ -106,16 +169,21 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
         fetched = fetch_all_jobs(settings, summary)
         logger.info("Fetched %d total job posting(s) from all sources.", len(fetched))
 
-        matching = [job for job in fetched if job_matches_filters(job, settings)]
-        excluded = len(fetched) - len(matching)
+        # Cheap pass: location / role / exclude / title experience / posting window.
+        candidates = [job for job in fetched if job_matches_filters(job, settings)]
+        logger.info(
+            "Matched %d job(s) after US / role / posting-time / title filters (%d excluded).",
+            len(candidates),
+            len(fetched) - len(candidates),
+        )
+
+        matching = _apply_jd_experience_filter(candidates, settings, summary)
         summary.jobs_matched = len(matching)
         logger.info(
-            "Matched %d job(s) after US / role / posting-time / experience (%d-%d yrs) filters "
-            "(%d excluded).",
+            "Matched %d job(s) after JD experience filter (%d-%d yrs).",
             len(matching),
             int(settings.get("experience_min_years", 1)),
             exp_max,
-            excluded,
         )
         new_jobs = [job for job in matching if store.is_new(job)]
         summary.jobs_new = len(new_jobs)
@@ -151,12 +219,14 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
 
 def _report_summary(summary: RunSummary) -> None:
     logger.info(
-        "Run summary: %d/%d sources ok (%.1f%%), %d jobs fetched, %d matched, %d new, %.1fs.",
+        "Run summary: %d/%d sources ok (%.1f%%), %d jobs fetched, %d matched "
+        "(%d JD-rejected), %d new, %.1fs.",
         summary.sources_ok,
         summary.sources_total,
         summary.source_success_rate,
         summary.jobs_fetched,
         summary.jobs_matched,
+        summary.jobs_rejected_by_jd,
         summary.jobs_new,
         summary.duration_seconds,
     )

@@ -24,6 +24,35 @@ VALID_SOURCE_TYPES = {
     "glassdoor",
 }
 
+DEFAULT_MISSING_POSTED_TIME_SOURCES = [
+    "ashby",
+    "career_portal",
+    "linkedin",
+    "lever",
+    "indeed",
+    "glassdoor",
+]
+
+DEFAULT_EXCLUDE_KEYWORDS = [
+    "machine learning",
+    "data scientist",
+    "data science",
+    "qa engineer",
+    "quality assurance",
+    "sdet",
+    "sales engineer",
+    "devops",
+    "site reliability",
+    "sre",
+    "security engineer",
+    "ios engineer",
+    "android engineer",
+    "mobile engineer",
+    "frontend engineer",
+    "front end engineer",
+    "front-end engineer",
+]
+
 
 class ConfigError(ValueError):
     """Raised when config.yaml or companies.yaml contain invalid values."""
@@ -138,6 +167,12 @@ def load_settings(config_path: Optional[Path] = None) -> dict:
     if not isinstance(keywords, list):
         raise ConfigError("'keywords' in config.yaml must be a list.")
 
+    exclude_keywords = config.get("exclude_keywords")
+    if exclude_keywords is None:
+        exclude_keywords = list(DEFAULT_EXCLUDE_KEYWORDS)
+    if not isinstance(exclude_keywords, list):
+        raise ConfigError("'exclude_keywords' in config.yaml must be a list.")
+
     posted_min = _as_non_negative_float(
         filters.get("posted_min_hours"), 0.0, field="posted_min_hours"
     )
@@ -157,12 +192,25 @@ def load_settings(config_path: Optional[Path] = None) -> dict:
             f"experience_max_years ({experience_max})."
         )
 
+    allow_missing = _as_bool(filters.get("allow_missing_posted_time"), True)
+    missing_sources = filters.get("missing_posted_time_sources")
+    if missing_sources is None:
+        missing_sources = list(DEFAULT_MISSING_POSTED_TIME_SOURCES) if allow_missing else []
+    if not isinstance(missing_sources, list):
+        raise ConfigError("'missing_posted_time_sources' must be a list of source types.")
+    missing_sources = [str(s).strip().lower() for s in missing_sources if str(s).strip()]
+    for source_type in missing_sources:
+        if source_type not in VALID_SOURCE_TYPES:
+            raise ConfigError(f"missing_posted_time_sources contains unknown type {source_type!r}.")
+
     return {
         "keywords": [str(k).lower() for k in keywords],
+        "exclude_keywords": [str(k).lower() for k in exclude_keywords],
         "us_only": _as_bool(filters.get("us_only"), True),
         "posted_min_hours": posted_min,
         "posted_max_hours": posted_max,
-        "allow_missing_posted_time": _as_bool(filters.get("allow_missing_posted_time"), True),
+        "allow_missing_posted_time": allow_missing,
+        "missing_posted_time_sources": missing_sources,
         "experience_filter_enabled": _as_bool(filters.get("experience_filter_enabled"), True),
         "experience_min_years": experience_min,
         "experience_max_years": experience_max,

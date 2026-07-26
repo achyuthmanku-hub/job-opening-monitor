@@ -58,12 +58,15 @@ US_STATE_CODES = {
     "DC",
 }
 
+# Substring markers — longer phrases first so we never depend on fragile comma forms.
 NON_US_MARKERS = (
     "united kingdom",
-    "uk,",
-    ", uk",
+    "great britain",
+    "northern ireland",
+    "england",
+    "scotland",
+    "wales",
     "canada",
-    ", ca, canada",
     "india",
     "germany",
     "ireland",
@@ -88,6 +91,21 @@ NON_US_MARKERS = (
     "europe",
 )
 
+# Short country codes and UK cities that job boards omit the country for.
+# Word-boundary matching so "uk" does not collide with unrelated tokens.
+NON_US_CODE_PATTERN = re.compile(
+    r"\b("
+    r"uk|gb|eu|"
+    r"london|edinburgh|glasgow|belfast|cardiff|leeds|manchester|"
+    r"birmingham|bristol|cambridge|oxford|reading|"
+    r"toronto|vancouver|montreal|ottawa|"
+    r"bangalore|bengaluru|hyderabad|mumbai|chennai|pune|delhi|"
+    r"berlin|munich|frankfurt|amsterdam|dublin|paris|"
+    r"sydney|melbourne|singapore|tokyo"
+    r")\b",
+    re.IGNORECASE,
+)
+
 
 def _normalize_title(text: str) -> str:
     """Lowercase and collapse punctuation so hyphen/slash variants still match."""
@@ -97,32 +115,44 @@ def _normalize_title(text: str) -> str:
     return re.sub(r"\s+", " ", lowered).strip()
 
 
-def matches_role(job: JobPosting, keywords: list[str]) -> bool:
+def _title_contains(title: str, title_joined: str, needle: str) -> bool:
+    if not needle:
+        return False
+    if needle in title:
+        return True
+    if needle.replace(" ", "") in title_joined:
+        return True
+    return bool(needle.endswith(" engineer") and f"{needle}ing" in title)
+
+
+def matches_role(
+    job: JobPosting,
+    keywords: list[str],
+    exclude_keywords: Optional[list[str]] = None,
+) -> bool:
     """Case-insensitive title match with light normalization.
 
     Handles the spelling variants ATS boards use for the same role:
     ``full-stack`` / ``full stack``, ``back-end`` / ``backend``, and
     ``software engineer`` / ``software engineering``.
-    """
-    if not keywords:
-        return True
 
+    Exclude keywords win: ``Software Engineer, Machine Learning`` is rejected
+    when ``machine learning`` is in the exclude list even though the positive
+    keyword ``software engineer`` matches.
+    """
     title = _normalize_title(job.title)
     title_joined = title.replace(" ", "")
 
-    for keyword in keywords:
-        needle = _normalize_title(keyword)
-        if not needle:
-            continue
-        if needle in title:
-            return True
-        # "backend engineer" ↔ "back-end engineer"
-        if needle.replace(" ", "") in title_joined:
-            return True
-        # "software engineer" ↔ "software engineering"
-        if needle.endswith(" engineer") and f"{needle}ing" in title:
-            return True
-    return False
+    for keyword in exclude_keywords or []:
+        if _title_contains(title, title_joined, _normalize_title(keyword)):
+            return False
+
+    if not keywords:
+        return True
+
+    return any(
+        _title_contains(title, title_joined, _normalize_title(keyword)) for keyword in keywords
+    )
 
 
 def is_us_location(job: JobPosting) -> bool:
@@ -132,26 +162,33 @@ def is_us_location(job: JobPosting) -> bool:
         return False
 
     lower = location.lower()
-    if any(marker in lower for marker in NON_US_MARKERS):
-        return False
 
+    # Positive US signals first — so "London, KY" / "Cambridge, MA" stay US
+    # even though those city names also appear in the UK.
     if any(token in lower for token in ("united states", "usa", "u.s.a", "u.s.", "america")):
         return True
 
     if re.search(r"\bremote\b.*\bus\b", lower) or re.search(r"\bus\b.*\bremote\b", lower):
         return True
 
-    # Workday multi-site placeholder ("3 Locations") — no country given.
-    # Allow through when no non-US marker is present; otherwise nearly every
-    # multi-office US Workday role is dropped.
-    if re.search(r"\b\d+\s+locations?\b", lower) or "multiple locations" in lower:
-        return True
-
     state_match = re.search(r",\s*([A-Z]{2})(?:\s|,|$)", location)
     if state_match and state_match.group(1) in US_STATE_CODES:
         return True
 
-    return bool(re.search(r"\bUS\b", location))
+    if re.search(r"\bUS\b", location):
+        return True
+
+    # Explicit non-US countries / cities — including bare "UK" and "London"
+    # which the old comma-only markers missed.
+    if any(marker in lower for marker in NON_US_MARKERS):
+        return False
+    if NON_US_CODE_PATTERN.search(lower):
+        return False
+
+    # Workday multi-site placeholder ("3 Locations") — no country given.
+    # Allow through only when no non-US marker was present above; otherwise
+    # nearly every multi-office US Workday role is dropped.
+    return bool(re.search(r"\b\d+\s+locations?\b", lower) or "multiple locations" in lower)
 
 
 def _hours_since_posted(posted_at: str, now: datetime) -> Optional[float]:
@@ -206,6 +243,11 @@ def _hours_since_posted(posted_at: str, now: datetime) -> Optional[float]:
     return None
 
 
+def _source_family(source: str) -> str:
+    """greenhouse:stripe → greenhouse; career_portal → career_portal."""
+    return (source or "").split(":", 1)[0].strip().lower()
+
+
 def matches_posted_window(
     job: JobPosting,
     min_hours: float,
@@ -213,11 +255,20 @@ def matches_posted_window(
     now: Optional[datetime] = None,
     *,
     allow_missing_posted_time: bool = False,
+    missing_posted_time_sources: Optional[list[str]] = None,
 ) -> bool:
     now = now or datetime.now(timezone.utc)
     hours = _hours_since_posted(job.posted_at, now)
     if hours is None:
-        return allow_missing_posted_time
+        if not allow_missing_posted_time:
+            return False
+        # When a source allow-list is configured, undated postings only pass
+        # for ATS types that genuinely omit dates (Ashby, career portals, …).
+        # Greenhouse/Workday always emit a date — missing means stale/unknown.
+        if missing_posted_time_sources is None:
+            return True
+        allowed = {_source_family(s) for s in missing_posted_time_sources}
+        return _source_family(job.source) in allowed
     return min_hours <= hours <= max_hours
 
 
@@ -306,15 +357,31 @@ def matches_experience(
     return True
 
 
-def job_matches_filters(job: JobPosting, settings: dict, now: Optional[datetime] = None) -> bool:
+def job_matches_filters(
+    job: JobPosting,
+    settings: dict,
+    now: Optional[datetime] = None,
+    *,
+    description: str = "",
+) -> bool:
+    """Apply location / role / recency / experience filters.
+
+    Pass ``description`` when the full JD is available so year-band checks
+    can read "8+ years required" instead of guessing from the title alone.
+    """
     if settings.get("us_only", True) and not is_us_location(job):
         return False
-    if not matches_role(job, settings.get("keywords", [])):
+    if not matches_role(
+        job,
+        settings.get("keywords", []),
+        exclude_keywords=settings.get("exclude_keywords", []),
+    ):
         return False
     if settings.get("experience_filter_enabled", True) and not matches_experience(
         job,
         min_years=int(settings.get("experience_min_years", 0)),
         max_years=int(settings.get("experience_max_years", 5)),
+        extra_text=description,
     ):
         return False
     return matches_posted_window(
@@ -323,4 +390,5 @@ def job_matches_filters(job: JobPosting, settings: dict, now: Optional[datetime]
         settings.get("posted_max_hours", 5),
         now=now,
         allow_missing_posted_time=settings.get("allow_missing_posted_time", False),
+        missing_posted_time_sources=settings.get("missing_posted_time_sources"),
     )

@@ -14,6 +14,14 @@ from src.filters import is_us_location
         "Remote (United States)",
         "Seattle, WA, USA",
         "US - Remote",
+        "Remote - US",
+        "London, KY",  # US city that shares a UK name — state code wins
+        "Cambridge, MA",
+        "Manchester, NH",
+        "Birmingham, AL",
+        "3 Locations",
+        "5 Locations",
+        "Multiple Locations",
     ],
 )
 def test_accepts_us_locations(make_job, location):
@@ -27,19 +35,27 @@ def test_accepts_us_locations(make_job, location):
         "Bengaluru, India",
         "Toronto, Canada",
         "London, United Kingdom",
+        "London, UK",
+        "London",
+        "UK",
+        "UK - Remote",
+        "Remote - UK",
+        "UK - Multiple Locations",
+        "3 Locations - UK",
+        "Manchester, England",
+        "Edinburgh, Scotland",
+        "Cardiff, Wales",
+        "Belfast, Northern Ireland",
+        "Great Britain",
         "Galway, Ireland",
         "Singapore",
         "Berlin, Germany",
+        "Dublin",
+        "Toronto",
     ],
 )
 def test_rejects_non_us_locations(make_job, location):
     assert not is_us_location(make_job(location=location))
-
-
-@pytest.mark.parametrize("location", ["3 Locations", "5 Locations", "Multiple Locations"])
-def test_allows_workday_multi_location_placeholder(make_job, location):
-    """Workday hides cities behind "N Locations"; dropping these lost most US roles."""
-    assert is_us_location(make_job(location=location))
 
 
 def test_multi_location_still_rejected_when_country_is_named(make_job):

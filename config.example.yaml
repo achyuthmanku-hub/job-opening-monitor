@@ -18,14 +18,43 @@ keywords:
   - "back end engineer"
   - "backend developer"
 
+# Titles that match a keyword above but are the wrong specialization.
+# Omit to use built-in defaults; set to [] to disable exclusions.
+exclude_keywords:
+  - "machine learning"
+  - "data scientist"
+  - "data science"
+  - "qa engineer"
+  - "quality assurance"
+  - "sdet"
+  - "sales engineer"
+  - "devops"
+  - "site reliability"
+  - "sre"
+  - "security engineer"
+  - "ios engineer"
+  - "android engineer"
+  - "mobile engineer"
+  - "frontend engineer"
+  - "front end engineer"
+  - "front-end engineer"
+
 filters:
   us_only: true                      # United States locations only
   # Workday dates are day-granular ("Posted Today" / "Posted N Days Ago").
   posted_min_hours: 0
   posted_max_hours: 168              # 7 days — catches Workday day-level stamps
-  allow_missing_posted_time: true    # Still alert on career portals without a post date
+  # Undated postings only pass for ATS types that omit dates.
+  allow_missing_posted_time: true
+  missing_posted_time_sources:
+    - ashby
+    - career_portal
+    - linkedin
+    - lever
+    - indeed
+    - glassdoor
   experience_filter_enabled: true
-  # Keep mid-level / early-career band (about 1–5 years required)
+  # Keep mid-level / early-career band (about 1–5 years required in title OR JD)
   experience_min_years: 1
   experience_max_years: 5
 
