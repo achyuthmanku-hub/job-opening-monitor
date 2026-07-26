@@ -246,13 +246,19 @@ job-opening-monitor/
 
 ## Limitations
 
-- LinkedIn, Indeed, and Glassdoor block automated requests frequently; ATS APIs are far more reliable and are preferred wherever a company exposes one.
-- Workday site paths and Greenhouse/Ashby board slugs change without notice. Re-run `repair_workday_sources.py` and `repair_ats_boards.py` periodically rather than assuming a working config stays working.
-- RAG explanations need `OPENAI_API_KEY`; without it, matching is vector-similarity only.
-- The first run emails every unseen posting unless you `--seed` first.
-- JD-based experience filtering adds fetch latency proportional to cheap-filter survivors (typically hundreds, not tens of thousands).
+Most operational limits are now mitigated in code; what remains is mostly product/hosting.
 
----
+| Limitation | Mitigation in this repo |
+|---|---|
+| Dead Greenhouse/Ashby/Workday boards | `repair_ats_boards.py` + `repair_workday_sources.py`; monthly launchd via `install_repair_launchd.sh`; run warns below 85% source success |
+| UK / non-US noise | Stricter location markers; ambiguous `"N Locations"` re-checked against JD text |
+| Title-only experience lies | JD enrichment for new candidates; stronger year regexes; 7-day JD cache |
+| Alert volume | 3-day posting window; exclude keywords; content-key dedup |
+| First-run inbox flood | Warning at ≥50 new jobs; use `python run.py --seed` once |
+| JD fetch latency | Only enrich *new* postings; SQLite JD cache (`data/jd_cache.db`) |
+| LinkedIn blocks scrapers | Prefer ATS boards; LinkedIn is fallback only after repair |
+| No public demo URL | Still needs you to deploy — see [DEPLOY.md](DEPLOY.md) |
+| RAG explanations | Optional `OPENAI_API_KEY` + `requirements-ml.txt` |
 
 ## Stack
 

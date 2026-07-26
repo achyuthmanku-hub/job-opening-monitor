@@ -55,6 +55,19 @@ def test_entry_level_titles_pass_without_stated_years(make_job):
     assert matches_experience(make_job("Junior Software Engineer"))
 
 
+def test_parses_or_more_and_requires_forms(make_job):
+    job = make_job("Software Engineer")
+    assert not matches_experience(
+        job, max_years=5, extra_text="Must have 8 or more years of experience."
+    )
+    assert not matches_experience(
+        job, max_years=5, extra_text="Requires 10 years of professional experience."
+    )
+    assert matches_experience(
+        job, max_years=5, extra_text="At least 3 years of professional experience."
+    )
+
+
 class TestFullPipeline:
     """job_matches_filters combines role, location, window, and experience."""
 

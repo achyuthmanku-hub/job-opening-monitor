@@ -50,7 +50,7 @@ def settings():
         "exclude_keywords": [],
         "us_only": True,
         "posted_min_hours": 0.0,
-        "posted_max_hours": 168.0,
+        "posted_max_hours": 72.0,
         "allow_missing_posted_time": True,
         "missing_posted_time_sources": [
             "ashby",

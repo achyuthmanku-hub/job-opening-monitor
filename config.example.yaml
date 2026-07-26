@@ -1,6 +1,6 @@
 # Copy to config.yaml and customize.
 
-# Run daily at 9:00 AM (the 7-day posting window covers daily cadence).
+# Run daily at 9:00 AM (the 3-day posting window covers daily cadence).
 schedule: "0 9 * * *"
 
 # Role filter — matches job title only (case-insensitive substring).
@@ -43,7 +43,7 @@ filters:
   us_only: true                      # United States locations only
   # Workday dates are day-granular ("Posted Today" / "Posted N Days Ago").
   posted_min_hours: 0
-  posted_max_hours: 168              # 7 days — catches Workday day-level stamps
+  posted_max_hours: 72               # 3 days — Workday-safe, fewer alerts
   # Undated postings only pass for ATS types that omit dates.
   allow_missing_posted_time: true
   missing_posted_time_sources:

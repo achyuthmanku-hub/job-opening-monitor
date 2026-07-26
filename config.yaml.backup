@@ -1,0 +1,64 @@
+# How often to check — daily at 9:00 AM (posting window covers 7 days).
+schedule: "0 9 * * *"
+
+# Role filter — matches job title only (case-insensitive substring).
+# Note: "java developer" also matches "Full Stack Java Developer";
+# "j2ee" catches "Java/J2EE Engineer", "J2EE Developer", etc.
+keywords:
+  - "software engineer"
+  - "software developer"
+  - "java developer"
+  - "full stack java developer"
+  - "full stack developer"
+  - "full stack engineer"
+  - "java engineer"
+  - "j2ee"
+  - "senior software engineer"
+  - "backend engineer"
+  - "back end engineer"
+  - "backend developer"
+
+# Titles that match a keyword above but are the wrong specialization.
+# Leave empty ([]) to disable; omit the key to use the built-in defaults.
+exclude_keywords:
+  - "machine learning"
+  - "data scientist"
+  - "data science"
+  - "qa engineer"
+  - "quality assurance"
+  - "sdet"
+  - "sales engineer"
+  - "devops"
+  - "site reliability"
+  - "sre"
+  - "security engineer"
+  - "ios engineer"
+  - "android engineer"
+  - "mobile engineer"
+  - "frontend engineer"
+  - "front end engineer"
+  - "front-end engineer"
+
+filters:
+  us_only: true
+  # Workday only exposes day-level dates ("Posted Today", "Posted 2 Days Ago"),
+  # so keep a multi-day window or almost every Workday role is dropped.
+  posted_min_hours: 0
+  posted_max_hours: 168   # 7 days
+  # Undated postings only pass for ATS types that genuinely omit dates.
+  # Greenhouse/Workday always emit a stamp — missing there means unknown/stale.
+  allow_missing_posted_time: true
+  missing_posted_time_sources:
+    - ashby
+    - career_portal
+    - linkedin
+    - lever
+    - indeed
+    - glassdoor
+  experience_filter_enabled: true
+  # Only roles targeting about 1–5 years of experience (title + JD text)
+  experience_min_years: 1
+  experience_max_years: 5
+
+request_timeout: 30
+user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"

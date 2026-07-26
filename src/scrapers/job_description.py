@@ -78,19 +78,34 @@ def _fetch_html_description(url: str, settings: dict) -> str:
     return _strip_html(http_get(url, settings).text)
 
 
-def fetch_job_description(job: JobPosting, settings: dict) -> str:
-    """Return description text, falling back to title/location on failure."""
+def fetch_job_description(job: JobPosting, settings: dict, cache=None) -> str:
+    """Return description text, falling back to title/location on failure.
+
+    When ``cache`` is provided, responses are stored by URL for seven days so
+    the daily enricher does not re-hit ATS APIs for the same posting.
+    """
+    cache_key = (job.url or "").strip()
+    if cache is not None and cache_key:
+        cached = cache.get(cache_key)
+        if cached is not None:
+            return cached
+
     url = (job.url or "").lower()
+    text = ""
     try:
         if "greenhouse.io" in url:
             text = _fetch_greenhouse_description(job.url, settings)
-            if text:
-                return text[:MAX_DESCRIPTION_CHARS]
-        if "ashbyhq.com" in url:
+        elif "ashbyhq.com" in url:
             text = _fetch_ashby_description(job.url, settings)
-            if text:
-                return text[:MAX_DESCRIPTION_CHARS]
-        return _fetch_html_description(job.url, settings)[:MAX_DESCRIPTION_CHARS]
+        else:
+            text = _fetch_html_description(job.url, settings)
+        text = (text or "")[:MAX_DESCRIPTION_CHARS]
     except Exception as exc:  # noqa: BLE001 - enrichment must never break a scan
         logger.warning("Could not fetch description for %s (%s): %s", job.title, job.url, exc)
-        return f"{job.title}\n{job.location}".strip()
+        text = f"{job.title}\n{job.location}".strip()
+
+    if not text:
+        text = f"{job.title}\n{job.location}".strip()
+    if cache is not None and cache_key and text:
+        cache.put(cache_key, text)
+    return text

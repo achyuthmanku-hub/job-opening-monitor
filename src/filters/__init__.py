@@ -243,6 +243,38 @@ def _hours_since_posted(posted_at: str, now: datetime) -> Optional[float]:
     return None
 
 
+def is_ambiguous_multi_location(job: JobPosting) -> bool:
+    """True when Workday-style placeholders hide the country.
+
+    These pass the cheap US filter so we do not drop every multi-office US role,
+    but the JD enricher must confirm the body is not clearly non-US.
+    """
+    location = f"{job.location or ''} {job.title or ''}".strip()
+    if not location:
+        return False
+    lower = location.lower()
+    if any(token in lower for token in ("united states", "usa", "u.s.a", "u.s.", "america")):
+        return False
+    if re.search(r",\s*([A-Z]{2})(?:\s|,|$)", location):
+        return False
+    if re.search(r"\bUS\b", location):
+        return False
+    return bool(re.search(r"\b\d+\s+locations?\b", lower) or "multiple locations" in lower)
+
+
+def description_suggests_non_us(text: str) -> bool:
+    """True when JD body names a non-US country/city clearly enough to reject."""
+    if not text:
+        return False
+    lower = text.lower()
+    if any(token in lower for token in ("united states", "usa", "u.s.a", "u.s.")):
+        # Mixed US+UK postings still keep; prefer recall for dual-listed roles.
+        return False
+    if any(marker in lower for marker in NON_US_MARKERS):
+        return True
+    return bool(NON_US_CODE_PATTERN.search(lower))
+
+
 def _source_family(source: str) -> str:
     """greenhouse:stripe → greenhouse; career_portal → career_portal."""
     return (source or "").split(":", 1)[0].strip().lower()
@@ -300,11 +332,17 @@ ENTRY_TITLE_PATTERN = re.compile(
 INTERN_TITLE_PATTERN = re.compile(r"\b(intern|internship)\b", re.IGNORECASE)
 
 MIN_YEARS_PATTERNS = (
-    re.compile(r"(?:minimum|min\.?|at least|required)\s*(?:of\s*)?(\d+)\+?\s*years?", re.I),
+    re.compile(
+        r"(?:minimum|min\.?|at least|no less than|not less than)\s*(?:of\s*)?(\d+)\+?\s*years?",
+        re.I,
+    ),
+    re.compile(r"(?:requires?|must have|looking for)\s+(\d+)\+?\s*years?", re.I),
+    re.compile(r"(\d+)\s*or\s*more\s*years?", re.I),
     re.compile(r"(\d+)\+\s*years?", re.I),
-    re.compile(r"(\d+)\+\s*years?(?:\s+of)?\s+(?:experience|exp)", re.I),
+    re.compile(r"(\d+)\+\s*years?(?:\s+of)?\s+(?:experience|exp|professional)", re.I),
     re.compile(r"(\d+)\s*[-–to]+\s*(\d+)\+?\s*years?", re.I),
-    re.compile(r"(\d+)\s*years?\s+(?:of\s+)?(?:experience|exp)", re.I),
+    re.compile(r"(\d+)\s*years?\s+(?:of\s+)?(?:professional\s+)?(?:experience|exp)", re.I),
+    re.compile(r"(\d+)\s*years?\s*(?:minimum|min\.?|or more|and above)", re.I),
 )
 
 

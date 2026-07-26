@@ -8,11 +8,17 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from .config import DATA_DIR, load_settings
-from .filters import job_matches_filters, matches_experience
+from .filters import (
+    description_suggests_non_us,
+    is_ambiguous_multi_location,
+    job_matches_filters,
+    matches_experience,
+)
 from .models import JobPosting
 from .notifier import send_email
 from .notifier.alert_service import AlertServiceError, alert_service_url, dispatch_alerts
 from .scrapers import SCRAPERS
+from .scrapers.jd_cache import JobDescriptionCache
 from .scrapers.job_description import fetch_job_description
 from .store import JobStore
 
@@ -23,8 +29,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# JD fetches are I/O-bound; keep concurrency modest so ATS boards aren't hammered.
 _JD_FETCH_WORKERS = 8
+_LOW_SOURCE_SUCCESS_PCT = 85.0
 
 
 @dataclass
@@ -40,7 +46,10 @@ class RunSummary:
     jobs_fetched: int = 0
     jobs_matched: int = 0
     jobs_rejected_by_jd: int = 0
+    jobs_rejected_by_location_jd: int = 0
     jobs_new: int = 0
+    jd_cache_hits: int = 0
+    jd_fetches: int = 0
 
     @property
     def source_success_rate(self) -> float:
@@ -94,66 +103,101 @@ def fetch_all_jobs(settings: dict, summary: Optional[RunSummary] = None) -> list
     return all_jobs
 
 
-def _apply_jd_experience_filter(
+def _apply_jd_enrichment(
     candidates: list[JobPosting],
     settings: dict,
+    *,
+    cache: Optional[JobDescriptionCache] = None,
     summary: Optional[RunSummary] = None,
 ) -> list[JobPosting]:
-    """Re-check the experience band using the full job description.
-
-    Title-only filtering lets through "Software Engineer" roles that require
-    8+ years in the body. Fetching JDs for the whole board would be too slow,
-    so this runs only on the cheap-filter survivors.
-    """
-    if not settings.get("experience_filter_enabled", True) or not candidates:
+    """Refine candidates using JD text: experience band + ambiguous locations."""
+    if not candidates:
         return candidates
 
+    experience_on = settings.get("experience_filter_enabled", True)
     min_years = int(settings.get("experience_min_years", 0))
     max_years = int(settings.get("experience_max_years", 5))
-    kept: list[JobPosting] = []
-    rejected = 0
 
-    def _check(job: JobPosting) -> tuple[JobPosting, bool]:
-        description = fetch_job_description(job, settings)
-        ok = matches_experience(
+    # Skip network entirely when nothing in this batch needs JD text.
+    if not experience_on and not any(is_ambiguous_multi_location(j) for j in candidates):
+        return candidates
+
+    kept: list[JobPosting] = []
+    rejected_exp = 0
+    rejected_loc = 0
+    cache_hits = 0
+    fetches = 0
+
+    def _check(job: JobPosting) -> tuple[JobPosting, bool, str, bool]:
+        needs_location = is_ambiguous_multi_location(job)
+        if not experience_on and not needs_location:
+            return job, True, "", True
+
+        had_cache = cache is not None and cache.get(job.url) is not None
+        description = fetch_job_description(job, settings, cache=cache)
+
+        if needs_location and description_suggests_non_us(description):
+            return job, False, "location", had_cache
+        if experience_on and not matches_experience(
             job,
             min_years=min_years,
             max_years=max_years,
             extra_text=description,
-        )
-        return job, ok
+        ):
+            return job, False, "experience", had_cache
+        return job, True, "", had_cache
 
     logger.info(
-        "Fetching job descriptions for %d candidate(s) to refine experience filter…",
+        "Enriching %d candidate(s) with job descriptions (experience + location)…",
         len(candidates),
     )
     with ThreadPoolExecutor(max_workers=_JD_FETCH_WORKERS) as pool:
         futures = [pool.submit(_check, job) for job in candidates]
         for future in as_completed(futures):
-            job, ok = future.result()
+            job, ok, reason, had_cache = future.result()
+            if had_cache:
+                cache_hits += 1
+            else:
+                fetches += 1
             if ok:
                 kept.append(job)
+            elif reason == "location":
+                rejected_loc += 1
             else:
-                rejected += 1
+                rejected_exp += 1
 
-    # Preserve a stable order matching the original candidate list.
     kept_ids = {job.id for job in kept}
     ordered = [job for job in candidates if job.id in kept_ids]
     if summary is not None:
-        summary.jobs_rejected_by_jd = rejected
-    if rejected:
+        summary.jobs_rejected_by_jd = rejected_exp
+        summary.jobs_rejected_by_location_jd = rejected_loc
+        summary.jd_cache_hits = cache_hits
+        summary.jd_fetches = fetches
+    if rejected_exp or rejected_loc:
         logger.info(
-            "JD experience filter rejected %d posting(s) outside the %d–%d year band.",
-            rejected,
-            min_years,
-            max_years,
+            "JD enrichment rejected %d by experience and %d by non-US location "
+            "(%d cache hits, %d fetches).",
+            rejected_exp,
+            rejected_loc,
+            cache_hits,
+            fetches,
         )
     return ordered
+
+
+# Backward-compatible name used by tests.
+def _apply_jd_experience_filter(
+    candidates: list[JobPosting],
+    settings: dict,
+    summary: Optional[RunSummary] = None,
+) -> list[JobPosting]:
+    return _apply_jd_enrichment(candidates, settings, summary=summary)
 
 
 def run(dry_run: bool = False, seed: bool = False) -> int:
     settings = load_settings()
     store = JobStore(DATA_DIR / "seen_jobs.db")
+    jd_cache = JobDescriptionCache(DATA_DIR / "jd_cache.db")
     summary = RunSummary(started_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     run_started = time.monotonic()
     logger.info("Job monitor started.")
@@ -169,7 +213,6 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
         fetched = fetch_all_jobs(settings, summary)
         logger.info("Fetched %d total job posting(s) from all sources.", len(fetched))
 
-        # Cheap pass: location / role / exclude / title experience / posting window.
         candidates = [job for job in fetched if job_matches_filters(job, settings)]
         logger.info(
             "Matched %d job(s) after US / role / posting-time / title filters (%d excluded).",
@@ -177,25 +220,41 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
             len(fetched) - len(candidates),
         )
 
-        matching = _apply_jd_experience_filter(candidates, settings, summary)
+        # Only enrich jobs we might alert on (or seed). Already-seen roles skip JD I/O.
+        if seed:
+            to_enrich = candidates
+        else:
+            to_enrich = [job for job in candidates if store.is_new(job)]
+            skipped = len(candidates) - len(to_enrich)
+            if skipped:
+                logger.info("Skipping JD enrichment for %d already-seen posting(s).", skipped)
+
+        matching = _apply_jd_enrichment(to_enrich, settings, cache=jd_cache, summary=summary)
         summary.jobs_matched = len(matching)
         logger.info(
-            "Matched %d job(s) after JD experience filter (%d-%d yrs).",
+            "Matched %d job(s) after JD enrichment (%d-%d yrs).",
             len(matching),
             int(settings.get("experience_min_years", 1)),
             exp_max,
         )
-        new_jobs = [job for job in matching if store.is_new(job)]
-        summary.jobs_new = len(new_jobs)
+        new_jobs = matching if seed else [job for job in matching if store.is_new(job)]
+        summary.jobs_new = 0 if seed else len(new_jobs)
 
-        if not new_jobs:
+        if not seed and not new_jobs:
             logger.info("No new job postings found.")
             return 0
 
-        logger.info("Found %d new job posting(s).", len(new_jobs))
+        if not seed and len(new_jobs) >= 50:
+            logger.warning(
+                "About to notify on %d new jobs. If this is a first run, prefer "
+                "`python run.py --seed` once to avoid an inbox flood.",
+                len(new_jobs),
+            )
+
+        logger.info("Found %d new job posting(s).", len(new_jobs) if not seed else len(matching))
 
         if dry_run:
-            for job in new_jobs:
+            for job in new_jobs if not seed else matching:
                 print(f"[NEW] {job.company} — {job.title}\n       {job.url}")
             return 0
 
@@ -213,6 +272,7 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
         return 0
     finally:
         store.close()
+        jd_cache.close()
         summary.duration_seconds = round(time.monotonic() - run_started, 1)
         _report_summary(summary)
 
@@ -220,16 +280,28 @@ def run(dry_run: bool = False, seed: bool = False) -> int:
 def _report_summary(summary: RunSummary) -> None:
     logger.info(
         "Run summary: %d/%d sources ok (%.1f%%), %d jobs fetched, %d matched "
-        "(%d JD-rejected), %d new, %.1fs.",
+        "(%d JD-exp rejected, %d JD-location rejected), %d new, "
+        "%d JD cache hits / %d fetches, %.1fs.",
         summary.sources_ok,
         summary.sources_total,
         summary.source_success_rate,
         summary.jobs_fetched,
         summary.jobs_matched,
         summary.jobs_rejected_by_jd,
+        summary.jobs_rejected_by_location_jd,
         summary.jobs_new,
+        summary.jd_cache_hits,
+        summary.jd_fetches,
         summary.duration_seconds,
     )
+    if summary.sources_total and summary.source_success_rate < _LOW_SOURCE_SUCCESS_PCT:
+        logger.warning(
+            "Source success rate %.1f%% is below %.0f%%. Re-run board repair: "
+            "`python scripts/repair_ats_boards.py` and "
+            "`python scripts/repair_workday_sources.py`.",
+            summary.source_success_rate,
+            _LOW_SOURCE_SUCCESS_PCT,
+        )
     if summary.failed_sources:
         logger.info("Failed sources: %s", ", ".join(summary.failed_sources[:20]))
     try:
