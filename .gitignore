@@ -40,3 +40,4 @@ target/
 
 # Personal drafts (blog posts, resume material)
 drafts/
+config.yaml.backup
