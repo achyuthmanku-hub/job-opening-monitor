@@ -5,7 +5,7 @@
 [![Java 21](https://img.shields.io/badge/java-21-orange)](https://openjdk.org/projects/jdk/21/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Monitors **537 companies** across 8 applicant tracking systems, filters postings down to a target role and experience band, and emails what is actually new.
+Monitors **1000 companies** across 8 applicant tracking systems, filters postings down to a target role and experience band, and emails what is actually new.
 
 Two services: a **Python** ingestion pipeline that scrapes and filters, and a **Java/Spring Boot** service that owns deduplicated delivery.
 
@@ -39,7 +39,7 @@ The general lesson is in the failure mode, not the fix: a scraper that returns z
 
 ```mermaid
 flowchart LR
-    subgraph sources["537 companies / 8 ATS types"]
+    subgraph sources["1000 companies / 8 ATS types"]
         GH[Greenhouse]
         WD[Workday]
         ASH[Ashby]
@@ -68,7 +68,7 @@ flowchart LR
 
 ### Why delivery is a separate Java service
 
-The pipeline is stateless between runs: it rescans the same 537 boards daily and re-derives the same postings. A retried or partially failed run will resubmit jobs it has already emailed. Answering *"has this person already seen this posting?"* needs durable state and a uniqueness guarantee, not process memory.
+The pipeline is stateless between runs: it rescans the same 1000 boards daily and re-derives the same postings. A retried or partially failed run will resubmit jobs it has already emailed. Answering *"has this person already seen this posting?"* needs durable state and a uniqueness guarantee, not process memory.
 
 `alert-service` is that boundary. A unique constraint on `(recipient, job_key)` makes delivery idempotent, so submitting a batch twice sends one email. It records delivery **only after** the SMTP transport accepts the message — recording first would mean an outage permanently suppresses postings that were never sent.
 
@@ -101,7 +101,7 @@ See [`services/alert-service/README.md`](services/alert-service/README.md) for t
 
 1. **Role** — title match with normalization, plus `exclude_keywords` so "Software Engineer, Machine Learning" does not alert when you want backend/Java
 2. **Location** — US-only, handling `"Austin, TX"`, `"Remote (United States)"`, Workday's `"3 Locations"`, and rejecting UK/Canada/India markers
-3. **Posting age** — 7-day window; undated postings only pass for ATS types that omit dates (Ashby, career portals), not Greenhouse/Workday
+3. **Posting age** — 48-hour window; undated postings only pass for ATS types that omit dates (Ashby, career portals), not Greenhouse/Workday
 4. **Experience** — targets 1–5 years from the title **and** the job description (JD text is fetched for cheap-filter survivors so "8+ years required" in the body is caught)
 
 **Optional platform layer** — FastAPI REST API, Celery workers, resume upload, and RAG matching (`sentence-transformers` embeddings with optional LLM explanations) for ranking postings against a resume.
@@ -120,12 +120,15 @@ pip install -r requirements.txt
 
 cp config.example.yaml config.yaml
 cp companies.example.yaml companies.yaml
+python scripts/bootstrap_companies.py   # merge packs → ~1000 companies
 cp .env.example .env          # add SMTP_USER, SMTP_PASSWORD, NOTIFY_EMAIL
 
 python run.py --dry-run       # preview matches, send nothing
 python run.py --seed          # mark current postings as seen
 python run.py                 # real run + email
 ```
+
+`companies.yaml` stays local (gitignored). Tracked packs under `data/company_packs/` are the source of truth — `bootstrap_companies.py` merges them into your local list (us tech, Fortune 500, growth ATS, Java/backend/platform, and the to-1000 expansion).
 
 Schedule it daily at 9am:
 
@@ -195,14 +198,17 @@ Notable hardening, since this service handles credentials and fetches user-suppl
 keywords:
   - "software engineer"
   - "java developer"
+  - "sr java developer"
   - "full stack java developer"
+  - "senior software engineer"
+  - "platform engineer"
   - "j2ee"
   - "backend engineer"
 
 filters:
   us_only: true
   posted_min_hours: 0
-  posted_max_hours: 168            # 7 days, for Workday's day-granular dates
+  posted_max_hours: 48             # 48 hours; Workday "Posted Today" still matches
   allow_missing_posted_time: true  # some portals omit a post date
   experience_filter_enabled: true
   experience_min_years: 1
@@ -253,7 +259,7 @@ Most operational limits are now mitigated in code; what remains is mostly produc
 | Dead Greenhouse/Ashby/Workday boards | `repair_ats_boards.py` + `repair_workday_sources.py`; monthly launchd via `install_repair_launchd.sh`; run warns below 85% source success |
 | UK / non-US noise | Stricter location markers; ambiguous `"N Locations"` re-checked against JD text |
 | Title-only experience lies | JD enrichment for new candidates; stronger year regexes; 7-day JD cache |
-| Alert volume | 3-day posting window; exclude keywords; content-key dedup |
+| Alert volume | 48-hour posting window; exclude keywords; content-key dedup |
 | First-run inbox flood | Warning at ≥50 new jobs; use `python run.py --seed` once |
 | JD fetch latency | Only enrich *new* postings; SQLite JD cache (`data/jd_cache.db`) |
 | LinkedIn blocks scrapers | Prefer ATS boards; LinkedIn is fallback only after repair |

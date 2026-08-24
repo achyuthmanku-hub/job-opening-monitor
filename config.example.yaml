@@ -1,6 +1,6 @@
 # Copy to config.yaml and customize.
 
-# Run daily at 9:00 AM (the 3-day posting window covers daily cadence).
+# Run daily at 9:00 AM (the 48-hour posting window covers daily cadence).
 schedule: "0 9 * * *"
 
 # Role filter — matches job title only (case-insensitive substring).
@@ -8,12 +8,18 @@ keywords:
   - "software engineer"
   - "software developer"
   - "java developer"
+  - "sr java developer"
+  - "senior java developer"
   - "full stack java developer"
+  - "java full stack developer"
   - "full stack developer"
   - "full stack engineer"
   - "java engineer"
   - "j2ee"
   - "senior software engineer"
+  - "sr software engineer"
+  - "platform engineer"
+  - "senior platform engineer"
   - "backend engineer"
   - "back end engineer"
   - "backend developer"
@@ -43,7 +49,7 @@ filters:
   us_only: true                      # United States locations only
   # Workday dates are day-granular ("Posted Today" / "Posted N Days Ago").
   posted_min_hours: 0
-  posted_max_hours: 72               # 3 days — Workday-safe, fewer alerts
+  posted_max_hours: 48               # 48 hours — Workday "Posted Today"/Yesterday still pass
   # Undated postings only pass for ATS types that omit dates.
   allow_missing_posted_time: true
   missing_posted_time_sources:

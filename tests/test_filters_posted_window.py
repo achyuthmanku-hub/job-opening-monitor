@@ -45,6 +45,13 @@ def test_seven_day_window_keeps_recent_workday_posting(make_job):
     assert matches_posted_window(job, 0, 168, now=NOW)
 
 
+def test_forty_eight_hour_window_keeps_workday_today_and_yesterday(make_job):
+    assert matches_posted_window(make_job(posted_at="Posted Today"), 0, 48, now=NOW)
+    assert matches_posted_window(make_job(posted_at="Posted Yesterday"), 0, 48, now=NOW)
+    assert matches_posted_window(make_job(posted_at="Posted 2 Days Ago"), 0, 48, now=NOW)
+    assert not matches_posted_window(make_job(posted_at="Posted 3 Days Ago"), 0, 48, now=NOW)
+
+
 def test_window_excludes_stale_posting(make_job):
     job = make_job(posted_at="Posted 30+ Days Ago")
     assert not matches_posted_window(job, 0, 168, now=NOW)

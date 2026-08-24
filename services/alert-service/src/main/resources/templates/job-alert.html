@@ -17,7 +17,7 @@
     <div th:each="job : ${jobs}"
          style="border:1px solid #e4e7eb;border-radius:8px;padding:16px;margin-bottom:12px;">
         <div style="font-size:15px;font-weight:600;">
-            <a th:href="${job.url}" th:text="${job.title}"
+            <a th:href="${job.emailSafeUrl()}" th:text="${job.title}"
                style="color:#2563eb;text-decoration:none;">Role title</a>
         </div>
         <div style="margin-top:4px;font-size:14px;color:#3e4c59;" th:text="${job.company}">Company</div>
@@ -25,6 +25,10 @@
             <span th:text="${job.locationOrEmpty()}">Location</span>
             <span th:if="${!job.sourceOrEmpty().isEmpty()}"
                   th:text="' · ' + ${job.sourceOrEmpty()}"> · source</span>
+        </div>
+        <div style="margin-top:8px;font-size:12px;word-break:break-all;">
+            <a th:href="${job.emailSafeUrl()}" th:text="${job.emailSafeUrl()}"
+               style="color:#2563eb;">https://example.com/job</a>
         </div>
     </div>
 

@@ -1,0 +1,382 @@
+pack: java_backend_platform
+description: >
+  Employers that commonly hire Java, full-stack Java, senior software, and
+  platform engineers — banks/fintech, insurance, identity, observability,
+  data platforms, and enterprise software. Only boards verified live at import
+  time, plus LinkedIn for a few high-value shops without a public ATS API.
+companies:
+  # Payments / markets / fintech
+  - name: Adyen
+    sources:
+      - type: greenhouse
+        slug: adyen
+  - name: Ripple
+    sources:
+      - type: greenhouse
+        slug: ripple
+  - name: Fireblocks
+    sources:
+      - type: greenhouse
+        slug: fireblocks
+  - name: Virtu Financial
+    sources:
+      - type: greenhouse
+        slug: virtu
+  - name: IEX
+    sources:
+      - type: greenhouse
+        slug: iex
+  - name: Acorns
+    sources:
+      - type: ashby
+        slug: acorns
+  - name: Unit
+    sources:
+      - type: ashby
+        slug: unit
+  - name: Column
+    sources:
+      - type: ashby
+        slug: column
+  - name: Modern Treasury
+    sources:
+      - type: ashby
+        slug: moderntreasury
+  - name: Lithic
+    sources:
+      - type: greenhouse
+        slug: lithic
+  - name: Orum
+    sources:
+      - type: ashby
+        slug: orum
+  - name: Sardine
+    sources:
+      - type: ashby
+        slug: sardine
+
+  # Insurance / credit (heavy Java shops)
+  - name: Travelers
+    sources:
+      - type: workday
+        tenant: travelers
+        wd: wd5
+        site: External
+  - name: The Hartford
+    sources:
+      - type: workday
+        tenant: thehartford
+        wd: wd5
+        site: Careers_External
+  - name: Equifax
+    sources:
+      - type: workday
+        tenant: equifax
+        wd: wd5
+        site: External
+
+  # Identity / security / compliance platforms
+  - name: Ping Identity
+    sources:
+      - type: greenhouse
+        slug: pingidentity
+  - name: Veracode
+    sources:
+      - type: greenhouse
+        slug: veracode
+  - name: 1Password
+    sources:
+      - type: ashby
+        slug: 1password
+  - name: Bitwarden
+    sources:
+      - type: greenhouse
+        slug: bitwarden
+  - name: Keeper Security
+    sources:
+      - type: greenhouse
+        slug: keepersecurity
+  - name: Stytch
+    sources:
+      - type: ashby
+        slug: stytch
+  - name: WorkOS
+    sources:
+      - type: ashby
+        slug: workos
+
+  # Observability / platform / DevEx
+  - name: New Relic
+    sources:
+      - type: greenhouse
+        slug: newrelic
+  - name: Sumo Logic
+    sources:
+      - type: greenhouse
+        slug: sumologic
+  - name: Cribl
+    sources:
+      - type: greenhouse
+        slug: cribl
+  - name: Honeycomb
+    sources:
+      - type: greenhouse
+        slug: honeycomb
+  - name: Temporal
+    sources:
+      - type: ashby
+        slug: temporal
+  - name: Camunda
+    sources:
+      - type: ashby
+        slug: camunda
+  - name: JetBrains
+    sources:
+      - type: greenhouse
+        slug: jetbrains
+  - name: Gradle
+    sources:
+      - type: greenhouse
+        slug: gradle
+  - name: JFrog
+    sources:
+      - type: greenhouse
+        slug: jfrog
+  - name: Canonical
+    sources:
+      - type: greenhouse
+        slug: canonical
+  - name: Red Hat
+    sources:
+      - type: workday
+        tenant: redhat
+        wd: wd5
+        site: jobs
+  - name: Render
+    sources:
+      - type: ashby
+        slug: render
+  - name: Railway
+    sources:
+      - type: ashby
+        slug: railway
+
+  # Data platforms / databases (backend + platform roles)
+  - name: ClickHouse
+    sources:
+      - type: greenhouse
+        slug: clickhouse
+  - name: SingleStore
+    sources:
+      - type: greenhouse
+        slug: singlestore
+  - name: Yugabyte
+    sources:
+      - type: greenhouse
+        slug: yugabyte
+  - name: Neo4j
+    sources:
+      - type: greenhouse
+        slug: neo4j
+  - name: Couchbase
+    sources:
+      - type: greenhouse
+        slug: couchbaseinc
+  - name: Neon
+    sources:
+      - type: ashby
+        slug: neon
+  - name: Dremio
+    sources:
+      - type: greenhouse
+        slug: dremio
+  - name: Prefect
+    sources:
+      - type: ashby
+        slug: prefect
+
+  # Enterprise SaaS / planning
+  - name: Anaplan
+    sources:
+      - type: greenhouse
+        slug: anaplan
+  - name: CarGurus
+    sources:
+      - type: greenhouse
+        slug: cargurus
+  - name: Zillow
+    sources:
+      - type: workday
+        tenant: zillow
+        wd: wd5
+        site: Zillow_Group_External
+  - name: Bosch
+    sources:
+      - type: smartrecruiters
+        slug: BoschGroup
+
+  # High-value Java employers without a public ATS API — LinkedIn company boards
+  - name: ADP
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/adp/jobs
+      - type: career_portal
+        url: https://jobs.adp.com/
+  - name: Fiserv
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/fiserv/jobs
+      - type: career_portal
+        url: https://www.careers.fiserv.com/
+  - name: FIS
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/fis/jobs
+  - name: Broadridge
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/broadridge/jobs
+  - name: Jack Henry
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/jack-henry/jobs
+  - name: SS&C Technologies
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/ss-c-technologies/jobs
+  - name: FactSet
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/factset/jobs
+  - name: MSCI
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/msci-inc-/jobs
+  - name: BNY Mellon
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/bny-mellon/jobs
+  - name: Vanguard
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/vanguard/jobs
+  - name: Northern Trust
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/northern-trust/jobs
+  - name: T. Rowe Price
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/t--rowe-price/jobs
+  - name: Liberty Mutual
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/liberty-mutual-insurance/jobs
+  - name: Nationwide
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/nationwide/jobs
+  - name: USAA
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/usaa/jobs
+  - name: Ally Financial
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/ally/jobs
+  - name: MassMutual
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/massmutual/jobs
+  - name: SAP
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/sap/jobs
+      - type: career_portal
+        url: https://jobs.sap.com/
+  - name: UKG
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/ukg/jobs
+  - name: Dynatrace
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/dynatrace/jobs
+  - name: Akamai
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/akamai-technologies/jobs
+  - name: SailPoint
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/sailpoint-technologies/jobs
+  - name: CyberArk
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/cyberark/jobs
+  - name: Informatica
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/informatica/jobs
+  - name: Experian
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/experian/jobs
+  - name: TransUnion
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/transunion/jobs
+  - name: Humana
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/humana/jobs
+  - name: Optum
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/optum/jobs
+  - name: McKesson
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/mckesson/jobs
+  - name: eBay
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/ebay/jobs
+      - type: career_portal
+        url: https://careers.ebayinc.com/
+  - name: CME Group
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/cme-group/jobs
+  - name: DTCC
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/dtcc/jobs
+  - name: FINRA
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/finra/jobs
+  - name: nCino
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/ncino/jobs
+  - name: Wealthfront
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/wealthfront/jobs
+  - name: Interactive Brokers
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/interactive-brokers/jobs
+  - name: MITRE
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/mitre/jobs
+  - name: Peraton
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/peraton/jobs
+  - name: Global Payments
+    sources:
+      - type: linkedin
+        url: https://www.linkedin.com/company/global-payments-inc/jobs

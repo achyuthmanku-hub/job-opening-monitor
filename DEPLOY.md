@@ -53,16 +53,144 @@ python scripts/seed_job_pool.py
 
 ---
 
-## Option B: Railway
+## Option B: Railway (step-by-step)
 
-1. [railway.app](https://railway.app) → **New Project** → **Deploy from GitHub**
-2. Add the **Postgres** plugin (sets `DATABASE_URL` automatically).
-3. Create two services from the same repo:
-   - API: uses the root `Dockerfile` (via `railway.toml`)
-   - Alert service: set the service root to `services/alert-service`
-4. Set the same environment variables as the Render table above, plus on the
-   API service: `ALERT_SERVICE_URL` = the alert-service's internal URL.
-5. **Settings → Networking → Generate domain** for the API.
+You will create **one project** with **three pieces**: Postgres, the Python API, and the Java alert-service.
+
+### 0. Prepare secrets on your Mac (do this first)
+
+```bash
+# Shared API key for Python ↔ Java (keep this; you will paste it twice)
+openssl rand -hex 32
+```
+
+Also have ready:
+
+- Gmail (or other) SMTP: host, user, **app password**
+- Your notify email
+- OpenAI key (**use a rotated key** — never paste keys into chat)
+
+### 1. Create the project from GitHub
+
+1. Go to [https://railway.app](https://railway.app) and sign in with **GitHub**.
+2. Click **New Project**.
+3. Choose **Deploy from GitHub repo**.
+4. Select `achyuthmanku-hub/job-opening-monitor` (authorize Railway if asked).
+5. Railway creates a service from the root `Dockerfile` / `railway.toml` — this is your **API**. Rename it to `api` (optional but clearer).
+
+### 2. Add Postgres
+
+1. In the same project, click **+ Create** → **Database** → **PostgreSQL**.
+2. Open the Postgres service → **Variables** (or **Connect**).
+3. Copy the `DATABASE_URL` (Railway often sets this automatically for services in the project).
+
+You want every app service to receive `DATABASE_URL`. Easiest way:
+
+1. Open the **Postgres** service → **Variables**.
+2. For each app service (`api`, later `alert-service`): open **Variables** → **Add variable** → **Add reference** → pick Postgres `DATABASE_URL`.
+
+### 3. Configure the API service
+
+Open the **api** service → **Variables** → add:
+
+| Variable | Value |
+|----------|--------|
+| `DATABASE_URL` | Reference from Postgres (do not hardcode if you can reference) |
+| `API_AUTH_ENABLED` | `false` (private demo) or `true` (public) |
+| `IMPORT_FORTUNE500` | `true` |
+| `WEB_WORKERS` | `1` |
+| `NOTIFY_EMAIL` | your email |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | your Gmail |
+| `SMTP_PASSWORD` | Gmail app password |
+| `OPENAI_API_KEY` | your **rotated** OpenAI key |
+| `OPENAI_MODEL` | `gpt-4o-mini` |
+| `ALERT_SERVICE_API_KEY` | the hex key from step 0 |
+
+Leave `ALERT_SERVICE_URL` empty for now — you will set it after the alert-service has a URL.
+
+**Settings → Networking → Generate domain** for the API. Copy the public URL (e.g. `https://api-production-xxxx.up.railway.app`).
+
+Health check: open `https://YOUR-API-DOMAIN/health` — should return JSON with database ok.
+
+### 4. Add the Java alert-service
+
+1. In the project: **+ Create** → **GitHub Repo** → same repo again  
+   **or** **Empty Service** and connect the same repo.
+2. Open that service → rename to `alert-service`.
+3. **Settings → Build**:
+   - Root directory / watch path: `services/alert-service`
+   - Dockerfile path: `Dockerfile` (inside that folder)
+4. **Variables**:
+
+| Variable | Value |
+|----------|--------|
+| `DATABASE_URL` | Same Postgres reference as the API |
+| `ALERT_API_KEY` | **Same hex key** as `ALERT_SERVICE_API_KEY` on the API |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | your Gmail |
+| `SMTP_PASSWORD` | Gmail app password |
+| `PORT` | `8081` (Railway may override with its own `PORT`; the app reads `${PORT:8081}`) |
+
+5. **Settings → Networking → Generate domain** for alert-service.
+
+Health check: `https://YOUR-ALERT-DOMAIN/actuator/health`
+
+### 5. Wire the two services together
+
+On the **api** service, set:
+
+| Variable | Value |
+|----------|--------|
+| `ALERT_SERVICE_URL` | `https://YOUR-ALERT-DOMAIN` (public domain is fine) |
+
+Redeploy the API if it does not pick up the variable automatically.
+
+### 6. Verify
+
+```bash
+curl https://YOUR-API-DOMAIN/health
+curl https://YOUR-ALERT-DOMAIN/actuator/health
+
+# Must be 401 without a key
+curl -X POST https://YOUR-ALERT-DOMAIN/api/v1/alerts \
+  -H 'Content-Type: application/json' -d '{}'
+
+# Dry-run with your shared key
+export ALERT_API_KEY='paste-the-hex-from-step-0'
+curl -X POST https://YOUR-ALERT-DOMAIN/api/v1/alerts \
+  -H "X-API-Key: $ALERT_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"recipient":"you@example.com","dryRun":true,"jobs":[{"jobKey":"test:1","company":"Acme","title":"Java Developer","url":"https://example.com/1","location":"Austin, TX","source":"greenhouse"}]}'
+```
+
+Friends / demo UI:
+
+```text
+https://YOUR-API-DOMAIN/ui/upload
+```
+
+### 7. Seed the job pool (from your laptop)
+
+A full 500-company scan is too long for Railway’s HTTP timeout. Seed against the **public** Postgres URL:
+
+1. Railway → Postgres → **Connect** → copy the public/`DATABASE_URL` (add `?sslmode=require` if needed).
+2. On your Mac:
+
+```bash
+cd ~/job-opening-monitor
+source .venv/bin/activate
+export DATABASE_URL='postgresql://USER:PASS@HOST:PORT/railway?sslmode=require'
+python scripts/seed_job_pool.py
+```
+
+### Railway tips
+
+- Give the **api** service enough RAM (resume matching + embeddings need ~1–2 GB). If it OOMs, raise the memory limit in service settings.
+- Redis/Celery are optional for a demo; the web Dockerfile path is enough for `/ui/upload` + health.
+- Never commit `.env`. Paste secrets only in Railway’s Variables UI.
+- Put the public API URL at the top of your README when it works: `Live demo: https://…`
 
 ---
 

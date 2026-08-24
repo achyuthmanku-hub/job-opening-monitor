@@ -8,7 +8,15 @@ KEYWORDS = [
     "software engineer",
     "software developer",
     "java developer",
+    "sr java developer",
+    "senior java developer",
+    "full stack java developer",
+    "java full stack developer",
     "full stack developer",
+    "senior software engineer",
+    "sr software engineer",
+    "platform engineer",
+    "senior platform engineer",
     "j2ee",
     "backend engineer",
 ]
@@ -19,9 +27,17 @@ KEYWORDS = [
     [
         "Software Engineer",
         "Senior Software Engineer",
+        "Sr. Software Engineer",
         "Software Engineer, Backend",
         "software engineer",
         "SOFTWARE ENGINEER II",
+        "Java Developer",
+        "Sr Java Developer",
+        "Senior Java Developer",
+        "Full Stack Java Developer",
+        "Java Full Stack Developer",
+        "Senior Platform Engineer",
+        "Platform Engineer",
     ],
 )
 def test_matches_plain_titles(make_job, title):

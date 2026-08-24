@@ -1,0 +1,1513 @@
+pack: to_1000
+description: Expansion pack to bring coverage to ~1000 employers that hire software
+  / Java / platform engineers. Mix of verified Greenhouse/Ashby boards and LinkedIn
+  company job pages.
+companies:
+- name: Natera
+  sources:
+  - type: greenhouse
+    slug: natera
+- name: Form Energy
+  sources:
+  - type: ashby
+    slug: formenergy
+- name: Cerebras
+  sources:
+  - type: ashby
+    slug: cerebras
+- name: Helion Energy
+  sources:
+  - type: ashby
+    slug: helion
+- name: LangChain
+  sources:
+  - type: ashby
+    slug: langchain
+- name: Tripadvisor
+  sources:
+  - type: greenhouse
+    slug: tripadvisor
+- name: Baseten
+  sources:
+  - type: ashby
+    slug: baseten
+- name: Oklo
+  sources:
+  - type: greenhouse
+    slug: oklo
+- name: Kodiak Robotics
+  sources:
+  - type: greenhouse
+    slug: kodiak
+- name: Fireworks AI
+  sources:
+  - type: ashby
+    slug: fireworks
+- name: Vultr
+  sources:
+  - type: ashby
+    slug: vultr
+- name: KAYAK
+  sources:
+  - type: ashby
+    slug: kayak
+- name: Instructure
+  sources:
+  - type: ashby
+    slug: instructure
+- name: Attio
+  sources:
+  - type: ashby
+    slug: attio
+- name: Snorkel AI
+  sources:
+  - type: greenhouse
+    slug: snorkelai
+- name: Apollo.io
+  sources:
+  - type: greenhouse
+    slug: apolloio
+- name: n8n
+  sources:
+  - type: ashby
+    slug: n8n
+- name: Lemonade
+  sources:
+  - type: ashby
+    slug: lemonade
+- name: G2
+  sources:
+  - type: ashby
+    slug: g2
+- name: project44
+  sources:
+  - type: greenhouse
+    slug: project44
+- name: Otter.ai
+  sources:
+  - type: greenhouse
+    slug: otterai
+- name: ChargePoint
+  sources:
+  - type: greenhouse
+    slug: chargepoint
+- name: Endor Labs
+  sources:
+  - type: greenhouse
+    slug: endorlabs
+- name: Roboflow
+  sources:
+  - type: ashby
+    slug: roboflow
+- name: Webflow
+  sources:
+  - type: greenhouse
+    slug: webflow
+- name: Celigo
+  sources:
+  - type: greenhouse
+    slug: celigo
+- name: Customer.io
+  sources:
+  - type: greenhouse
+    slug: customerio
+- name: Socket
+  sources:
+  - type: ashby
+    slug: socket
+- name: Omni
+  sources:
+  - type: ashby
+    slug: omni
+- name: commercetools
+  sources:
+  - type: greenhouse
+    slug: commercetools
+- name: Pie Insurance
+  sources:
+  - type: greenhouse
+    slug: pieinsurance
+- name: Brigit
+  sources:
+  - type: ashby
+    slug: brigit
+- name: Oyster
+  sources:
+  - type: ashby
+    slug: oyster
+- name: Anrok
+  sources:
+  - type: ashby
+    slug: anrok
+- name: Numeral
+  sources:
+  - type: ashby
+    slug: numeral
+- name: Udacity
+  sources:
+  - type: greenhouse
+    slug: udacity
+- name: Make
+  sources:
+  - type: greenhouse
+    slug: make
+- name: Lead Bank
+  sources:
+  - type: ashby
+    slug: leadbank
+- name: Demandbase
+  sources:
+  - type: ashby
+    slug: demandbase
+- name: Andreessen Horowitz
+  sources:
+  - type: greenhouse
+    slug: a16z
+- name: LlamaIndex
+  sources:
+  - type: ashby
+    slug: llamaindex
+- name: TabaPay
+  sources:
+  - type: greenhouse
+    slug: tabapay
+- name: tastytrade
+  sources:
+  - type: greenhouse
+    slug: tastytrade
+- name: Substack
+  sources:
+  - type: ashby
+    slug: substack
+- name: Yotpo
+  sources:
+  - type: greenhouse
+    slug: yotpo
+- name: Udemy
+  sources:
+  - type: greenhouse
+    slug: udemy
+- name: Sequoia Capital
+  sources:
+  - type: ashby
+    slug: sequoia
+- name: StackBlitz
+  sources:
+  - type: greenhouse
+    slug: stackblitz
+- name: Galileo Financial
+  sources:
+  - type: greenhouse
+    slug: galileo
+- name: FourKites
+  sources:
+  - type: greenhouse
+    slug: fourkites
+- name: Bankrate
+  sources:
+  - type: greenhouse
+    slug: bankrate
+- name: TaxBit
+  sources:
+  - type: greenhouse
+    slug: taxbit
+- name: Bubble
+  sources:
+  - type: ashby
+    slug: bubble
+- name: Help Scout
+  sources:
+  - type: ashby
+    slug: helpscout
+- name: Labelbox
+  sources:
+  - type: greenhouse
+    slug: labelbox
+- name: Buildkite
+  sources:
+  - type: greenhouse
+    slug: buildkite
+- name: Branch Insurance
+  sources:
+  - type: greenhouse
+    slug: branch
+- name: Astra Space
+  sources:
+  - type: ashby
+    slug: astra
+- name: MotherDuck
+  sources:
+  - type: ashby
+    slug: motherduck
+- name: Pinecone
+  sources:
+  - type: ashby
+    slug: pinecone
+- name: Highnote
+  sources:
+  - type: greenhouse
+    slug: highnote
+- name: Dave
+  sources:
+  - type: ashby
+    slug: dave
+- name: 2U
+  sources:
+  - type: greenhouse
+    slug: 2u
+- name: Y Combinator
+  sources:
+  - type: ashby
+    slug: ycombinator
+- name: Ordergroove
+  sources:
+  - type: greenhouse
+    slug: ordergroove
+- name: Close.com
+  sources:
+  - type: ashby
+    slug: close
+- name: Ghost
+  sources:
+  - type: greenhouse
+    slug: ghost
+- name: MasterClass
+  sources:
+  - type: greenhouse
+    slug: masterclass
+- name: Orca Security
+  sources:
+  - type: greenhouse
+    slug: orca
+- name: Sunnova
+  sources:
+  - type: greenhouse
+    slug: sunnova
+- name: Remote.com
+  sources:
+  - type: greenhouse
+    slug: remote
+- name: Weaviate
+  sources:
+  - type: ashby
+    slug: weaviate
+- name: Broadridge Financial Solutions
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/broadridge/jobs
+- name: Jack Henry & Associates
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/jack-henry/jobs
+- name: FactSet Research Systems
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/factset/jobs
+- name: MSCI Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/msci-inc-/jobs
+- name: BNY
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/bny-mellon/jobs
+- name: The Vanguard Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/vanguard/jobs
+- name: Northern Trust Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/northern-trust/jobs
+- name: T Rowe Price
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/t--rowe-price/jobs
+- name: Franklin Templeton Investments
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/franklin-templeton/jobs
+- name: Invesco Ltd
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/invesco/jobs
+- name: Raymond James Financial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/raymond-james/jobs
+- name: Blackstone
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/blackstone/jobs
+- name: KKR & Co
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/kkr/jobs
+- name: Apollo Global Management
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/apollo-global-management/jobs
+- name: Ares Management
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ares-management-corporation/jobs
+- name: Carlyle Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/the-carlyle-group/jobs
+- name: Liberty Mutual Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/liberty-mutual-insurance/jobs
+- name: Nationwide Mutual Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/nationwide/jobs
+- name: Ally Financial Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ally/jobs
+- name: New York Life Insurance Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/new-york-life-insurance-company/jobs
+- name: Northwestern Mutual
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/northwestern-mutual/jobs
+- name: Principal Financial Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/principal-financial-group/jobs
+- name: Aflac
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/aflac/jobs
+- name: Chubb
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/chubb/jobs
+- name: American International Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/aig/jobs
+- name: Guardian Life
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/guardian-life/jobs
+- name: Lincoln Financial Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/lincoln-financial-group/jobs
+- name: The Hartford Financial Services
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/the-hartford/jobs
+- name: Travelers Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/travelers/jobs
+- name: Progressive Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/progressive-insurance/jobs
+- name: GEICO Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/geico/jobs
+- name: Allstate Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/allstate/jobs
+- name: State Farm
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/state-farm/jobs
+- name: Farmers Insurance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/farmers-insurance/jobs
+- name: SAP SE
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sap/jobs
+- name: UKG Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ukg/jobs
+- name: Akamai Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/akamai-technologies/jobs
+- name: SailPoint Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sailpoint-technologies/jobs
+- name: CyberArk Software
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cyberark/jobs
+- name: Informatica LLC
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/informatica/jobs
+- name: Equifax Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/equifax/jobs
+- name: Humana Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/humana/jobs
+- name: Optum Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/optum/jobs
+- name: McKesson Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mckesson/jobs
+- name: Cardinal Health
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cardinal-health/jobs
+- name: Cencora
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cencora/jobs
+- name: Walgreens Boots Alliance
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/walgreens-boots-alliance/jobs
+- name: eBay Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ebay/jobs
+- name: nCino Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ncino/jobs
+- name: Interactive Brokers Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/interactive-brokers/jobs
+- name: MITRE Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mitre/jobs
+- name: BAE Systems Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/bae-systems/jobs
+- name: Global Payments Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/global-payments-inc/jobs
+- name: Worldpay
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/worldpay/jobs
+- name: Dayforce
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/dayforce/jobs
+- name: Paychex
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/paychex/jobs
+- name: PTC Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ptc/jobs
+- name: ANSYS Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ansys/jobs
+- name: Thomson Reuters
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/thomson-reuters/jobs
+- name: Wolters Kluwer
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/wolters-kluwer/jobs
+- name: Dow Jones
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/dow-jones/jobs
+- name: Fitch Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/fitch-group/jobs
+- name: MarketAxess
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/marketaxess/jobs
+- name: Tradeweb Markets
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tradeweb/jobs
+- name: Mayo Clinic
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mayo-clinic/jobs
+- name: Kaiser Permanente
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/kaiser-permanente/jobs
+- name: JetBlue Airways
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/jetblue/jobs
+- name: Alaska Airlines
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/alaska-airlines/jobs
+- name: Southwest Airlines
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/southwest-airlines/jobs
+- name: Enterprise Holdings
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/enterprise-holdings/jobs
+- name: Hertz
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/hertz/jobs
+- name: Cox Automotive
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cox-automotive/jobs
+- name: Grubhub
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/grubhub/jobs
+- name: BigCommerce
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/bigcommerce/jobs
+- name: Opendoor
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/opendoor/jobs
+- name: H&R Block
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/h&r-block/jobs
+- name: Johns Hopkins Applied Physics Laboratory
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/johns-hopkins-university-applied-physics-laboratory/jobs
+- name: Battelle Memorial Institute
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/battelle/jobs
+- name: Noblis
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/noblis/jobs
+- name: Citizens Financial Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/citizens-bank/jobs
+- name: KeyBank
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/keybank/jobs
+- name: Regions Financial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/regions-financial/jobs
+- name: Huntington Bancshares
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/huntington-national-bank/jobs
+- name: M&T Bank
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/m&t-bank/jobs
+- name: Fifth Third Bancorp
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/fifth-third-bank/jobs
+- name: PNC Financial Services
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/pnc-bank/jobs
+- name: Truist Financial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/truist/jobs
+- name: US Bancorp
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/us-bank/jobs
+- name: Discover Financial Services
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/discover-financial-services/jobs
+- name: Synchrony Financial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/synchrony/jobs
+- name: American Express Global Business Travel
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/american-express-global-business-travel/jobs
+- name: Western Union
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/western-union/jobs
+- name: MoneyGram
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/moneygram/jobs
+- name: Euronet Worldwide
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/euronet-worldwide/jobs
+- name: Fidelity National Financial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/fidelity-national-financial/jobs
+- name: First American Financial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/first-american/jobs
+- name: CoreLogic
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/corelogic/jobs
+- name: Black Knight
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/black-knight-inc/jobs
+- name: ICE Mortgage Technology
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ice-mortgage-technology/jobs
+- name: Ellie Mae
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ellie-mae/jobs
+- name: LoanDepot
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/loandepot/jobs
+- name: Rocket Mortgage
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/rocket-mortgage/jobs
+- name: Quicken Loans
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/quicken-loans/jobs
+- name: Mr Cooper
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mr-cooper/jobs
+- name: PennyMac
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/pennymac/jobs
+- name: UWM
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/united-wholesale-mortgage/jobs
+- name: Caliber Home Loans
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/caliber-home-loans/jobs
+- name: Guild Mortgage
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/guild-mortgage/jobs
+- name: SoFi Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sofi/jobs
+- name: Upstart Holdings
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/upstart-network/jobs
+- name: LendingTree
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/lendingtree/jobs
+- name: Credit Karma
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/credit-karma/jobs
+- name: Experian Consumer Services
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/experian-consumer-services/jobs
+- name: LexisNexis Risk Solutions
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/lexisnexis-risk-solutions/jobs
+- name: RELX
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/relx/jobs
+- name: Elsevier
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/elsevier/jobs
+- name: Springer Nature
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/springer-nature/jobs
+- name: Wiley
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/john-wiley-and-sons/jobs
+- name: McGraw Hill
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mcgraw-hill/jobs
+- name: Pearson
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/pearson/jobs
+- name: Scholastic
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/scholastic/jobs
+- name: Cengage
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cengage/jobs
+- name: Houghton Mifflin Harcourt
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/houghton-mifflin-harcourt/jobs
+- name: News Corp
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/news-corp/jobs
+- name: New York Times Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/the-new-york-times/jobs
+- name: Washington Post Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/the-washington-post/jobs
+- name: Gannett
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/gannett/jobs
+- name: Hearst
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/hearst/jobs
+- name: Conde Nast
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/conde-nast/jobs
+- name: BuzzFeed Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/buzzfeed/jobs
+- name: Vice Media Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/vice-media/jobs
+- name: Warner Music Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/warner-music-group/jobs
+- name: Universal Music Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/universal-music-group/jobs
+- name: Sony Music Entertainment
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sony-music-entertainment/jobs
+- name: Live Nation Entertainment
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/live-nation-entertainment/jobs
+- name: Ticketmaster
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ticketmaster/jobs
+- name: StubHub
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/stubhub/jobs
+- name: SeatGeek Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/seatgeek/jobs
+- name: Eventbrite
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/eventbrite/jobs
+- name: AXS
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/axs/jobs
+- name: DraftKings
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/draftkings/jobs
+- name: FanDuel Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/fanduel/jobs
+- name: BetMGM
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/betmgm/jobs
+- name: Caesars Entertainment
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/caesars-entertainment/jobs
+- name: MGM Resorts International
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mgm-resorts-international/jobs
+- name: Wynn Resorts
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/wynn-resorts/jobs
+- name: Las Vegas Sands
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/las-vegas-sands/jobs
+- name: Penn Entertainment
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/penn-entertainment/jobs
+- name: Churchill Downs
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/churchill-downs-incorporated/jobs
+- name: Under Armour
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/under-armour/jobs
+- name: Lululemon
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/lululemon/jobs
+- name: Nike Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/nike/jobs
+- name: Adidas
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/adidas/jobs
+- name: Puma
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/puma/jobs
+- name: VF Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/vf-corporation/jobs
+- name: PVH
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/pvh-corp-/jobs
+- name: Ralph Lauren
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ralph-lauren/jobs
+- name: Tapestry
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tapestry/jobs
+- name: Capri Holdings
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/capri-holdings/jobs
+- name: Gap Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/gap-inc-/jobs
+- name: Old Navy
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/old-navy/jobs
+- name: Banana Republic
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/banana-republic/jobs
+- name: Nordstrom Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/nordstrom/jobs
+- name: Macy's Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/macy's/jobs
+- name: Kohl's Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/kohl's/jobs
+- name: TJX Companies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/the-tjx-companies-inc/jobs
+- name: Ross Stores
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ross-stores/jobs
+- name: Burlington Stores
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/burlington-stores/jobs
+- name: Dollar General
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/dollar-general/jobs
+- name: Dollar Tree
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/dollar-tree/jobs
+- name: Target Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/target/jobs
+- name: Walmart Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/walmart/jobs
+- name: Costco Wholesale
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/costco-wholesale/jobs
+- name: BJ's Wholesale Club
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/bj's-wholesale-club/jobs
+- name: Sam's Club
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sam's-club/jobs
+- name: Kroger Co
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/the-kroger-co./jobs
+- name: Albertsons Companies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/albertsons/jobs
+- name: Publix Super Markets
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/publix-super-markets/jobs
+- name: H-E-B
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/h-e-b/jobs
+- name: Meijer
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/meijer/jobs
+- name: Wegmans
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/wegmans-food-markets/jobs
+- name: Whole Foods Market
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/whole-foods-market/jobs
+- name: Sprouts Farmers Market
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sprouts-farmers-market/jobs
+- name: Instacart Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/instacart/jobs
+- name: Uber Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/uber-com/jobs
+- name: Lyft Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/lyft/jobs
+- name: DoorDash Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/doordash/jobs
+- name: Mapbox Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mapbox/jobs
+- name: Garmin Ltd
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/garmin/jobs
+- name: TomTom
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tomtom/jobs
+- name: HERE Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/here/jobs
+- name: Trimble Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/trimble/jobs
+- name: Hexagon AB
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/hexagon-ab/jobs
+- name: Bentley Systems
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/bentley-systems/jobs
+- name: Autodesk Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/autodesk/jobs
+- name: Dassault Systemes
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/dassaultsystèmes/jobs
+- name: Siemens Digital Industries
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/siemens/jobs
+- name: Schneider Electric SE
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/schneider-electric/jobs
+- name: ABB Ltd
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/abb/jobs
+- name: Emerson Electric
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/emerson/jobs
+- name: Honeywell International
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/honeywell/jobs
+- name: Rockwell Automation Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/rockwell-automation/jobs
+- name: Eaton Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/eaton/jobs
+- name: Cummins Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cummins-inc/jobs
+- name: Caterpillar Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/caterpillar-inc/jobs
+- name: Deere & Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/john-deere/jobs
+- name: CNH Industrial
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cnh-industrial/jobs
+- name: AGCO
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/agco-corporation/jobs
+- name: Paccar Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/paccar/jobs
+- name: Navistar
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/navistar/jobs
+- name: Volvo Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/volvo-group/jobs
+- name: Daimler Truck
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/daimler-truck/jobs
+- name: Ford Motor Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ford-motor-company/jobs
+- name: General Motors Company
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/general-motors/jobs
+- name: Stellantis
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/stellantis/jobs
+- name: Toyota Motor North America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/toyota-north-america/jobs
+- name: Honda North America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/honda/jobs
+- name: Nissan North America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/nissan-motor-corporation/jobs
+- name: Hyundai Motor America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/hyundai-motor-america/jobs
+- name: Kia America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/kia-motors-america/jobs
+- name: BMW of North America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/bmw-group/jobs
+- name: Mercedes-Benz USA
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mercedes-benz/jobs
+- name: Volkswagen Group of America
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/volkswagen-group-of-america/jobs
+- name: Tesla Motors
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tesla-motors/jobs
+- name: Rivian Automotive
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/rivian/jobs
+- name: Lucid Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/lucid-motors/jobs
+- name: Polestar
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/polestar/jobs
+- name: VinFast
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/vinfast/jobs
+- name: Waymo LLC
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/waymo/jobs
+- name: Cruise LLC
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cruise/jobs
+- name: Zoox LLC
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/zoox/jobs
+- name: Aurora Innovation Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/aurora-innovation/jobs
+- name: Nuro Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/nuro/jobs
+- name: Applied Intuition
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/applied-intuition/jobs
+- name: Torc Robotics
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/torc-robotics/jobs
+- name: Kodiak Robotics Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/kodiak-robotics/jobs
+- name: PlusAI
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/plusai/jobs
+- name: Embark Trucks
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/embark-trucks/jobs
+- name: TuSimple
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tusimple/jobs
+- name: Luminar Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/luminar-technologies/jobs
+- name: Aeva
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/aeva/jobs
+- name: Ouster
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ouster/jobs
+- name: Velodyne Lidar
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/velodyne-lidar/jobs
+- name: Mobileye
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/mobileye/jobs
+- name: Qualcomm Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/qualcomm/jobs
+- name: Broadcom Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/broadcom/jobs
+- name: Marvell Technology
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/marvell-technology/jobs
+- name: Analog Devices
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/analog-devices/jobs
+- name: Texas Instruments Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/texas-instruments/jobs
+- name: Microchip Technology
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/microchip-technology/jobs
+- name: ON Semiconductor
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/on-semiconductor/jobs
+- name: Infineon Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/infineon-technologies/jobs
+- name: NXP Semiconductors
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/nxp-semiconductors/jobs
+- name: STMicroelectronics
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/stmicroelectronics/jobs
+- name: Renesas Electronics
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/renesas-electronics/jobs
+- name: Skyworks Solutions
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/skyworks-solutions/jobs
+- name: Qorvo
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/qorvo/jobs
+- name: Wolfspeed
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/wolfspeed/jobs
+- name: GlobalFoundries
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/globalfoundries/jobs
+- name: Tower Semiconductor
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tower-semiconductor/jobs
+- name: Amkor Technology
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/amkor-technology/jobs
+- name: ASE Group
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ase-group/jobs
+- name: Jabil
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/jabil/jobs
+- name: Flex Ltd
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/flex/jobs
+- name: Sanmina
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/sanmina/jobs
+- name: Celestica
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/celestica/jobs
+- name: Benchmark Electronics
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/benchmark-electronics/jobs
+- name: Plexus
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/plexus/jobs
+- name: TTM Technologies
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ttm-technologies/jobs
+- name: Arrow Electronics Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/arrow-electronics/jobs
+- name: Avnet
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/avnet/jobs
+- name: TD SYNNEX
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/td-synnex/jobs
+- name: Ingram Micro
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ingram-micro/jobs
+- name: Tech Data
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tech-data/jobs
+- name: CDW Corporation
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cdw/jobs
+- name: Insight Enterprises Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/insight/jobs
+- name: SHI International
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/shi-international-corp/jobs
+- name: Softchoice
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/softchoice/jobs
+- name: Presidio
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/presidio/jobs
+- name: World Wide Technology
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/world-wide-technology/jobs
+- name: Rackspace Technology
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/rackspace-technology/jobs
+- name: Equinix
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/equinix/jobs
+- name: Digital Realty
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/digital-realty/jobs
+- name: CyrusOne
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/cyrusone/jobs
+- name: CoreSite
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/coresite/jobs
+- name: Vantage Data Centers
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/vantage-data-centers/jobs
+- name: QTS Realty Trust
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/qts-realty-trust/jobs
+- name: Iron Mountain
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/iron-mountain/jobs
+- name: Switch
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/switch-/jobs
+- name: DigitalOcean Inc
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/digitalocean/jobs
+- name: Linode LLC
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/linode/jobs
+- name: Vultr Holdings
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/vultr/jobs
+- name: OVHcloud
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ovhcloud/jobs
+- name: Hetzner Online
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/hetzner-online-gmbh/jobs
+- name: Scaleway
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/scaleway/jobs
+- name: Packet
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/packet/jobs
+- name: Equinix Metal
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/equinix-metal/jobs
+- name: IBM Cloud
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/ibm/jobs
+- name: Oracle Cloud
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/oracle/jobs
+- name: Google Cloud
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/google-cloud/jobs
+- name: Microsoft Azure
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/microsoft/jobs
+- name: Amazon Web Services
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/amazon-web-services/jobs
+- name: Alibaba Cloud
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/alibaba-cloud/jobs
+- name: Tencent Cloud
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/tencent/jobs
+- name: Baidu
+  sources:
+  - type: linkedin
+    url: https://www.linkedin.com/company/baidu/jobs

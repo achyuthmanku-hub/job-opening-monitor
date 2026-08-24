@@ -177,7 +177,7 @@ def load_settings(config_path: Optional[Path] = None) -> dict:
         filters.get("posted_min_hours"), 0.0, field="posted_min_hours"
     )
     posted_max = _as_non_negative_float(
-        filters.get("posted_max_hours"), 72.0, field="posted_max_hours"
+        filters.get("posted_max_hours"), 48.0, field="posted_max_hours"
     )
     if posted_min > posted_max:
         raise ConfigError(
