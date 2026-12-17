@@ -184,6 +184,19 @@ python scripts/interview_prep.py --job job.txt --print   # plain-text posting al
 
 API (authenticated — profile is personal data): `POST /api/insights/interview-prep` with title/company/description/profile_skills, returning the pack as JSON + markdown with a `prep_recommended` flag at match >= 85. Limitations: template questions keyed to ontology skills (not a real interviewer's list), match score is the deterministic skill-overlap scorer, and LLM mode is untested without a key.
 
+## Market Intelligence (Level 5)
+
+Weekly-style market report computed from a job corpus: skill demand overall and by role, skill trend between the earliest and latest period (percentage points, withheld when a period has < 20 postings), salary medians from range midpoints overall/by role/by location (n always shown), hiring velocity per company/period, remote share, and role-family demand. Deterministic, no API key; skills via the same ontology extraction as Skill Gap Coach.
+
+On the bundled synthetic corpus (120 fictional postings, Oct–Nov 2026, sample salaries on 86): **top skill Python 90.0% (108/120), fastest-rising Airflow and LangGraph +25.0 pp, AI Engineer median $158,946 (n=18), New York, NY median $142,930 (n=8), most postings Sample Bank 27 (22.5%), remote share 26.7%**. These are computed sample numbers demonstrating the method — **not real market statistics**. Full generated report: [docs/market-intelligence-example.md](docs/market-intelligence-example.md).
+
+```bash
+python scripts/market_intelligence.py demo            # sample corpus report
+python scripts/market_intelligence.py --input jobs.json --out report.md --print
+```
+
+API (read-only aggregate over sample data, like demo-status/skill-gap): `GET /api/insights/market-intelligence`, returning the aggregates as JSON + markdown, labelled `sample_data`. Limitations: sample corpus and salary subset; real trends/medians need time-series exports from live scans, and small-n medians are anecdotes (n is always shown).
+
 ## Demo dashboard (no database, no Docker)
 
 ```bash
@@ -250,7 +263,7 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 225 tests
+pytest                                  # 231 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
@@ -336,7 +349,7 @@ job-opening-monitor/
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
 ├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
-├── tests/                  # 225 pytest tests
+├── tests/                  # 231 pytest tests
 ├── alembic/                # database migrations
 ├── evaluation/             # labelled synthetic sample set + sample profile
 ├── docs/                   # demo.svg, evaluation.md, skill-gap-example.md, demo dashboard

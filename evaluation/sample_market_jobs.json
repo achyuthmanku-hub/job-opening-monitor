@@ -1,0 +1,1137 @@
+{
+  "note": "Synthetic sample market corpus for Market Intelligence demo only. Companies, postings and salaries are fictional sample data, not real market statistics.",
+  "jobs": [
+    {
+      "id": "mkt-081",
+      "title": "Senior Data Analyst",
+      "company": "Demo Marketplace",
+      "location": "New York, NY",
+      "posted_date": "2026-11-23",
+      "description": "Senior Data Analyst role at Demo Marketplace. Work with SQL, Python, Snowflake, Tableau, Power BI, data quality, statistics, pandas, dbt, LangGraph. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-002",
+      "title": "Data Analyst",
+      "company": "Example Energy",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-03",
+      "description": "Data Analyst role at Example Energy. Work with SQL, Tableau, Excel, statistics, data quality, pandas, Python, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 111098,
+      "salary_max": 126098
+    },
+    {
+      "id": "mkt-092",
+      "title": "AI Engineer",
+      "company": "Demo Cloud",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-24",
+      "description": "AI Engineer role at Demo Cloud. Work with Python, RAG, LangGraph, LangChain, AWS, embeddings, scikit-learn, Airflow. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-105",
+      "title": "AI Engineer",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-23",
+      "description": "AI Engineer role at Sample Bank. Work with RAG, LangGraph, LangChain, FastAPI, Docker, vector database, scikit-learn, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 152136,
+      "salary_max": 162136
+    },
+    {
+      "id": "mkt-063",
+      "title": "Data Analyst",
+      "company": "Sample Retail",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-16",
+      "description": "Data Analyst role at Sample Retail. Work with Python, Tableau, Excel, statistics, data quality, SQL. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 106632,
+      "salary_max": 116632
+    },
+    {
+      "id": "mkt-072",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-27",
+      "description": "Data Analyst role at Sample Bank. Work with SQL, Python, Tableau, Excel, statistics, data quality. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 75295,
+      "salary_max": 95295
+    },
+    {
+      "id": "mkt-009",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "New York, NY",
+      "posted_date": "2026-10-16",
+      "description": "Data Analyst role at Sample Bank. Work with SQL, Tableau, Excel, statistics, data quality, pandas, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 103571,
+      "salary_max": 118571
+    },
+    {
+      "id": "mkt-007",
+      "title": "Data Analyst",
+      "company": "Example Insurance",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-11",
+      "description": "Data Analyst role at Example Insurance. Work with SQL, Python, Tableau, statistics, data quality, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 92910,
+      "salary_max": 107910
+    },
+    {
+      "id": "mkt-015",
+      "title": "Data Analyst",
+      "company": "Demo Fintech",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-18",
+      "description": "Data Analyst role at Demo Fintech. Work with SQL, Tableau, Excel, statistics, data quality, pandas, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 80303,
+      "salary_max": 95303
+    },
+    {
+      "id": "mkt-044",
+      "title": "AI Engineer",
+      "company": "Sample Bank",
+      "location": "New York, NY",
+      "posted_date": "2026-10-15",
+      "description": "AI Engineer role at Sample Bank. Work with Python, LangChain, FastAPI, Docker, AWS, embeddings, vector database, scikit-learn, RAG. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-097",
+      "title": "AI Engineer",
+      "company": "Example Energy",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-14",
+      "description": "AI Engineer role at Example Energy. Work with RAG, LangGraph, LangChain, FastAPI, embeddings, vector database, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 131281,
+      "salary_max": 151281
+    },
+    {
+      "id": "mkt-067",
+      "title": "Data Analyst",
+      "company": "Demo Cloud",
+      "location": "New York, NY",
+      "posted_date": "2026-11-02",
+      "description": "Data Analyst role at Demo Cloud. Work with SQL, Python, Tableau, Excel, statistics, pandas. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-069",
+      "title": "Data Analyst",
+      "company": "Sample Logistics",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-15",
+      "description": "Data Analyst role at Sample Logistics. Work with Python, Tableau, Excel, statistics, data quality, SQL. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-053",
+      "title": "Data Engineer",
+      "company": "Demo Automation",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-28",
+      "description": "Data Engineer role at Demo Automation. Work with SQL, Spark, Databricks, ETL, dbt, Azure, Python. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-071",
+      "title": "Data Analyst",
+      "company": "Sample Logistics",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-01",
+      "description": "Data Analyst role at Sample Logistics. Work with SQL, Python, Tableau, Excel, statistics, data quality. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 108149,
+      "salary_max": 123149
+    },
+    {
+      "id": "mkt-082",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-10",
+      "description": "Senior Data Analyst role at Sample Bank. Work with SQL, Python, Snowflake, data quality, statistics, dbt, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 125556,
+      "salary_max": 135556
+    },
+    {
+      "id": "mkt-080",
+      "title": "Senior Data Analyst",
+      "company": "Sample Retail",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-03",
+      "description": "Senior Data Analyst role at Sample Retail. Work with SQL, Python, Snowflake, Power BI, data quality, pandas, dbt, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 121573,
+      "salary_max": 141573
+    },
+    {
+      "id": "mkt-022",
+      "title": "Senior Data Analyst",
+      "company": "Sample Retail",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-06",
+      "description": "Senior Data Analyst role at Sample Retail. Work with Snowflake, Tableau, Power BI, pandas, dbt, SQL, Python. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-016",
+      "title": "Data Analyst",
+      "company": "Demo Marketplace",
+      "location": "New York, NY",
+      "posted_date": "2026-10-25",
+      "description": "Data Analyst role at Demo Marketplace. Work with SQL, Python, Tableau, Excel, statistics, pandas, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 97496,
+      "salary_max": 112496
+    },
+    {
+      "id": "mkt-056",
+      "title": "BI Analyst",
+      "company": "Example Insurance",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-13",
+      "description": "BI Analyst role at Example Insurance. Work with Tableau, Excel, data quality, SQL. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 99468,
+      "salary_max": 109468
+    },
+    {
+      "id": "mkt-039",
+      "title": "AI Engineer",
+      "company": "Example Energy",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-10-04",
+      "description": "AI Engineer role at Example Energy. Work with Python, RAG, LangGraph, FastAPI, AWS, embeddings, vector database. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 131946,
+      "salary_max": 141946
+    },
+    {
+      "id": "mkt-027",
+      "title": "Senior Data Analyst",
+      "company": "Demo Cloud",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-23",
+      "description": "Senior Data Analyst role at Demo Cloud. Work with Tableau, Power BI, data quality, pandas, dbt, SQL, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 111546,
+      "salary_max": 126546
+    },
+    {
+      "id": "mkt-051",
+      "title": "Data Engineer",
+      "company": "Sample Retail",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-19",
+      "description": "Data Engineer role at Sample Retail. Work with Python, SQL, PySpark, Databricks, ETL, Airflow, AWS, Azure. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 133700,
+      "salary_max": 143700
+    },
+    {
+      "id": "mkt-109",
+      "title": "Data Engineer",
+      "company": "Sample Retail",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-14",
+      "description": "Data Engineer role at Sample Retail. Work with Python, SQL, Spark, PySpark, ETL, Airflow, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 126203,
+      "salary_max": 146203
+    },
+    {
+      "id": "mkt-103",
+      "title": "AI Engineer",
+      "company": "Demo Cloud",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-03",
+      "description": "AI Engineer role at Demo Cloud. Work with Python, RAG, LangGraph, FastAPI, Docker, AWS, embeddings, vector database, scikit-learn, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 136468,
+      "salary_max": 146468
+    },
+    {
+      "id": "mkt-006",
+      "title": "Data Analyst",
+      "company": "Example Health",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-14",
+      "description": "Data Analyst role at Example Health. Work with Python, Tableau, Excel, statistics, data quality, pandas, SQL. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-120",
+      "title": "BI Analyst",
+      "company": "Sample Bank",
+      "location": "New York, NY",
+      "posted_date": "2026-11-14",
+      "description": "BI Analyst role at Sample Bank. Work with Power BI, Tableau, Excel, SQL. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-019",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-10-06",
+      "description": "Senior Data Analyst role at Sample Bank. Work with Python, Snowflake, Power BI, data quality, statistics, dbt, SQL, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 107270,
+      "salary_max": 117270
+    },
+    {
+      "id": "mkt-059",
+      "title": "BI Analyst",
+      "company": "Example Health",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-20",
+      "description": "BI Analyst role at Example Health. Work with SQL, Power BI, Excel. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-074",
+      "title": "Data Analyst",
+      "company": "Sample Retail",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-06",
+      "description": "Data Analyst role at Sample Retail. Work with SQL, Python, Tableau, Excel, statistics, pandas, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 111589,
+      "salary_max": 121589
+    },
+    {
+      "id": "mkt-020",
+      "title": "Senior Data Analyst",
+      "company": "Example Pharma",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-18",
+      "description": "Senior Data Analyst role at Example Pharma. Work with SQL, Python, Tableau, Power BI, data quality, statistics, pandas, dbt, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 111101,
+      "salary_max": 126101
+    },
+    {
+      "id": "mkt-115",
+      "title": "BI Analyst",
+      "company": "Demo Cloud",
+      "location": "New York, NY",
+      "posted_date": "2026-11-11",
+      "description": "BI Analyst role at Demo Cloud. Work with SQL, Tableau, Excel, data quality, Snowflake, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 91025,
+      "salary_max": 101025
+    },
+    {
+      "id": "mkt-070",
+      "title": "Data Analyst",
+      "company": "Example Insurance",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-23",
+      "description": "Data Analyst role at Example Insurance. Work with SQL, Excel, statistics, data quality, pandas, Python, LangGraph, RAG, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 97226,
+      "salary_max": 112226
+    },
+    {
+      "id": "mkt-060",
+      "title": "BI Analyst",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-08",
+      "description": "BI Analyst role at Sample Bank. Work with Tableau, Excel, data quality, SQL, LangGraph. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-029",
+      "title": "Senior Data Analyst",
+      "company": "Demo Marketplace",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-21",
+      "description": "Senior Data Analyst role at Demo Marketplace. Work with SQL, Python, Snowflake, Tableau, Power BI, data quality, statistics, pandas, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 126190,
+      "salary_max": 141190
+    },
+    {
+      "id": "mkt-108",
+      "title": "Data Engineer",
+      "company": "Sample Retail",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-11-21",
+      "description": "Data Engineer role at Sample Retail. Work with SQL, Spark, Databricks, Snowflake, dbt, AWS, Azure, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 135131,
+      "salary_max": 155131
+    },
+    {
+      "id": "mkt-013",
+      "title": "Data Analyst",
+      "company": "Sample Telecom",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-08",
+      "description": "Data Analyst role at Sample Telecom. Work with SQL, Python, Excel, statistics, pandas. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-094",
+      "title": "AI Engineer",
+      "company": "Demo Marketplace",
+      "location": "New York, NY",
+      "posted_date": "2026-11-03",
+      "description": "AI Engineer role at Demo Marketplace. Work with Python, RAG, LangGraph, LangChain, Docker, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 161319,
+      "salary_max": 176319
+    },
+    {
+      "id": "mkt-078",
+      "title": "Senior Data Analyst",
+      "company": "Example Insurance",
+      "location": "New York, NY",
+      "posted_date": "2026-11-10",
+      "description": "Senior Data Analyst role at Example Insurance. Work with SQL, Python, data quality, statistics, pandas, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 146698,
+      "salary_max": 161698
+    },
+    {
+      "id": "mkt-076",
+      "title": "Data Analyst",
+      "company": "Demo Cloud",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-26",
+      "description": "Data Analyst role at Demo Cloud. Work with SQL, Python, Excel, statistics, data quality, pandas, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 82733,
+      "salary_max": 92733
+    },
+    {
+      "id": "mkt-073",
+      "title": "Data Analyst",
+      "company": "Demo Automation",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-08",
+      "description": "Data Analyst role at Demo Automation. Work with Python, Tableau, statistics, pandas, SQL, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 90408,
+      "salary_max": 110408
+    },
+    {
+      "id": "mkt-099",
+      "title": "AI Engineer",
+      "company": "Sample Retail",
+      "location": "New York, NY",
+      "posted_date": "2026-11-22",
+      "description": "AI Engineer role at Sample Retail. Work with RAG, LangGraph, LangChain, AWS, vector database, scikit-learn, Python, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 162562,
+      "salary_max": 182562
+    },
+    {
+      "id": "mkt-012",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-18",
+      "description": "Data Analyst role at Sample Bank. Work with Tableau, data quality, pandas, SQL, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 102001,
+      "salary_max": 117001
+    },
+    {
+      "id": "mkt-085",
+      "title": "Senior Data Analyst",
+      "company": "Example Health",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-22",
+      "description": "Senior Data Analyst role at Example Health. Work with Python, Snowflake, Tableau, Power BI, data quality, statistics, SQL, LangGraph. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-033",
+      "title": "Senior Data Analyst",
+      "company": "Example Pharma",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-20",
+      "description": "Senior Data Analyst role at Example Pharma. Work with Python, Snowflake, Power BI, data quality, pandas, dbt, SQL, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 125981,
+      "salary_max": 135981
+    },
+    {
+      "id": "mkt-065",
+      "title": "Data Analyst",
+      "company": "Demo Cloud",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-11-17",
+      "description": "Data Analyst role at Demo Cloud. Work with SQL, Python, Excel, data quality, pandas, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 102284,
+      "salary_max": 112284
+    },
+    {
+      "id": "mkt-117",
+      "title": "BI Analyst",
+      "company": "Sample Bank",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-12",
+      "description": "BI Analyst role at Sample Bank. Work with SQL, Tableau, Excel, Snowflake. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-050",
+      "title": "Data Engineer",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-26",
+      "description": "Data Engineer role at Sample Bank. Work with Python, SQL, Spark, Databricks, Snowflake, ETL, Airflow, AWS, Azure. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-024",
+      "title": "Senior Data Analyst",
+      "company": "Demo Cloud",
+      "location": "New York, NY",
+      "posted_date": "2026-10-18",
+      "description": "Senior Data Analyst role at Demo Cloud. Work with SQL, Snowflake, Tableau, Power BI, data quality, statistics, pandas, Python, RAG, Airflow, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 121662,
+      "salary_max": 141662
+    },
+    {
+      "id": "mkt-045",
+      "title": "Data Engineer",
+      "company": "Sample Telecom",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-16",
+      "description": "Data Engineer role at Sample Telecom. Work with Spark, PySpark, Snowflake, ETL, AWS, SQL, Python, Airflow, Excel. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-089",
+      "title": "Senior Data Analyst",
+      "company": "Example Health",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-03",
+      "description": "Senior Data Analyst role at Example Health. Work with SQL, Snowflake, Power BI, statistics, pandas, dbt, Python. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-079",
+      "title": "Senior Data Analyst",
+      "company": "Example Health",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-10",
+      "description": "Senior Data Analyst role at Example Health. Work with Python, Snowflake, Tableau, Power BI, data quality, statistics, pandas, SQL, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 120884,
+      "salary_max": 135884
+    },
+    {
+      "id": "mkt-037",
+      "title": "AI Engineer",
+      "company": "Demo Cloud",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-10-12",
+      "description": "AI Engineer role at Demo Cloud. Work with Python, RAG, LangGraph, FastAPI, Docker, vector database, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 122738,
+      "salary_max": 137738
+    },
+    {
+      "id": "mkt-106",
+      "title": "Data Engineer",
+      "company": "Example Insurance",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-14",
+      "description": "Data Engineer role at Example Insurance. Work with Spark, PySpark, Databricks, Snowflake, ETL, Airflow, dbt, Azure, SQL, Python, RAG, Excel. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-011",
+      "title": "Data Analyst",
+      "company": "Sample Retail",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-16",
+      "description": "Data Analyst role at Sample Retail. Work with SQL, Python, Tableau, Excel, statistics, pandas, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 92437,
+      "salary_max": 102437
+    },
+    {
+      "id": "mkt-104",
+      "title": "AI Engineer",
+      "company": "Sample Logistics",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-28",
+      "description": "AI Engineer role at Sample Logistics. Work with Python, RAG, LangGraph, LangChain, FastAPI, Docker, AWS, vector database. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 142564,
+      "salary_max": 162564
+    },
+    {
+      "id": "mkt-043",
+      "title": "AI Engineer",
+      "company": "Sample Bank",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-22",
+      "description": "AI Engineer role at Sample Bank. Work with Python, RAG, LangGraph, LangChain, Docker, AWS, vector database, scikit-learn. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-102",
+      "title": "AI Engineer",
+      "company": "Sample Retail",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-08",
+      "description": "AI Engineer role at Sample Retail. Work with LangGraph, LangChain, FastAPI, Docker, AWS, vector database, scikit-learn, Python, Airflow. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-047",
+      "title": "Data Engineer",
+      "company": "Demo Fintech",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-10",
+      "description": "Data Engineer role at Demo Fintech. Work with Python, SQL, PySpark, ETL, AWS, Azure. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 135550,
+      "salary_max": 150550
+    },
+    {
+      "id": "mkt-055",
+      "title": "BI Analyst",
+      "company": "Sample Bank",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-23",
+      "description": "BI Analyst role at Sample Bank. Work with Power BI, Tableau, Excel, data quality, Snowflake, SQL, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 71521,
+      "salary_max": 91521
+    },
+    {
+      "id": "mkt-035",
+      "title": "AI Engineer",
+      "company": "Demo Fintech",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-10-17",
+      "description": "AI Engineer role at Demo Fintech. Work with Python, RAG, FastAPI, Docker, AWS, embeddings, vector database, scikit-learn. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 139824,
+      "salary_max": 149824
+    },
+    {
+      "id": "mkt-014",
+      "title": "Data Analyst",
+      "company": "Example Insurance",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-03",
+      "description": "Data Analyst role at Example Insurance. Work with SQL, Python, Excel. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-101",
+      "title": "AI Engineer",
+      "company": "Example Health",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-10",
+      "description": "AI Engineer role at Example Health. Work with Python, LangGraph, FastAPI, Docker, embeddings, scikit-learn, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 134524,
+      "salary_max": 149524
+    },
+    {
+      "id": "mkt-066",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-06",
+      "description": "Data Analyst role at Sample Bank. Work with SQL, Python, Tableau, Excel, statistics, data quality, pandas. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-118",
+      "title": "BI Analyst",
+      "company": "Sample Bank",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-05",
+      "description": "BI Analyst role at Sample Bank. Work with SQL, Tableau, Excel, data quality, Snowflake, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 81332,
+      "salary_max": 101332
+    },
+    {
+      "id": "mkt-062",
+      "title": "Data Analyst",
+      "company": "Demo Fintech",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-13",
+      "description": "Data Analyst role at Demo Fintech. Work with Python, Tableau, Excel, statistics, data quality, pandas, SQL, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 98919,
+      "salary_max": 108919
+    },
+    {
+      "id": "mkt-061",
+      "title": "Data Analyst",
+      "company": "Demo Automation",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-27",
+      "description": "Data Analyst role at Demo Automation. Work with SQL, Python, Excel, statistics, pandas, Airflow. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-119",
+      "title": "BI Analyst",
+      "company": "Example Health",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-02",
+      "description": "BI Analyst role at Example Health. Work with SQL, Power BI, Tableau, Excel, data quality, Snowflake, LangGraph, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 101233,
+      "salary_max": 111233
+    },
+    {
+      "id": "mkt-005",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-04",
+      "description": "Data Analyst role at Sample Bank. Work with SQL, Python, Tableau, Excel, statistics, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 95122,
+      "salary_max": 110122
+    },
+    {
+      "id": "mkt-111",
+      "title": "Data Engineer",
+      "company": "Example Insurance",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-24",
+      "description": "Data Engineer role at Example Insurance. Work with Python, SQL, Spark, PySpark, Databricks, ETL, Airflow, dbt, AWS, Azure, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 135829,
+      "salary_max": 145829
+    },
+    {
+      "id": "mkt-058",
+      "title": "BI Analyst",
+      "company": "Demo Cloud",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-10",
+      "description": "BI Analyst role at Demo Cloud. Work with SQL, Tableau, data quality, Snowflake. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 94361,
+      "salary_max": 109361
+    },
+    {
+      "id": "mkt-087",
+      "title": "Senior Data Analyst",
+      "company": "Example Pharma",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-24",
+      "description": "Senior Data Analyst role at Example Pharma. Work with Python, Snowflake, Tableau, Power BI, data quality, dbt, SQL, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 138152,
+      "salary_max": 148152
+    },
+    {
+      "id": "mkt-075",
+      "title": "Data Analyst",
+      "company": "Sample Logistics",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-20",
+      "description": "Data Analyst role at Sample Logistics. Work with SQL, Python, Tableau, LangGraph, dbt, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 103072,
+      "salary_max": 123072
+    },
+    {
+      "id": "mkt-008",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-27",
+      "description": "Data Analyst role at Sample Bank. Work with SQL, Python, Tableau, Excel, statistics, data quality, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 76697,
+      "salary_max": 96697
+    },
+    {
+      "id": "mkt-042",
+      "title": "AI Engineer",
+      "company": "Example Energy",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-25",
+      "description": "AI Engineer role at Example Energy. Work with Python, RAG, LangChain, FastAPI, Docker, embeddings, vector database, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 170234,
+      "salary_max": 185234
+    },
+    {
+      "id": "mkt-032",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-22",
+      "description": "Senior Data Analyst role at Sample Bank. Work with SQL, Python, Snowflake, Tableau, Power BI, statistics, pandas, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 126222,
+      "salary_max": 136222
+    },
+    {
+      "id": "mkt-113",
+      "title": "Data Engineer",
+      "company": "Demo Marketplace",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-23",
+      "description": "Data Engineer role at Demo Marketplace. Work with Python, SQL, Databricks, Snowflake, ETL, Airflow, Azure, RAG, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 114021,
+      "salary_max": 129021
+    },
+    {
+      "id": "mkt-023",
+      "title": "Senior Data Analyst",
+      "company": "Demo Cloud",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-21",
+      "description": "Senior Data Analyst role at Demo Cloud. Work with SQL, Snowflake, data quality, statistics, pandas, dbt, Python, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 101080,
+      "salary_max": 121080
+    },
+    {
+      "id": "mkt-064",
+      "title": "Data Analyst",
+      "company": "Example Energy",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-12",
+      "description": "Data Analyst role at Example Energy. Work with SQL, Python, Excel, statistics, data quality, LangGraph, Airflow. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-091",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-15",
+      "description": "Senior Data Analyst role at Sample Bank. Work with SQL, Python, Snowflake, Tableau, Power BI, statistics, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 116889,
+      "salary_max": 136889
+    },
+    {
+      "id": "mkt-088",
+      "title": "Senior Data Analyst",
+      "company": "Demo Fintech",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-11-26",
+      "description": "Senior Data Analyst role at Demo Fintech. Work with SQL, Python, data quality, statistics, pandas, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 103604,
+      "salary_max": 123604
+    },
+    {
+      "id": "mkt-112",
+      "title": "Data Engineer",
+      "company": "Demo Marketplace",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-05",
+      "description": "Data Engineer role at Demo Marketplace. Work with Spark, ETL, Airflow, dbt, AWS, Azure, SQL, Python, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 144180,
+      "salary_max": 164180
+    },
+    {
+      "id": "mkt-034",
+      "title": "Senior Data Analyst",
+      "company": "Demo Fintech",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-26",
+      "description": "Senior Data Analyst role at Demo Fintech. Work with SQL, Tableau, Power BI, data quality, statistics, pandas, dbt, Python, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 116983,
+      "salary_max": 131983
+    },
+    {
+      "id": "mkt-096",
+      "title": "AI Engineer",
+      "company": "Demo Fintech",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-14",
+      "description": "AI Engineer role at Demo Fintech. Work with LangGraph, AWS, vector database, scikit-learn, Python, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 149936,
+      "salary_max": 159936
+    },
+    {
+      "id": "mkt-095",
+      "title": "AI Engineer",
+      "company": "Sample Bank",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-02",
+      "description": "AI Engineer role at Sample Bank. Work with Python, RAG, LangGraph, FastAPI, Docker, AWS, embeddings, vector database, scikit-learn, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 159121,
+      "salary_max": 174121
+    },
+    {
+      "id": "mkt-026",
+      "title": "Senior Data Analyst",
+      "company": "Example Insurance",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-03",
+      "description": "Senior Data Analyst role at Example Insurance. Work with SQL, Snowflake, data quality, statistics, pandas, dbt, Python, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 122347,
+      "salary_max": 142347
+    },
+    {
+      "id": "mkt-057",
+      "title": "BI Analyst",
+      "company": "Demo Cloud",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-23",
+      "description": "BI Analyst role at Demo Cloud. Work with SQL, Power BI, Tableau, Excel, data quality, Snowflake. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 94552,
+      "salary_max": 109552
+    },
+    {
+      "id": "mkt-038",
+      "title": "AI Engineer",
+      "company": "Demo Fintech",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-22",
+      "description": "AI Engineer role at Demo Fintech. Work with Python, RAG, LangChain, AWS, embeddings, vector database, scikit-learn, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 169709,
+      "salary_max": 189709
+    },
+    {
+      "id": "mkt-049",
+      "title": "Data Engineer",
+      "company": "Demo Fintech",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-10-07",
+      "description": "Data Engineer role at Demo Fintech. Work with Python, SQL, Spark, PySpark, Databricks, ETL, Airflow, dbt, AWS. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 111542,
+      "salary_max": 126542
+    },
+    {
+      "id": "mkt-040",
+      "title": "AI Engineer",
+      "company": "Example Health",
+      "location": "New York, NY",
+      "posted_date": "2026-10-13",
+      "description": "AI Engineer role at Example Health. Work with Python, RAG, LangGraph, LangChain, embeddings, vector database, scikit-learn, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 177109,
+      "salary_max": 192109
+    },
+    {
+      "id": "mkt-116",
+      "title": "BI Analyst",
+      "company": "Example Pharma",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-06",
+      "description": "BI Analyst role at Example Pharma. Work with SQL, Power BI, Tableau, Excel, Snowflake, LangGraph, dbt, Airflow. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-083",
+      "title": "Senior Data Analyst",
+      "company": "Example Insurance",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-11-27",
+      "description": "Senior Data Analyst role at Example Insurance. Work with SQL, Python, Snowflake, data quality, statistics, pandas, dbt, LangGraph, RAG, Excel. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-114",
+      "title": "Data Engineer",
+      "company": "Example Pharma",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-18",
+      "description": "Data Engineer role at Example Pharma. Work with SQL, PySpark, Snowflake, ETL, dbt, AWS, Azure, Python, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 154253,
+      "salary_max": 164253
+    },
+    {
+      "id": "mkt-048",
+      "title": "Data Engineer",
+      "company": "Example Insurance",
+      "location": "Chicago, IL",
+      "posted_date": "2026-10-25",
+      "description": "Data Engineer role at Example Insurance. Work with Python, SQL, Spark, PySpark, ETL, dbt, AWS. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 144566,
+      "salary_max": 164566
+    },
+    {
+      "id": "mkt-031",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-23",
+      "description": "Senior Data Analyst role at Sample Bank. Work with SQL, Python, Snowflake, data quality, statistics, pandas, dbt, LangGraph, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 132861,
+      "salary_max": 142861
+    },
+    {
+      "id": "mkt-107",
+      "title": "Data Engineer",
+      "company": "Sample Bank",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-27",
+      "description": "Data Engineer role at Sample Bank. Work with Python, SQL, PySpark, Databricks, Snowflake, ETL, Airflow, Azure, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 135892,
+      "salary_max": 150892
+    },
+    {
+      "id": "mkt-030",
+      "title": "Senior Data Analyst",
+      "company": "Sample Telecom",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-19",
+      "description": "Senior Data Analyst role at Sample Telecom. Work with SQL, Python, Snowflake, Tableau, pandas, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 125675,
+      "salary_max": 145675
+    },
+    {
+      "id": "mkt-021",
+      "title": "Senior Data Analyst",
+      "company": "Example Health",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-08",
+      "description": "Senior Data Analyst role at Example Health. Work with Python, Snowflake, data quality, statistics, dbt, SQL, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 133933,
+      "salary_max": 143933
+    },
+    {
+      "id": "mkt-010",
+      "title": "Data Analyst",
+      "company": "Example Pharma",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-27",
+      "description": "Data Analyst role at Example Pharma. Work with SQL, Python, Tableau, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 105271,
+      "salary_max": 120271
+    },
+    {
+      "id": "mkt-068",
+      "title": "Data Analyst",
+      "company": "Demo Cloud",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-28",
+      "description": "Data Analyst role at Demo Cloud. Work with SQL, Python, data quality, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 89775,
+      "salary_max": 104775
+    },
+    {
+      "id": "mkt-090",
+      "title": "Senior Data Analyst",
+      "company": "Demo Marketplace",
+      "location": "Chicago, IL",
+      "posted_date": "2026-11-21",
+      "description": "Senior Data Analyst role at Demo Marketplace. Work with Python, Snowflake, Power BI, data quality, statistics, pandas, SQL, RAG, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 125308,
+      "salary_max": 140308
+    },
+    {
+      "id": "mkt-054",
+      "title": "Data Engineer",
+      "company": "Demo Fintech",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-05",
+      "description": "Data Engineer role at Demo Fintech. Work with Python, Spark, PySpark, ETL, Airflow, Azure, SQL. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-017",
+      "title": "Data Analyst",
+      "company": "Demo Marketplace",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-17",
+      "description": "Data Analyst role at Demo Marketplace. Work with Python, Tableau, statistics, data quality, SQL. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-052",
+      "title": "Data Engineer",
+      "company": "Sample Bank",
+      "location": "New York, NY",
+      "posted_date": "2026-10-16",
+      "description": "Data Engineer role at Sample Bank. Work with SQL, Spark, Databricks, Airflow, dbt, Azure, Python. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-028",
+      "title": "Senior Data Analyst",
+      "company": "Demo Cloud",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-17",
+      "description": "Senior Data Analyst role at Demo Cloud. Work with SQL, Python, Snowflake, Tableau, Power BI, data quality, pandas, LangGraph. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 112948,
+      "salary_max": 127948
+    },
+    {
+      "id": "mkt-036",
+      "title": "AI Engineer",
+      "company": "Demo Marketplace",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-05",
+      "description": "AI Engineer role at Demo Marketplace. Work with Python, RAG, LangGraph, LangChain, AWS, dbt, Excel. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-003",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-10-20",
+      "description": "Data Analyst role at Sample Bank. Work with SQL, Tableau, statistics, data quality, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 103381,
+      "salary_max": 113381
+    },
+    {
+      "id": "mkt-041",
+      "title": "AI Engineer",
+      "company": "Example Health",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-14",
+      "description": "AI Engineer role at Example Health. Work with Python, RAG, LangGraph, LangChain, FastAPI, Docker, AWS, embeddings, vector database, dbt, Excel. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 160823,
+      "salary_max": 170823
+    },
+    {
+      "id": "mkt-004",
+      "title": "Data Analyst",
+      "company": "Demo Cloud",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-25",
+      "description": "Data Analyst role at Demo Cloud. Work with SQL, Python, Tableau, Excel, statistics, data quality, pandas. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 81116,
+      "salary_max": 101116
+    },
+    {
+      "id": "mkt-018",
+      "title": "Data Analyst",
+      "company": "Example Health",
+      "location": "Richmond, VA",
+      "posted_date": "2026-10-24",
+      "description": "Data Analyst role at Example Health. Work with SQL, Python, Tableau, Excel, statistics, pandas, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 108919,
+      "salary_max": 118919
+    },
+    {
+      "id": "mkt-046",
+      "title": "Data Engineer",
+      "company": "Sample Logistics",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-26",
+      "description": "Data Engineer role at Sample Logistics. Work with SQL, PySpark, Snowflake, ETL, Airflow, dbt, Azure, Python. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 145168,
+      "salary_max": 155168
+    },
+    {
+      "id": "mkt-086",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-12",
+      "description": "Senior Data Analyst role at Sample Bank. Work with SQL, Python, Snowflake, Tableau, Power BI, statistics, dbt, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 136832,
+      "salary_max": 146832
+    },
+    {
+      "id": "mkt-084",
+      "title": "Senior Data Analyst",
+      "company": "Demo Cloud",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-11-16",
+      "description": "Senior Data Analyst role at Demo Cloud. Work with SQL, Python, Snowflake, Tableau, Power BI, data quality, statistics, pandas, dbt, RAG, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 116944,
+      "salary_max": 136944
+    },
+    {
+      "id": "mkt-110",
+      "title": "Data Engineer",
+      "company": "Example Insurance",
+      "location": "Bentonville, AR",
+      "posted_date": "2026-11-17",
+      "description": "Data Engineer role at Example Insurance. Work with SQL, Spark, PySpark, ETL, Airflow, dbt, AWS, Azure, Python, RAG. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-098",
+      "title": "AI Engineer",
+      "company": "Example Health",
+      "location": "McLean, VA",
+      "posted_date": "2026-11-14",
+      "description": "AI Engineer role at Example Health. Work with RAG, LangGraph, FastAPI, Docker, AWS, Python, dbt. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 155757,
+      "salary_max": 165757
+    },
+    {
+      "id": "mkt-093",
+      "title": "AI Engineer",
+      "company": "Sample Bank",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-21",
+      "description": "AI Engineer role at Sample Bank. Work with Python, RAG, LangGraph, LangChain, FastAPI, Docker, AWS, embeddings, vector database, dbt, Airflow. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 154100,
+      "salary_max": 174100
+    },
+    {
+      "id": "mkt-100",
+      "title": "AI Engineer",
+      "company": "Sample Retail",
+      "location": "Richmond, VA",
+      "posted_date": "2026-11-21",
+      "description": "AI Engineer role at Sample Retail. Work with Python, RAG, LangGraph, LangChain, FastAPI, AWS, vector database. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-001",
+      "title": "Data Analyst",
+      "company": "Sample Bank",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-23",
+      "description": "Data Analyst role at Sample Bank. Work with Python, Tableau, Excel, statistics, SQL. Stakeholder reporting, analysis and delivery."
+    },
+    {
+      "id": "mkt-025",
+      "title": "Senior Data Analyst",
+      "company": "Example Health",
+      "location": "Remote (US)",
+      "posted_date": "2026-10-21",
+      "description": "Senior Data Analyst role at Example Health. Work with Snowflake, Tableau, Power BI, data quality, pandas, SQL, Python, RAG. Stakeholder reporting, analysis and delivery.",
+      "salary_min": 109845,
+      "salary_max": 129845
+    },
+    {
+      "id": "mkt-077",
+      "title": "Senior Data Analyst",
+      "company": "Example Pharma",
+      "location": "Remote (US)",
+      "posted_date": "2026-11-12",
+      "description": "Senior Data Analyst role at Example Pharma. Work with SQL, Snowflake, statistics, pandas, dbt, Python. Stakeholder reporting, analysis and delivery."
+    }
+  ]
+}

@@ -57,6 +57,15 @@ a{color:#0969da}.note{color:#57606a;font-size:.92rem;line-height:1.5}
 <div class="card"><b>2-day</b>revision plan</div>
 </div>
 <p class="note">Fictional sample posting (Senior Data Analyst, Commercial Banking at Sample Bank) vs the sample profile — see <a href="interview-prep-example.md">full sample prep pack</a>. Story prompts are prompts only; no achievements are invented.</p></section>
+<section><h2>Market Intelligence (Level 5, sample data)</h2>
+<p>Weekly-style market report computed from a 120-posting synthetic corpus (Oct–Nov 2026): skill demand and trends, salary medians with n, hiring velocity, remote share. Every number is computed from the sample corpus — fictional postings/salaries, not real market statistics.</p>
+<div class="cards">
+<div class="card"><b>90.0%</b>top skill: Python (108/120)</div>
+<div class="card"><b>+25.0 pp</b>fastest-rising: Airflow &amp; LangGraph</div>
+<div class="card"><b>$158,946</b>AI Engineer median salary (n=18, sample)</div>
+<div class="card"><b>26.7%</b>remote share</div>
+</div>
+<p class="note">Most postings: Sample Bank (27, 22.5%). Highest location median: New York, NY $142,930 (n=8, sample). See <a href="market-intelligence-example.md">full sample report</a> for method, tables, and limitations. Real signals need time-series exports from live scans.</p></section>
 <section><h2>How it works</h2>
 <p>Python ingestion pipeline scrapes Greenhouse, Workday, Ashby, Lever and more; filters by role, location, age and experience; NLP extracts skills and seniority; RAG ranks against a resume. A Java/Spring Boot service owns deduplicated email delivery — the same job is never emailed twice.</p>
 <p class="note">Run the full system locally with <code>docker compose up</code>. This page is a free static demo with sample data, no database or API keys.</p></section>

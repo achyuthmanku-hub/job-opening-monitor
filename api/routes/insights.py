@@ -18,6 +18,8 @@ from src.db.models import User
 from src.demo_dashboard import build_demo_data
 from src.feedback import FeedbackEntry, FeedbackStore
 from src.interview_prep import build_prep_pack, render_markdown
+from src.market_intelligence import analyze_market
+from src.market_intelligence import render_markdown as render_market_markdown
 from src.skill_gap import analyze_skill_gap, load_jobs, load_profile
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
@@ -44,6 +46,19 @@ def skill_gap(title_contains: Optional[str] = None) -> dict:
     profile = load_profile(ROOT / "evaluation" / "sample_profile.json")
     report = analyze_skill_gap(jobs, profile.get("skills", []), title_contains=title_contains)
     return {"sample_data": True, **report.to_dict()}
+
+
+@router.get("/market-intelligence")
+def market_intelligence() -> dict:
+    """Market Intelligence (Level 5) over the synthetic sample corpus.
+
+    Read-only aggregate over sample data, like demo-status/skill-gap —
+    no personal data, so no auth. Every number is computed from the
+    sample corpus and labelled sample; not real market statistics.
+    """
+    jobs = load_jobs(ROOT / "evaluation" / "sample_market_jobs.json")
+    report = analyze_market(jobs)
+    return {"sample_data": True, **report.to_dict(), "markdown": render_market_markdown(report)}
 
 
 @router.post("/feedback")
