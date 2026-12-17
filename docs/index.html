@@ -39,6 +39,15 @@ a{color:#0969da}.note{color:#57606a;font-size:.92rem;line-height:1.5}
 <section><h2>Skill Gap Coach (sample)</h2>
 <p><b>Top gaps:</b> Airflow, dbt, LangChain. <b>Top strengths:</b> SQL, Python, data quality, Snowflake.</p>
 <p class="note">See <a href="skill-gap-example.md">skill gap example</a>.</p></section>
+<section><h2>Application Tracker (Level 3, sample data)</h2>
+<p>Saved → Applied → Interview → Offer / Rejected, with 7-day follow-up reminders and template follow-up drafts.</p>
+<div class="cards">
+<div class="card"><b>12</b>sample applications</div>
+<div class="card"><b>50%</b>response / interview rate</div>
+<div class="card"><b>10%</b>offer rate</div>
+<div class="card"><b>3</b>follow-ups due (avg 11.7 days waiting)</div>
+</div>
+<p class="note">Fictional sample set with a fixed sample date — see <a href="application-tracker-example.md">tracker example</a> for definitions and a sample follow-up draft. Real tracker data stays local in <code>data/applications.json</code>.</p></section>
 <section><h2>How it works</h2>
 <p>Python ingestion pipeline scrapes Greenhouse, Workday, Ashby, Lever and more; filters by role, location, age and experience; NLP extracts skills and seniority; RAG ranks against a resume. A Java/Spring Boot service owns deduplicated email delivery — the same job is never emailed twice.</p>
 <p class="note">Run the full system locally with <code>docker compose up</code>. This page is a free static demo with sample data, no database or API keys.</p></section>

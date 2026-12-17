@@ -152,6 +152,24 @@ python scripts/feedback.py list
 
 The API exposes the same pieces: `GET /api/insights/demo-status`, `GET /api/insights/skill-gap`, and authenticated `POST /api/insights/feedback`.
 
+## Application Tracker (Level 3)
+
+Track each application **saved → applied → interview → offer / rejected** (rejected allowed from any stage, transitions validated), stored locally in `data/applications.json` (gitignored). Applications sitting in `applied` for 7+ days are flagged follow-up due, with a polite template follow-up email draft — deterministic, no API key, nothing sent automatically.
+
+On the fictional sample set (12 applications, fixed sample date): **50% response/interview rate, 10% offer rate, 3 follow-ups due averaging 11.7 days waiting**. Definitions and full sample output: [docs/application-tracker-example.md](docs/application-tracker-example.md).
+
+```bash
+python scripts/application_tracker.py demo     # sample stats + follow-ups + draft
+python scripts/application_tracker.py add --company "<company>" --title "<title>" --stage applied --match-score 87
+python scripts/application_tracker.py list
+python scripts/application_tracker.py update <id> --stage interview
+python scripts/application_tracker.py stats
+python scripts/application_tracker.py follow-ups
+python scripts/application_tracker.py draft <id>
+```
+
+API (authenticated — applications are personal data): `GET/POST /api/tracker/applications`, `PATCH /api/tracker/applications/{id}`, `GET /api/tracker/stats`, `GET /api/tracker/follow-ups`, `GET /api/tracker/applications/{id}/draft`. Limitation: single-user local JSON store, not yet the Postgres multi-user path.
+
 ## Demo dashboard (no database, no Docker)
 
 ```bash
@@ -218,7 +236,7 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 215 tests
+pytest                                  # 220 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
@@ -304,7 +322,7 @@ job-opening-monitor/
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
 ├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
-├── tests/                  # 215 pytest tests
+├── tests/                  # 220 pytest tests
 ├── alembic/                # database migrations
 ├── evaluation/             # labelled synthetic sample set + sample profile
 ├── docs/                   # demo.svg, evaluation.md, skill-gap-example.md, demo dashboard
