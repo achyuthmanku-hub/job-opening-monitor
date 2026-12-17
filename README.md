@@ -263,7 +263,7 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 231 tests
+pytest                                  # 234 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
@@ -349,7 +349,7 @@ job-opening-monitor/
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
 ├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
-├── tests/                  # 231 pytest tests
+├── tests/                  # 234 pytest tests
 ├── alembic/                # database migrations
 ├── evaluation/             # labelled synthetic sample set + sample profile
 ├── docs/                   # demo.svg, evaluation.md, skill-gap-example.md, demo dashboard
