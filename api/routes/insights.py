@@ -17,6 +17,7 @@ from src.config import ROOT
 from src.db.models import User
 from src.demo_dashboard import build_demo_data
 from src.feedback import FeedbackEntry, FeedbackStore
+from src.interview_prep import build_prep_pack, render_markdown
 from src.skill_gap import analyze_skill_gap, load_jobs, load_profile
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
@@ -63,3 +64,32 @@ def record_feedback(
         )
     )
     return {"ok": True, "entry": entry.to_dict()}
+
+
+class InterviewPrepRequest(BaseModel):
+    title: str
+    company: str = ""
+    description: str = ""
+    profile_skills: list[str] = Field(default_factory=list)
+    match_score: Optional[float] = None
+
+
+@router.post("/interview-prep")
+def interview_prep(
+    payload: InterviewPrepRequest,
+    user: User = Depends(require_user),
+) -> dict:
+    """Interview Prep Agent (Level 4): prep pack for a posting + profile.
+
+    Authenticated because the profile is personal data, like feedback
+    writes and the tracker. Deterministic, no API key required.
+    ``prep_recommended`` is true when the match score is >= 85.
+    """
+    job = {
+        "title": payload.title,
+        "company": payload.company,
+        "description": payload.description,
+    }
+    profile = {"skills": payload.profile_skills}
+    pack = build_prep_pack(job, profile, match_score=payload.match_score)
+    return {**pack.to_dict(), "markdown": render_markdown(pack)}

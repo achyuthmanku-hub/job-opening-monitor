@@ -48,6 +48,15 @@ a{color:#0969da}.note{color:#57606a;font-size:.92rem;line-height:1.5}
 <div class="card"><b>3</b>follow-ups due (avg 11.7 days waiting)</div>
 </div>
 <p class="note">Fictional sample set with a fixed sample date — see <a href="application-tracker-example.md">tracker example</a> for definitions and a sample follow-up draft. Real tracker data stays local in <code>data/applications.json</code>.</p></section>
+<section><h2>Interview Prep Agent (Level 4, sample data)</h2>
+<p>When a match scores 85+, generate a prep pack: likely questions per skill, STAR story prompts, a 2-day revision plan for gap skills, questions to ask, and a checklist. Deterministic, no API key.</p>
+<div class="cards">
+<div class="card"><b>91.2</b>sample match score (prep recommended)</div>
+<div class="card"><b>14</b>likely questions generated</div>
+<div class="card"><b>2</b>gap skills: Airflow, dbt</div>
+<div class="card"><b>2-day</b>revision plan</div>
+</div>
+<p class="note">Fictional sample posting (Senior Data Analyst, Commercial Banking at Sample Bank) vs the sample profile — see <a href="interview-prep-example.md">full sample prep pack</a>. Story prompts are prompts only; no achievements are invented.</p></section>
 <section><h2>How it works</h2>
 <p>Python ingestion pipeline scrapes Greenhouse, Workday, Ashby, Lever and more; filters by role, location, age and experience; NLP extracts skills and seniority; RAG ranks against a resume. A Java/Spring Boot service owns deduplicated email delivery — the same job is never emailed twice.</p>
 <p class="note">Run the full system locally with <code>docker compose up</code>. This page is a free static demo with sample data, no database or API keys.</p></section>

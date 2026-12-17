@@ -1,0 +1,7 @@
+{
+  "id": "sample-interview-1",
+  "title": "Senior Data Analyst, Commercial Banking",
+  "company": "Sample Bank",
+  "location": "McLean, VA (sample)",
+  "description": "Senior Data Analyst for Commercial Banking. Build SQL and Python (pandas) analysis on Snowflake, with Databricks and PySpark ETL data pipelines from multiple source systems. Own data quality monitoring, metadata, lineage and data governance. Build Tableau and Power BI dashboards and Excel reporting for business stakeholders. Statistical modeling and hypothesis testing for portfolio and risk analytics. Experience with dbt and Airflow for transformation and orchestration is preferred. AWS or Azure cloud data platform experience."
+}

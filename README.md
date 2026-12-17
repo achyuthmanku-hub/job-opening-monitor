@@ -170,6 +170,20 @@ python scripts/application_tracker.py draft <id>
 
 API (authenticated — applications are personal data): `GET/POST /api/tracker/applications`, `PATCH /api/tracker/applications/{id}`, `GET /api/tracker/stats`, `GET /api/tracker/follow-ups`, `GET /api/tracker/applications/{id}/draft`. Limitation: single-user local JSON store, not yet the Postgres multi-user path.
 
+## Interview Prep Agent (Level 4)
+
+When a match scores **85+**, generate a structured interview prep pack from the posting + your profile skills: role summary with matched/missing skills (existing ontology extraction), 10+ likely questions (technical per top skill, role-specific, banking/analyst case, behavioural — each with why it's likely and what a good answer covers), STAR story prompts mapped to matched skills, a 2-day revision plan focused on gap skills, 5 questions to ask the interviewer, and an interview-day checklist. Deterministic and template-based — no API key required; story prompts are prompts only, never invented achievements. Optional `--llm` enhancement only runs with `OPENAI_API_KEY` set, is labelled, and falls back silently.
+
+On the fictional sample posting (Senior Data Analyst, Commercial Banking at Sample Bank vs the sample profile): **match 91.2/100, prep recommended, gaps Airflow and dbt, 14 questions**. Full generated pack: [docs/interview-prep-example.md](docs/interview-prep-example.md).
+
+```bash
+python scripts/interview_prep.py demo          # sample job + sample profile
+python scripts/interview_prep.py --job job.json --profile my_profile.json --out prep.md --print
+python scripts/interview_prep.py --job job.txt --print   # plain-text posting also works
+```
+
+API (authenticated — profile is personal data): `POST /api/insights/interview-prep` with title/company/description/profile_skills, returning the pack as JSON + markdown with a `prep_recommended` flag at match >= 85. Limitations: template questions keyed to ontology skills (not a real interviewer's list), match score is the deterministic skill-overlap scorer, and LLM mode is untested without a key.
+
 ## Demo dashboard (no database, no Docker)
 
 ```bash
@@ -236,7 +250,7 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 220 tests
+pytest                                  # 225 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
@@ -322,7 +336,7 @@ job-opening-monitor/
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
 ├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
-├── tests/                  # 220 pytest tests
+├── tests/                  # 225 pytest tests
 ├── alembic/                # database migrations
 ├── evaluation/             # labelled synthetic sample set + sample profile
 ├── docs/                   # demo.svg, evaluation.md, skill-gap-example.md, demo dashboard
