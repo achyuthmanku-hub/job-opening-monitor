@@ -9,6 +9,8 @@ Monitors **1,000 companies** across **8 applicant tracking systems** (~100,000 j
 
 Two services: a **Python** ingestion pipeline that scrapes and filters, and a **Java/Spring Boot** service that owns deduplicated delivery.
 
+**Live demo:** https://achyuthmanku-hub.github.io/job-opening-monitor/ (free static demo with sample data, via GitHub Pages from `docs/`)
+
 ![Job Opening Monitor demo alert — sample data](docs/demo.svg)
 
 **Reliability snapshot:** Workday coverage repaired from ~40% of configured boards to **99 working sources**; alert delivery is idempotent (unique `recipient + job` constraint, so the same job is never emailed twice); every run records sources succeeded/failed and jobs fetched/matched/new. Matching quality is measured, not asserted — see [Evaluation](#evaluation--does-the-matcher-rank-good-fits-first).

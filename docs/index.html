@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Opening Monitor — Live Demo</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#1f2328;background:#f6f8fa}
+main{max-width:960px;margin:0 auto;padding:2rem 1rem 3rem}
+h1{font-size:2rem;margin:.2rem 0}.sub{color:#57606a;font-size:1.05rem;line-height:1.5}
+.cards{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0}
+.card{background:#fff;border:1px solid #d0d7de;border-radius:12px;padding:1rem 1.25rem;min-width:160px;flex:1}
+.card b{font-size:1.7rem;display:block;color:#0969da}
+section{background:#fff;border:1px solid #d0d7de;border-radius:12px;padding:1.25rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eaeef2;padding:.5rem .6rem;text-align:left}
+a{color:#0969da}.note{color:#57606a;font-size:.92rem;line-height:1.5}
+.btn{display:inline-block;background:#0969da;color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}
+</style></head><body><main>
+<h1>Job Opening Monitor</h1>
+<p class="sub">Monitors <b>1,000 companies</b> across <b>8 applicant tracking systems</b> (~100,000 jobs tracked), ranks postings against a resume with RAG + NLP, and emails only what is actually new — replacing roughly 5 hours a day of manual job-board checking.</p>
+<p><a class="btn" href="https://github.com/achyuthmanku-hub/job-opening-monitor">View code on GitHub</a></p>
+<div class="cards">
+<div class="card"><b>1,000</b>companies configured</div>
+<div class="card"><b>8</b>ATS types</div>
+<div class="card"><b>99</b>Workday sources repaired (was ~40% working)</div>
+<div class="card"><b>~100k</b>jobs tracked</div>
+</div>
+<section><h2>Demo alert</h2><img src="demo.svg" alt="Sample job alert with match score and skills matched/missing" style="max-width:100%"></section>
+<section><h2>Top matches (sample data)</h2>
+<table><tr><th>Score</th><th>Title</th><th>Company</th></tr>
+<tr><td>100.0</td><td>Senior Data Analyst</td><td>Sample Bank</td></tr>
+<tr><td>100.0</td><td>Data Analyst</td><td>Example Health</td></tr>
+<tr><td>100.0</td><td>Senior Data Analyst, Commercial Banking</td><td>Sample Bank</td></tr>
+<tr><td>100.0</td><td>AI Engineer, Agents</td><td>Demo Automation</td></tr></table>
+<p class="note">Sample/demo snapshot from the synthetic corpus in <code>evaluation/</code>. Coverage figures are configured totals; match numbers are measured on the sample set.</p></section>
+<section><h2>Matching evaluation (sample, 50 labelled postings)</h2>
+<table><tr><th>Scorer</th><th>Precision@20</th><th>Recall@20</th></tr>
+<tr><td>local-keyword (existing)</td><td>1.00</td><td>0.80</td></tr>
+<tr><td>skill-overlap (new)</td><td>0.90</td><td>0.72</td></tr></table>
+<p class="note">Synthetic labels — see <a href="evaluation.md">evaluation notes</a> for method and limitations. Full RAG matcher evaluation is future work.</p></section>
+<section><h2>Skill Gap Coach (sample)</h2>
+<p><b>Top gaps:</b> Airflow, dbt, LangChain. <b>Top strengths:</b> SQL, Python, data quality, Snowflake.</p>
+<p class="note">See <a href="skill-gap-example.md">skill gap example</a>.</p></section>
+<section><h2>How it works</h2>
+<p>Python ingestion pipeline scrapes Greenhouse, Workday, Ashby, Lever and more; filters by role, location, age and experience; NLP extracts skills and seniority; RAG ranks against a resume. A Java/Spring Boot service owns deduplicated email delivery — the same job is never emailed twice.</p>
+<p class="note">Run the full system locally with <code>docker compose up</code>. This page is a free static demo with sample data, no database or API keys.</p></section>
+</main></body></html>
