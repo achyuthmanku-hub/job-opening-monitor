@@ -5,9 +5,13 @@
 [![Java 21](https://img.shields.io/badge/java-21-orange)](https://openjdk.org/projects/jdk/21/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Monitors **1000 companies** across 8 applicant tracking systems, filters postings down to a target role and experience band, and emails what is actually new.
+Monitors **1,000 companies** across **8 applicant tracking systems** (~100,000 jobs tracked), filters postings down to a target role and experience band, ranks them against a resume, and emails what is actually new — replacing roughly 5 hours a day of manual job-board checking.
 
 Two services: a **Python** ingestion pipeline that scrapes and filters, and a **Java/Spring Boot** service that owns deduplicated delivery.
+
+![Job Opening Monitor demo alert — sample data](docs/demo.svg)
+
+**Reliability snapshot:** Workday coverage repaired from ~40% of configured boards to **99 working sources**; alert delivery is idempotent (unique `recipient + job` constraint, so the same job is never emailed twice); every run records sources succeeded/failed and jobs fetched/matched/new. Matching quality is measured, not asserted — see [Evaluation](#evaluation--does-the-matcher-rank-good-fits-first).
 
 ---
 
@@ -108,7 +112,63 @@ See [`services/alert-service/README.md`](services/alert-service/README.md) for t
 
 ---
 
+## Evaluation — does the matcher rank good fits first?
+
+A labelled harness (`evaluation/sample_jobs.json`: 50 synthetic postings, 25 good-fit / 25 bad-fit for a generic sample profile) measures the deterministic, no-API-key scorers. The full RAG matcher (embeddings + optional LLM) is not measured here — it needs the ML extras and a database.
+
+| Scorer | Precision@5 | Precision@10 | Precision@20 | Recall@20 |
+|---|---:|---:|---:|---:|
+| local-keyword (existing production fallback) | 1.00 | 1.00 | 1.00 | 0.80 |
+| skill-overlap (new, ontology-based) | 1.00 | 1.00 | 0.90 | 0.72 |
+
+Honest read: the synthetic set is vocabulary-separable, so the keyword scorer saturates — this is a regression harness, not a production accuracy claim. The skill-overlap failures are the useful part: near-miss postings (BI Report Developer, Data Governance Manager) rank too high on familiar skills, and sparse good-fit descriptions with no ontology skills score 0. Full ranked lists and failures: [docs/evaluation.md](docs/evaluation.md).
+
+```bash
+python scripts/evaluate_matching.py            # print report
+python scripts/evaluate_matching.py --json     # metrics only
+```
+
+## Skill Gap Coach
+
+Turns the posting corpus into a learning plan: skill demand % across target-role postings vs your profile, ranked gaps first. On the 25 good-fit sample postings, the sample profile's top gaps are **Airflow, dbt and LangChain (12% each)**, then embeddings and vector databases (8% each); top strengths are Python/SQL (68%), data quality (56%) and Snowflake (40%). Sample output: [docs/skill-gap-example.md](docs/skill-gap-example.md).
+
+```bash
+python scripts/skill_gap.py --only-good-fit    # sample corpus, target roles
+python scripts/skill_gap.py --title-contains analyst
+python scripts/skill_gap.py --jobs my_export.json --profile my_profile.json
+```
+
+## Feedback loop (v1)
+
+Thumbs up/down on alerts, stored locally (`data/feedback.json`, gitignored), re-ranks matches with two capped, explainable adjustments: company feedback (max ±10 points) and skill feedback (max ±5). Feedback can flip close rankings but never override a large base-score gap, and every adjusted job carries its reasons. Simple v1 by design — no model training, fully auditable.
+
+```bash
+python scripts/feedback.py demo                # sample before/after re-ranking
+python scripts/feedback.py add --job-id <id> --company "<company>" --skills sql,python --vote up
+python scripts/feedback.py list
+```
+
+The API exposes the same pieces: `GET /api/insights/demo-status`, `GET /api/insights/skill-gap`, and authenticated `POST /api/insights/feedback`.
+
+## Demo dashboard (no database, no Docker)
+
+```bash
+python scripts/build_demo_dashboard.py         # writes docs/demo-dashboard.html
+```
+
+A self-contained HTML snapshot from the synthetic sample corpus: configured coverage, top matches, evaluation metrics and skill gaps — every sample number labelled as sample. The live dashboard (real Postgres data) runs with the full stack below.
+
+---
+
 ## Quick start
+
+**One command, full stack** (Postgres, Redis, FastAPI API on `:8000`, Celery worker/beat, Java alert-service on `:8081`) — needs a `.env` (see `.env.example`) plus local `config.yaml` / `companies.yaml` copied from the examples below:
+
+```bash
+docker compose up
+```
+
+**No-Docker demo** (sample data, no API keys): `python scripts/build_demo_dashboard.py`, then open `docs/demo-dashboard.html`. Evaluation, Skill Gap Coach and feedback demo also run standalone — see sections above.
 
 The CLI monitor is the core path and needs 5 dependencies — no database, no Docker.
 
@@ -156,7 +216,7 @@ Starts Postgres, Redis, the FastAPI API (`:8000`), Celery worker and beat, and `
 ## Development
 
 ```bash
-pytest                                  # 181 tests
+pytest                                  # 215 tests
 ruff check . && ruff format --check .
 mypy src api                            # clean across 70 files
 
@@ -242,8 +302,11 @@ job-opening-monitor/
 │   └── notifier/           # SMTP fallback + alert-service client
 ├── api/                    # FastAPI routes, services, Celery tasks, web UI
 ├── services/alert-service/ # Spring Boot delivery service (Flyway, Spring Security, Testcontainers)
-├── tests/                  # 181 pytest tests
+├── tests/                  # 215 pytest tests
 ├── alembic/                # database migrations
+├── evaluation/             # labelled synthetic sample set + sample profile
+├── docs/                   # demo.svg, evaluation.md, skill-gap-example.md, demo dashboard
+├── scripts/evaluate_matching.py / skill_gap.py / feedback.py / build_demo_dashboard.py
 ├── scripts/repair_workday_sources.py
 └── scripts/repair_ats_boards.py   # Greenhouse + Ashby board repair
 ```

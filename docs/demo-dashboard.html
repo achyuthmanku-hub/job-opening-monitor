@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Job Opening Monitor — demo dashboard (sample data)</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:960px;padding:0 1rem;color:#1f2328}
+.cards{display:flex;gap:1rem;flex-wrap:wrap}
+.card{border:1px solid #d0d7de;border-radius:12px;padding:1rem 1.25rem;min-width:160px}
+.card b{font-size:1.6rem;display:block}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eaeef2;padding:.45rem .6rem;text-align:left}
+.note{color:#57606a}
+</style></head><body>
+<h1>Job Opening Monitor — demo dashboard</h1>
+<p class="note">Sample/demo snapshot generated 2026-12-17 07:36 UTC from the synthetic
+corpus in <code>evaluation/</code>. Coverage figures are the configured totals from the
+README; match/evaluation/skill numbers are measured on the sample set. The live
+dashboard runs with <code>docker compose up</code> against Postgres.</p>
+<div class="cards">
+<div class="card"><b>1,000</b>companies configured</div>
+<div class="card"><b>8</b>ATS types</div>
+<div class="card"><b>99</b>Workday sources (was ~40% working)</div>
+<div class="card"><b>50</b>sample jobs scanned</div>
+</div>
+<h2>Top matches (sample, skill-overlap scorer)</h2>
+<table><tr><th>Score</th><th>Title</th><th>Company</th><th>Label</th></tr>
+<tr><td>100.0</td><td>Senior Data Analyst</td><td>Sample Bank</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>Data Analyst</td><td>Example Health</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>Senior Data Analyst, Risk</td><td>Example Bank</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>Data Engineer</td><td>Sample Cloud</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>Business Intelligence Analyst</td><td>Example Insurance</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>Machine Learning Engineer, Applied</td><td>Sample AI</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>Senior Data Analyst, Commercial Banking</td><td>Sample Bank</td><td>good_fit</td></tr>
+<tr><td>100.0</td><td>AI Engineer, Agents</td><td>Demo Automation</td><td>good_fit</td></tr></table>
+<h2>Matching evaluation (sample)</h2>
+<table><tr><th>Scorer</th><th>Precision@20</th><th>Recall@20</th></tr>
+<tr><td>local-keyword (existing)</td><td>1.00</td><td>0.80</td></tr>
+<tr><td>skill-overlap (new)</td><td>0.90</td><td>0.72</td></tr></table>
+<h2>Skill Gap Coach (sample corpus)</h2>
+<h3>Top gaps</h3><ul><li>airflow — 6.0% of sample postings</li>
+<li>dbt — 6.0% of sample postings</li>
+<li>langchain — 6.0% of sample postings</li>
+<li>embeddings — 4.0% of sample postings</li>
+<li>go — 4.0% of sample postings</li>
+<li>kubernetes — 4.0% of sample postings</li>
+<li>terraform — 4.0% of sample postings</li>
+<li>vector-db — 4.0% of sample postings</li></ul>
+<h3>Top strengths</h3><ul><li>sql — 38.0% of sample postings</li>
+<li>python — 36.0% of sample postings</li>
+<li>data-quality — 30.0% of sample postings</li>
+<li>snowflake — 20.0% of sample postings</li>
+<li>tableau — 14.0% of sample postings</li>
+<li>ai — 12.0% of sample postings</li>
+<li>docker — 10.0% of sample postings</li>
+<li>excel — 10.0% of sample postings</li></ul>
+</body></html>

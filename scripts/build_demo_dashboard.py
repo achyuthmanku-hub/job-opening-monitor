@@ -1,0 +1,11 @@
+"""CLI wrapper: python scripts/build_demo_dashboard.py (see src.demo_dashboard for details)."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.demo_dashboard import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

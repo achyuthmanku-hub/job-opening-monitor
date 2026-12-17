@@ -1,7 +1,7 @@
 import json
 import re
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache, lru_cache
 from typing import Optional
 
 import yaml
@@ -53,12 +53,28 @@ def load_skill_ontology() -> dict[str, list[str]]:
     return {str(k).lower(): [str(v).lower() for v in values] for k, values in data.items()}
 
 
+def _alias_pattern(alias: str) -> re.Pattern:
+    # Word-boundary-ish matching: plain substring search made short aliases
+    # fire inside unrelated words ("ai" in "available", "go" in "going",
+    # "rag" in "storage"). Require non-alphanumeric neighbours instead;
+    # this still allows aliases like "c#", "c++", ".net" and "ci/cd".
+    return re.compile(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])")
+
+
+@cache
+def _compiled_ontology() -> tuple:
+    return tuple(
+        (canonical, tuple(_alias_pattern(alias) for alias in aliases))
+        for canonical, aliases in load_skill_ontology().items()
+    )
+
+
 def extract_skills(text: str) -> list[str]:
     lower = text.lower()
     found: list[str] = []
-    for canonical, aliases in load_skill_ontology().items():
-        for alias in aliases:
-            if alias in lower and canonical not in found:
+    for canonical, patterns in _compiled_ontology():
+        for pattern in patterns:
+            if pattern.search(lower) and canonical not in found:
                 found.append(canonical)
                 break
     return sorted(found)

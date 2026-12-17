@@ -119,3 +119,72 @@ splunk:
   - splunk
 datadog:
   - datadog
+azure:
+  - azure
+  - microsoft azure
+snowflake:
+  - snowflake
+databricks:
+  - databricks
+tableau:
+  - tableau
+powerbi:
+  - power bi
+  - powerbi
+excel:
+  - excel
+pandas:
+  - pandas
+scikit-learn:
+  - scikit-learn
+  - scikit learn
+  - sklearn
+pyspark:
+  - pyspark
+airflow:
+  - airflow
+  - apache airflow
+dbt:
+  - dbt
+etl:
+  - etl
+  - elt
+  - data pipelines
+  - data pipeline
+data-quality:
+  - data quality
+  - data validation
+  - data governance
+  - lineage
+  - metadata
+statistics:
+  - statistics
+  - statistical modeling
+  - statistical modelling
+  - hypothesis testing
+ab-testing:
+  - a/b testing
+  - ab testing
+  - experimentation
+langgraph:
+  - langgraph
+langchain:
+  - langchain
+rag:
+  - rag
+  - retrieval-augmented
+  - retrieval augmented
+vector-db:
+  - vector database
+  - vector db
+  - pinecone
+  - chromadb
+  - pgvector
+embeddings:
+  - embeddings
+  - embedding
+fastapi:
+  - fastapi
+git:
+  - git
+  - github

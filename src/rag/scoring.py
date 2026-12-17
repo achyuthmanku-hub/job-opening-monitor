@@ -3,8 +3,6 @@ import logging
 import os
 import re
 
-from openai import APIError, OpenAI, RateLimitError
-
 logger = logging.getLogger(__name__)
 
 STOP_WORDS = {
@@ -100,6 +98,10 @@ def score_resume_match(
         return score_resume_match_local(resume_text, job_title, job_description)
 
     try:
+        # Imported lazily so the local keyword scorer (and the evaluation
+        # harness) works without the optional ML extras installed.
+        from openai import OpenAI
+
         client = OpenAI(api_key=api_key)
         prompt = f"""
 You are an ATS resume matcher. Score how well this resume matches the job on a 0-100 scale.
@@ -135,12 +137,14 @@ RESUME:
         score = float(payload.get("score", 0))
         summary = str(payload.get("summary", "")).strip()
         return score, summary
-    except (RateLimitError, APIError) as exc:
-        if mode == "openai" or not _openai_quota_error(exc):
+    except Exception as exc:
+        if mode == "openai":
             raise
-        logger.warning("OpenAI quota/rate limit hit; falling back to local keyword match scoring.")
-        return score_resume_match_local(resume_text, job_title, job_description)
-    except Exception:
+        if _openai_quota_error(exc):
+            logger.warning(
+                "OpenAI quota/rate limit hit; falling back to local keyword match scoring."
+            )
+            return score_resume_match_local(resume_text, job_title, job_description)
         if mode == "auto":
             logger.warning("OpenAI scoring failed; falling back to local keyword match.")
             return score_resume_match_local(resume_text, job_title, job_description)

@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI
 
 from api.auth import auth_enabled
-from api.routes import auth, companies, health, jobs, operations, profiles, tasks, ui
+from api.routes import auth, companies, health, insights, jobs, operations, profiles, tasks, ui
 
 logging.basicConfig(
     level=logging.INFO,
@@ -30,6 +30,7 @@ def warn_if_auth_disabled() -> None:
 
 
 app.include_router(health.router)
+app.include_router(insights.router)
 app.include_router(auth.router)
 app.include_router(companies.router)
 app.include_router(jobs.router)

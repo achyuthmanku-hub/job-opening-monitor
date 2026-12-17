@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="960" height="520" rx="16" fill="#0d1117"/>
+  <text x="48" y="64" fill="#e6edf3" font-size="30" font-weight="700">Job Opening Monitor</text>
+  <text x="48" y="98" fill="#8b949e" font-size="17">1,000 companies · 8 ATS types · ~100,000 jobs tracked · Workday: ~40% → 99 working sources</text>
+
+  <rect x="48" y="128" width="864" height="216" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="80" y="172" fill="#8b949e" font-size="14" letter-spacing="2">NEW MATCH — SAMPLE ALERT</text>
+  <text x="80" y="212" fill="#e6edf3" font-size="27" font-weight="700">Senior Data Analyst, Commercial Banking</text>
+  <text x="80" y="244" fill="#8b949e" font-size="18">Sample Bank · McLean, VA · posted today (sample data)</text>
+  <rect x="736" y="152" width="144" height="72" rx="12" fill="#1f6feb"/>
+  <text x="808" y="188" fill="#ffffff" font-size="30" font-weight="700" text-anchor="middle">87%</text>
+  <text x="808" y="212" fill="#dbeafe" font-size="13" text-anchor="middle">match score</text>
+  <text x="80" y="288" fill="#3fb950" font-size="17">Skills matched: SQL · Python · Snowflake · Tableau · data quality</text>
+  <text x="80" y="318" fill="#f0883e" font-size="17">Missing: dbt · Airflow — see Skill Gap Coach</text>
+
+  <rect x="48" y="372" width="270" height="104" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="76" y="420" fill="#e6edf3" font-size="30" font-weight="700">P@20 = 1.00</text>
+  <text x="76" y="450" fill="#8b949e" font-size="15">local scorer, 50 labelled sample jobs</text>
+  <rect x="342" y="372" width="270" height="104" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="370" y="420" fill="#e6edf3" font-size="30" font-weight="700">Idempotent</text>
+  <text x="370" y="450" fill="#8b949e" font-size="15">dedupe: same job never emailed twice</text>
+  <rect x="636" y="372" width="276" height="104" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="664" y="420" fill="#e6edf3" font-size="30" font-weight="700">Feedback v1</text>
+  <text x="664" y="450" fill="#8b949e" font-size="15">thumbs up/down re-ranks alerts</text>
+</svg>

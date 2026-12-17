@@ -1,0 +1,35 @@
+{
+  "name": "Sample profile (synthetic, not a real person)",
+  "target_roles": [
+    "Senior Data Analyst",
+    "Data Analyst",
+    "AI Engineer",
+    "Analytics Engineer"
+  ],
+  "skills": [
+    "ai",
+    "aws",
+    "azure",
+    "data-quality",
+    "databricks",
+    "docker",
+    "etl",
+    "excel",
+    "fastapi",
+    "git",
+    "langgraph",
+    "ml",
+    "pandas",
+    "powerbi",
+    "pyspark",
+    "python",
+    "rag",
+    "scikit-learn",
+    "snowflake",
+    "spark",
+    "sql",
+    "statistics",
+    "tableau"
+  ],
+  "resume_text": "Senior data analyst and AI engineer with experience in Python, SQL, pandas and scikit-learn. Built Databricks and PySpark ETL pipelines from multiple source systems into Snowflake and Azure and AWS data platforms. Data quality monitoring, metadata, lineage, validation and governance. Dashboards and KPI reporting in Tableau, Power BI and Excel for business stakeholders. Statistical modeling, hypothesis testing and risk analytics. Built RAG matching with embeddings and LLM scoring, a LangGraph multi-agent system, and FastAPI services with Docker and Git. Banking client reporting."
+}

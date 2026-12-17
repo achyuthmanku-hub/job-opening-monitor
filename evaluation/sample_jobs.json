@@ -1,0 +1,405 @@
+{
+  "note": "Synthetic sample postings for evaluation/demo only. Companies are fictional.",
+  "jobs": [
+    {
+      "id": "bad-05",
+      "title": "Marketing Manager",
+      "company": "Demo Brand",
+      "description": "Brand campaigns, social media, content strategy, SEO and advertising budgets.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-10",
+      "title": "Data Analyst, Product",
+      "company": "Demo Marketplace",
+      "description": "Product analytics with SQL Python pandas, A/B testing, statistics, Tableau dashboards.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-24",
+      "title": "GenAI Engineer",
+      "company": "Demo Bank",
+      "description": "LLM applications, RAG, prompt evaluation, LangChain, Python FastAPI, Docker and AWS deployment.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-20",
+      "title": "Data Center Technician",
+      "company": "Demo Infrastructure",
+      "description": "Server racking, cabling, hardware replacement, data center monitoring, ticket queues.",
+      "label": "bad_fit",
+      "label_rationale": "Near miss: shares data/AI vocabulary but core work is outside the sample profile."
+    },
+    {
+      "id": "good-19",
+      "title": "Senior BI Developer",
+      "company": "Example Healthcare",
+      "description": "Power BI semantic models, SQL Snowflake, Excel, KPI dashboards and data validation.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-01",
+      "title": "Senior Data Analyst",
+      "company": "Sample Bank",
+      "description": "SQL and Python analysis in Snowflake, Tableau dashboards, KPI reporting, data quality monitoring and stakeholder reporting for banking products.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-20",
+      "title": "AI Solutions Engineer",
+      "company": "Demo Consulting",
+      "description": "RAG chatbots, embeddings, vector database, LangGraph workflows, Python FastAPI and Docker deployment. LangChain.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-21",
+      "title": "Prompt Engineer, Marketing",
+      "company": "Sample Media",
+      "description": "Marketing copy generation, prompt templates, brand voice, content calendars, social campaigns.",
+      "label": "bad_fit",
+      "label_rationale": "Near miss: shares data/AI vocabulary but core work is outside the sample profile."
+    },
+    {
+      "id": "good-16",
+      "title": "Data Analyst, Marketing",
+      "company": "Sample Media",
+      "description": "Campaign performance reporting, spreadsheets and dashboards, experiment readouts for stakeholders.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-06",
+      "title": "Data Engineer",
+      "company": "Sample Cloud",
+      "description": "Databricks PySpark ETL pipelines, AWS S3, SQL, data quality and lineage for analytics teams.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-07",
+      "title": "Accountant",
+      "company": "Sample Finance",
+      "description": "General ledger, month end close, tax filings, audit support and financial statements.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-11",
+      "title": "DevOps Engineer",
+      "company": "Demo Cloud",
+      "description": "Kubernetes Terraform Helm, CI CD pipelines, AWS infrastructure and incident response.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-17",
+      "title": "Network Engineer",
+      "company": "Demo Telecom",
+      "description": "Routers switches firewalls, BGP routing, VPN configuration and network monitoring.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-03",
+      "title": "AI Engineer",
+      "company": "Demo AI Labs",
+      "description": "Build RAG applications with embeddings, LangGraph agents, LLM scoring, Python FastAPI Docker and vector database search. embeddings and vector database retrieval.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-12",
+      "title": "QA Automation Engineer",
+      "company": "Example Software",
+      "description": "Selenium Cypress test automation, regression suites, defect tracking and release testing.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-10",
+      "title": "Java Backend Engineer",
+      "company": "Sample Enterprise",
+      "description": "Java Spring Boot Hibernate microservices, Kafka, Oracle database and REST APIs.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-19",
+      "title": "Research Scientist, Deep Learning",
+      "company": "Sample Research",
+      "description": "Novel neural architectures, PyTorch, publications, large scale training and theory.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-18",
+      "title": "Data Scientist, Product Analytics",
+      "company": "Sample SaaS",
+      "description": "Experiment design, causal inference, product metrics and stakeholder readouts. Python a plus.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-04",
+      "title": "Analytics Engineer",
+      "company": "Sample Retail",
+      "description": "dbt and SQL data models in Snowflake, ETL pipelines, data quality tests, Tableau reporting. Airflow orchestration.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-04",
+      "title": "Sales Representative",
+      "company": "Sample Sales",
+      "description": "Cold calling, quota attainment, CRM pipeline, territory management and client presentations.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-02",
+      "title": "Data Analyst",
+      "company": "Example Health",
+      "description": "Python pandas SQL Excel analysis, Power BI dashboards, data quality checks, statistics and hypothesis testing.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-07",
+      "title": "AI Engineer, GenAI",
+      "company": "Demo Fintech",
+      "description": "Build LLM agents with LangChain, retrieval over internal documents, answer evaluation.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-14",
+      "title": "Graphic Designer",
+      "company": "Demo Studio",
+      "description": "Brand identity, illustration, typography, Figma layouts and print design.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-09",
+      "title": "Senior Analytics Engineer",
+      "company": "Sample SaaS",
+      "description": "SQL Snowflake dbt Airflow pipelines, data quality monitoring, metadata and lineage, Python. dbt models and Airflow.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-17",
+      "title": "Analytics Manager",
+      "company": "Demo Retail",
+      "description": "Lead analytics team, SQL Python Tableau, stakeholder reporting, statistics and data quality governance.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-23",
+      "title": "Senior Data Analyst, Fraud",
+      "company": "Sample Payments",
+      "description": "Fraud analytics SQL Python scikit-learn, statistical modeling, Snowflake, risk reporting.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-13",
+      "title": "Product Manager",
+      "company": "Sample Product",
+      "description": "Roadmap prioritization, user research, stakeholder alignment and go to market planning.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-08",
+      "title": "Business Intelligence Analyst",
+      "company": "Example Insurance",
+      "description": "Power BI and Tableau dashboards, SQL, Excel models, KPI reporting and data validation.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-18",
+      "title": "Embedded Systems Engineer",
+      "company": "Example Devices",
+      "description": "C firmware, microcontrollers, RTOS, device drivers and hardware debugging.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-06",
+      "title": "Human Resources Generalist",
+      "company": "Example People",
+      "description": "Recruiting coordination, onboarding, benefits administration and employee relations.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-16",
+      "title": "Customer Support Specialist",
+      "company": "Sample Support",
+      "description": "Phone and chat support, ticket triage, refunds and customer satisfaction.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-14",
+      "title": "AI Engineer, Agents",
+      "company": "Demo Automation",
+      "description": "Multi-agent systems with LangGraph, RAG retrieval, LLM evaluation, Python and FastAPI APIs.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-15",
+      "title": "ETL Developer",
+      "company": "Example Logistics",
+      "description": "ETL pipelines with Python SQL Spark, Azure Data Factory, Databricks, data quality checks.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-03",
+      "title": "Android Engineer",
+      "company": "Example Mobile",
+      "description": "Kotlin Android Jetpack Compose, mobile architecture and Play Store delivery.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-01",
+      "title": "Frontend Engineer",
+      "company": "Sample Web",
+      "description": "React TypeScript CSS HTML, responsive UI components, accessibility and browser performance.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-24",
+      "title": "AI Product Manager",
+      "company": "Sample AI",
+      "description": "LLM product roadmap, RAG feature prioritization, user research, pricing, go to market, stakeholder alignment.",
+      "label": "bad_fit",
+      "label_rationale": "Near miss: shares data/AI vocabulary but core work is outside the sample profile."
+    },
+    {
+      "id": "bad-02",
+      "title": "iOS Engineer",
+      "company": "Demo Mobile",
+      "description": "Swift SwiftUI iOS apps, Xcode, App Store releases and mobile UI testing.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-11",
+      "title": "Machine Learning Engineer, Applied",
+      "company": "Sample AI",
+      "description": "Python scikit-learn pandas, model evaluation, FastAPI deployment, Docker, SQL feature data in Snowflake.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-25",
+      "title": "Data Platform Analyst",
+      "company": "Example Fintech",
+      "description": "Snowflake SQL dbt, data quality tests, metadata, lineage, Airflow orchestration and Python. dbt and Airflow.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-25",
+      "title": "ML Platform Engineer",
+      "company": "Demo Cloud",
+      "description": "Kubernetes GPU clusters, model serving infrastructure, Terraform, Docker, Python platform tooling, incident response.",
+      "label": "bad_fit",
+      "label_rationale": "Near miss: shares data/AI vocabulary but core work is outside the sample profile."
+    },
+    {
+      "id": "good-13",
+      "title": "Senior Data Analyst, Commercial Banking",
+      "company": "Sample Bank",
+      "description": "Commercial banking reporting, SQL Python Snowflake, Tableau, data quality and risk KPI dashboards.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-23",
+      "title": "Data Governance Manager",
+      "company": "Demo Bank",
+      "description": "Data quality governance, metadata lineage, regulatory compliance, policy audits, SQL reporting oversight, stakeholder committees.",
+      "label": "bad_fit",
+      "label_rationale": "Near miss: shares data/AI vocabulary but core work is outside the sample profile."
+    },
+    {
+      "id": "good-12",
+      "title": "Data Quality Analyst",
+      "company": "Example Bank",
+      "description": "Data quality monitoring, validation rules, SQL reconciliation, metadata lineage and governance reporting.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "bad-15",
+      "title": "Civil Engineer",
+      "company": "Example Construction",
+      "description": "Structural analysis, site inspections, AutoCAD drawings and construction permits.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-09",
+      "title": "Registered Nurse",
+      "company": "Example Hospital",
+      "description": "Patient care, medication administration, clinical documentation and care plans.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "bad-22",
+      "title": "BI Report Developer (SSRS)",
+      "company": "Example Enterprise",
+      "description": "SSRS paginated reports, stored procedures, SQL Server, Excel exports, legacy report migration.",
+      "label": "bad_fit",
+      "label_rationale": "Near miss: shares data/AI vocabulary but core work is outside the sample profile."
+    },
+    {
+      "id": "bad-08",
+      "title": "Mechanical Engineer",
+      "company": "Demo Industrial",
+      "description": "CAD design, thermodynamics, manufacturing tolerances and prototype testing.",
+      "label": "bad_fit",
+      "label_rationale": "Different profession or core stack outside the sample profile."
+    },
+    {
+      "id": "good-21",
+      "title": "Data Analyst, Operations",
+      "company": "Sample Manufacturing",
+      "description": "Operational metrics, spreadsheet models, dashboard reporting and process improvement analysis.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-05",
+      "title": "Senior Data Analyst, Risk",
+      "company": "Example Bank",
+      "description": "Credit risk analytics with SQL Python scikit-learn, statistical modeling, Snowflake, Excel reporting and data quality.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    },
+    {
+      "id": "good-22",
+      "title": "Cloud Data Analyst",
+      "company": "Example Energy",
+      "description": "Azure Databricks SQL Python pipelines, Snowflake reporting, Tableau dashboards and lineage.",
+      "label": "good_fit",
+      "label_rationale": "Target data/AI role; core skills overlap the sample profile."
+    }
+  ]
+}
